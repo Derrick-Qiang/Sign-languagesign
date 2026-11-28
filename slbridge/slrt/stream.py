@@ -27,9 +27,11 @@ class SLRTStream:
     The trained 16-frame protocol has 7 frames of left and 8 of right context.
     Right edge replication is allowed only by explicit flush at source EOF.
     """
-    def __init__(self, runtime, frontend, config, *, event_sink=None, window_sink=None):
+    def __init__(self, runtime, frontend, config, *, event_sink=None, window_sink=None, diagnostics=None):
         self.runtime, self.frontend, self.config = runtime, frontend, config
         self.event_sink, self.window_sink = event_sink, window_sink
+        self.diagnostics = diagnostics
+        self._pose_region = None
         self.session_id = uuid4().hex
         self._frames = deque(maxlen=config.window_size)
         self._history = deque(maxlen=config.max_gloss_history)
@@ -140,6 +142,9 @@ class SLRTStream:
         if kp is None:
             self.quality_rejected_frames += 1
             return events + self.interrupt('no_reliable_single_signer')
+        if self.diagnostics is not None:
+            from .diagnostics import pose_region_flags
+            self._pose_region = pose_region_flags(kp)
         started = perf_counter()
         if prepared is None:
             bgr = canonical_frame(packet.image)
@@ -172,19 +177,42 @@ class SLRTStream:
         except KeyError as e:
             raise RuntimeError('SLRT frame buffer lost required context') from e
         anchor = by_offset[self._next_anchor]
-        p,timings = self.runtime.predict(np.stack([f.bgr for f in frames]), np.stack([f.keypoints for f in frames]))
-        p = self._constrain(p)
+        images = np.stack([f.bgr for f in frames])
+        poses = np.stack([f.keypoints for f in frames])
+        heads = None
+        diagnostics = self.diagnostics is not None and callable(getattr(self.runtime,'predict_diagnostics',None))
+        if diagnostics:
+            raw,heads,timings = self.runtime.predict_diagnostics(images,poses)
+        else:
+            raw,timings = self.runtime.predict(images,poses)
+        p = self._constrain(raw)
         for k,v in timings.items():
             self._measure(k,v)
-        self.windows_processed += 1
         available = self._frames[-1].packet.timestamp
         evidence = (frames[0].packet.timestamp, frames[-1].packet.timestamp)
+        row = dict(segment_id=self._segment,anchor_frame=anchor.packet.frame_index,
+                   anchor_time=anchor.packet.timestamp,available_time=available,
+                   source_frame_indices=[f.packet.frame_index for f in frames],
+                   left_edge_repeats=max(0,-start),right_edge_repeats=max(0,stop-self._received),
+                   eos_padding=eos,top_id=int(p.argmax()),top_probability=float(p.max()),**timings)
+        if self.diagnostics is not None:
+            row.update(raw_top_id=int(raw.argmax()),raw_top_probability=float(raw.max()),
+                       constrained_top_id=int(p.argmax()),
+                       constrained_top_probability=float(p.max()),
+                       score_type='uncalibrated_mean_ensemble_probability',
+                       class_constraint=dict(applied=self.allowed_ids is not None or self.open_class_weight != 1.,
+                                             classes=len(raw),
+                                             allowed_class_count=len(self.allowed_ids) if self.allowed_ids is not None else None,
+                                             open_class_weight=self.open_class_weight),
+                       pose_region=self._pose_region)
+            if heads is not None:
+                row.update(head_top_ids=[int(h.argmax()) for h in heads],
+                           head_top_probabilities=[float(h.max()) for h in heads])
+            self.diagnostics.record(window_index=self.windows_processed,anchor_frame=anchor.packet.frame_index,
+                                    anchor_time=anchor.packet.timestamp,ensemble=raw,constrained=p,heads=heads)
+        self.windows_processed += 1
         if self.window_sink:
-            self.window_sink(dict(segment_id=self._segment,anchor_frame=anchor.packet.frame_index,
-                                  anchor_time=anchor.packet.timestamp,available_time=available,
-                                  source_frame_indices=[f.packet.frame_index for f in frames],
-                                  left_edge_repeats=max(0,-start),right_edge_repeats=max(0,stop-self._received),
-                                  eos_padding=eos,top_id=int(p.argmax()),top_probability=float(p.max()),**timings))
+            self.window_sink(row)
         self._next_anchor += self.stride
         return self._emit(self.decoder.push(p,anchor_time=anchor.packet.timestamp,available_time=available,evidence_range=evidence))
 

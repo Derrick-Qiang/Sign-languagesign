@@ -68,7 +68,7 @@ class SLRTBackend:
         self._lock = threading.RLock()
         self._closed = False
 
-    def new_stream(self,*,pose_npz=None,video_path=None,event_sink=None,window_sink=None):
+    def new_stream(self,*,pose_npz=None,video_path=None,event_sink=None,window_sink=None,diagnostics=None):
         if self._closed:
             raise RuntimeError('SLRT backend is closed')
         # Each stream is one clip/source: drop prepared-frame tensors from the
@@ -76,15 +76,18 @@ class SLRTBackend:
         # stride=1 duplicate work; values are bit-identical to the batched path.)
         self.runtime.clear_frame_cache()
         frontend = make_frontend(self.config,pose_npz=pose_npz,video_path=video_path)
-        return SLRTStream(self.runtime,frontend,self.config,event_sink=event_sink,window_sink=window_sink)
+        return SLRTStream(self.runtime,frontend,self.config,event_sink=event_sink,window_sink=window_sink,
+                          diagnostics=diagnostics)
 
-    def recognize_video(self,path,*,pose_npz=None,cancellation=None,event_sink=None,window_sink=None):
+    def recognize_video(self,path,*,pose_npz=None,cancellation=None,event_sink=None,window_sink=None,
+                        diagnostics=None):
         path = Path(path).resolve()
         if not path.is_file():
             raise SLRTResourceError(f'Input video missing: {path}')
         with self._lock:
             start = perf_counter()
-            stream = self.new_stream(pose_npz=pose_npz,video_path=path,event_sink=event_sink,window_sink=window_sink)
+            stream = self.new_stream(pose_npz=pose_npz,video_path=path,event_sink=event_sink,window_sink=window_sink,
+                                     diagnostics=diagnostics)
             metadata = dict(video_sha256=sha256(path))
             decode_ms = 0.
             packets = video_packets(path,cancellation=cancellation,metadata=metadata)

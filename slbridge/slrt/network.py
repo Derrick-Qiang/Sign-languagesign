@@ -65,10 +65,14 @@ class _Recognition(nn.Module):
         self.visual_head_keypoint = _Head(1024, classes)
         self.visual_head_fuse = _Head(2048, classes)
 
-    def forward(self, rgb, heatmaps):
+    def forward(self, rgb, heatmaps, *, return_heads=False):
         rgb, kp = self.visual_backbone_twostream(rgb, heatmaps)
         heads = (self.visual_head(rgb), self.visual_head_keypoint(kp), self.visual_head_fuse(torch.cat([rgb, kp], dim=-1)))
-        return torch.stack([h.softmax(-1) for h in heads]).mean(0)
+        probabilities = [h.softmax(-1) for h in heads]
+        ensemble = torch.stack(probabilities).mean(0)
+        if return_heads:
+            return ensemble, tuple(probabilities)
+        return ensemble
 
 
 class SLRTNetwork(nn.Module):
@@ -76,5 +80,10 @@ class SLRTNetwork(nn.Module):
         super().__init__()
         self.recognition_network = _Recognition(classes)
 
-    def forward(self, rgb, heatmaps):
+    def forward(self, rgb, heatmaps, *, return_heads=False):
+        if return_heads:
+            return self.recognition_network(rgb, heatmaps, return_heads=True)
         return self.recognition_network(rgb, heatmaps)
+
+    def forward_diagnostics(self, rgb, heatmaps):
+        return self.recognition_network(rgb, heatmaps, return_heads=True)

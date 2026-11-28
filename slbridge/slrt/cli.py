@@ -33,6 +33,8 @@ def build_parser():
     p.add_argument('--output',type=Path)
     p.add_argument('--events-jsonl',type=Path)
     p.add_argument('--windows-jsonl',type=Path)
+    p.add_argument('--diagnostics-npz',type=Path,
+                   help='Video command only: dump ensemble and three head scores for every window')
     p.add_argument('--reference',help='Optional real ground truth, space-separated Gloss tokens, for single-video WER')
     p.add_argument('--require-gloss',action='store_true',help='Exit 3 on zero final Gloss; useful for positive acceptance samples')
     return p
@@ -53,7 +55,7 @@ def _write(path, value):
 
 
 def validate_output_paths(args,config):
-    outputs=[Path(p).resolve() for p in (args.output,args.events_jsonl,args.windows_jsonl) if p is not None]
+    outputs=[Path(p).resolve() for p in (args.output,args.events_jsonl,args.windows_jsonl,args.diagnostics_npz) if p is not None]
     inputs=[p for p in (args.video,args.pose_npz,args.config,config.checkpoint_path,config.vocabulary_path,
                         config.detector_config,config.detector_checkpoint,config.hrnet_config,config.hrnet_checkpoint) if p is not None]
     if len(outputs)!=len(set(outputs)):
@@ -126,7 +128,15 @@ def main(argv=None):
             result = dict(model=backend.runtime.info,config=config.to_dict(),status='strict_weights_loaded',
                           video_inference_verified=False,official_hrnet_verified=False)
         elif args.command == 'video':
-            result = backend.recognize_video(args.video,pose_npz=args.pose_npz,event_sink=event_sink,window_sink=window_sink)
+            diagnostics = None
+            if args.diagnostics_npz is not None:
+                from .diagnostics import WindowDiagnostics
+                diagnostics = WindowDiagnostics(backend.runtime.vocabulary)
+            result = backend.recognize_video(args.video,pose_npz=args.pose_npz,event_sink=event_sink,
+                                             window_sink=window_sink,diagnostics=diagnostics)
+            if diagnostics is not None:
+                result['diagnostics'] = diagnostics.save(args.diagnostics_npz)
+                result['diagnostics_scope'] = 'uncalibrated class scores; not P(correct)'
             result['first_stable_wall_latency_ms'] = first_final
             result['wall_latency_scope'] = 'command_start_including_model_and_frontend_initialization'
             if args.reference is not None:

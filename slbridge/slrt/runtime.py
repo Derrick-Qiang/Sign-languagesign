@@ -101,12 +101,13 @@ class SLRTRuntime:
         if self._frame_cache is not None:
             self._frame_cache.clear()
 
-    def predict(self, bgr, keypoints):
+    def _infer(self, bgr, keypoints, *, return_heads):
         from .preprocess import prepare_inputs
         if self._closed:
             raise RuntimeError('SLRT runtime is closed')
         self.synchronize()
         start = perf_counter()
+        heads = None
         with self.torch.inference_mode():
             if self._frame_cache is not None:
                 rgb, hm = self._frame_cache.prepare(bgr, keypoints, device=self.torch_device)
@@ -117,13 +118,32 @@ class SLRTRuntime:
             autocast = (self.torch.autocast(device_type='cuda', dtype=self.torch.float16)
                         if self.config.precision == 'float16' else nullcontext())
             with autocast:
-                probabilities = self.model(rgb, hm)
+                if return_heads:
+                    probabilities, heads = self.model(rgb, hm, return_heads=True)
+                else:
+                    probabilities = self.model(rgb, hm)
             self.synchronize()
             predicted = perf_counter()
             probabilities = probabilities[0].float().cpu().numpy()
-        return probabilities, dict(preprocess_ms=(preprocessed-start)*1000,
-                                   inference_ms=(predicted-preprocessed)*1000,
-                                   window_total_ms=(perf_counter()-start)*1000)
+            if heads is not None:
+                heads = tuple(h[0].float().cpu().numpy() for h in heads)
+        timings = dict(preprocess_ms=(preprocessed-start)*1000,
+                       inference_ms=(predicted-preprocessed)*1000,
+                       window_total_ms=(perf_counter()-start)*1000)
+        return probabilities, heads, timings
+
+    def predict(self, bgr, keypoints):
+        probabilities, _, timings = self._infer(bgr, keypoints, return_heads=False)
+        return probabilities, timings
+
+    def predict_diagnostics(self, bgr, keypoints):
+        """Return ensemble probabilities, the three head distributions and timings.
+
+        Scores stay uncalibrated class probabilities; callers must not present
+        them as P(correct).
+        """
+        probabilities, heads, timings = self._infer(bgr, keypoints, return_heads=True)
+        return probabilities, heads, timings
 
     def close(self):
         if self._closed:

@@ -5,6 +5,17 @@ import numpy as np
 
 KEYPOINT_INDICES = tuple(range(91, 133)) + tuple(range(71, 91, 2)) + tuple(range(11))
 
+REFERENCE_SIZE = 512
+CANONICAL_SIZE = 320
+RGB_CROP_SIZE = 270
+HEATMAP_GRID_SIZE = 170
+HEATMAP_CROP_SIZE = 143
+
+# The trained geometry crops the model input inside the 512-pixel selection, so
+# points near the selection border never reach the RGB or heatmap branches.
+RGB_EFFECTIVE_MARGIN_512 = (CANONICAL_SIZE - RGB_CROP_SIZE) / 2 * REFERENCE_SIZE / CANONICAL_SIZE
+HEATMAP_EFFECTIVE_MARGIN_512 = (HEATMAP_GRID_SIZE - HEATMAP_CROP_SIZE) / 2 * REFERENCE_SIZE / HEATMAP_GRID_SIZE
+
 # Mirror pairs over the raw COCO-WholeBody133 layout: body left/right including
 # feet, the 68-face bilateral landmarks (bridge centre, nose tip and the upper
 # inner lip centres stay fixed), and the 21-point left/right hands in order.
@@ -72,7 +83,7 @@ def canonical_frame(bgr):
     if not isinstance(bgr, np.ndarray) or bgr.dtype != np.uint8 or bgr.ndim != 3 or bgr.shape[2] != 3:
         raise ValueError('SLRT video input must be a uint8 BGR image')
     # Store 320 pixels, not the original high-resolution camera frame.
-    rgb = Image.fromarray(bgr[..., ::-1]).resize((320, 320), Image.Resampling.BILINEAR)
+    rgb = Image.fromarray(bgr[..., ::-1]).resize((CANONICAL_SIZE, CANONICAL_SIZE), Image.Resampling.BILINEAR)
     return np.ascontiguousarray(np.asarray(rgb)[..., ::-1])
 
 
@@ -81,23 +92,23 @@ def prepare_inputs(bgr, keypoints, *, device='cpu'):
     import torch
     from torchvision.transforms import functional as tvf
     x = np.asarray(bgr)
-    if x.ndim != 4 or x.shape[1:] != (320, 320, 3) or x.dtype != np.uint8:
+    if x.ndim != 4 or x.shape[1:] != (CANONICAL_SIZE, CANONICAL_SIZE, 3) or x.dtype != np.uint8:
         raise ValueError('Expected T x 320 x 320 x 3 uint8 BGR frames')
     kp = select_keypoints(keypoints)
     if len(x) != len(kp):
         raise ValueError('RGB and keypoints must have exactly the same frame indices')
     # BGR is deliberate: official code receives RGB and reverses it before S3D.
     rgb = torch.from_numpy(x.copy()).permute(0, 3, 1, 2).to(device=device, dtype=torch.float32) / 255
-    rgb = tvf.resize(tvf.center_crop(rgb, [270, 270]), [224, 224], antialias=True)
+    rgb = tvf.resize(tvf.center_crop(rgb, [RGB_CROP_SIZE, RGB_CROP_SIZE]), [224, 224], antialias=True)
     rgb = (rgb - .5) / .5
-    coords = torch.from_numpy(kp[..., :2]).to(device) * (170 / 512)
-    yy, xx = torch.meshgrid(torch.arange(170, device=device), torch.arange(170, device=device), indexing='ij')
+    coords = torch.from_numpy(kp[..., :2]).to(device) * (HEATMAP_GRID_SIZE / REFERENCE_SIZE)
+    yy, xx = torch.meshgrid(torch.arange(HEATMAP_GRID_SIZE, device=device), torch.arange(HEATMAP_GRID_SIZE, device=device), indexing='ij')
     # Bound peak allocation to four frames rather than all T x63 maps at once.
     heatmaps = []
     for c in coords.split(4):
         d2 = (xx - c[..., 0, None, None]) ** 2 + (yy - c[..., 1, None, None]) ** 2
         h = torch.exp(-d2 / (2 * 8 ** 2))
-        h = tvf.resize(tvf.center_crop(h, [143, 143]), [112, 112], antialias=True)
+        h = tvf.resize(tvf.center_crop(h, [HEATMAP_CROP_SIZE, HEATMAP_CROP_SIZE]), [112, 112], antialias=True)
         heatmaps.append((h - .5) / .5)
     hm = torch.cat(heatmaps)
     return rgb.permute(1, 0, 2, 3).unsqueeze(0), hm.permute(1, 0, 2, 3).unsqueeze(0)
@@ -144,7 +155,7 @@ class FramePreparationCache:
     def prepare(self, bgr, keypoints, *, device='cpu'):
         import torch
         x = np.asarray(bgr)
-        if x.ndim != 4 or x.shape[1:] != (320, 320, 3) or x.dtype != np.uint8:
+        if x.ndim != 4 or x.shape[1:] != (CANONICAL_SIZE, CANONICAL_SIZE, 3) or x.dtype != np.uint8:
             raise ValueError('Expected T x 320 x 320 x 3 uint8 BGR frames')
         kp = select_keypoints(keypoints)  # validate exactly like prepare_inputs
         if len(x) != len(kp):
