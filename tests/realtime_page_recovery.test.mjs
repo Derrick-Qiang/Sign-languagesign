@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {RealtimeClient as ActualClient} from '../slbridge/animation/web/communication/realtime-client.mjs';
 import {LiveFrameCapture as ActualCapture} from '../slbridge/animation/web/communication/realtime-capture.mjs';
-import {fullRegion,videoRect} from '../slbridge/animation/web/communication/selection.mjs';
+import {fullRegion,videoRect,effectiveRegionRect} from '../slbridge/animation/web/communication/selection.mjs';
 import {demoItems} from '../slbridge/animation/web/communication/realtime-demo.mjs';
 import {t as uiText,getLanguage,initLanguage} from '../slbridge/animation/web/communication/i18n.mjs';
 
@@ -43,7 +43,7 @@ async function page({captureError,realCapture=false}={}){
   }
   vm.runInNewContext(source.replace(/^import .*;\r?\n/gm,''),{t:uiText,getLanguage,initLanguage,RealtimeClient:Client,LiveFrameCapture:Capture,
     RealtimeHandoffSender:Sender,
-    ScreenSource:class{close(){}},fullRegion,videoRect,demoItems,selectRegion(){},
+    ScreenSource:class{close(){}},fullRegion,videoRect,effectiveRegionRect,demoItems,selectRegion(){},
     document:{getElementById:get,createElement:node,hidden:false,addEventListener(){}},navigator:{mediaDevices:{}},
     window:{location:{origin:'http://127.0.0.1:8879'},addEventListener(){}},ResizeObserver:class{observe(){}},URL,console,setTimeout:()=>1,clearTimeout(){},
     fetch:async path=>({ok:true,json:async()=>path.endsWith('/demos')?{enabled:false}:{ready:true}})});

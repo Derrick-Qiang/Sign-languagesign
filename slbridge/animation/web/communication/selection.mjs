@@ -2,6 +2,15 @@ import {t} from './i18n.mjs';
 
 const positive=value=>Number.isFinite(value)&&value>0;
 export const fullRegion=()=>({x:0,y:0,width:1,height:1});
+// SLRT canonical_frame resizes the 512 selection to 320 and center-crops 270
+// before the 224 RGB input, so the model only sees a centred 432x432 area.
+export const EFFECTIVE_SIDE_RATIO=432/512;
+
+export function effectiveRegionRect(width,height){
+  if(![width,height].every(positive))return null;
+  const side=Math.min(width,height),inner=side*EFFECTIVE_SIDE_RATIO;
+  return {x:(width-side)/2+(side-inner)/2,y:(height-side)/2+(side-inner)/2,width:inner,height:inner};
+}
 
 export function upperBodyRegion(sourceWidth,sourceHeight){
   if(![sourceWidth,sourceHeight].every(positive))throw new RangeError(t('sel.notReady'));

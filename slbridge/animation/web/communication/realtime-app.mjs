@@ -2,7 +2,7 @@ import {RealtimeClient} from './realtime-client.mjs';
 import './embed.mjs';
 import {LiveFrameCapture} from './realtime-capture.mjs';
 import {ScreenSource} from './screen-capture.mjs';
-import {fullRegion,videoRect,selectRegion} from './selection.mjs';
+import {fullRegion,videoRect,selectRegion,effectiveRegionRect} from './selection.mjs';
 import {demoItems} from './realtime-demo.mjs';
 import {RealtimeHandoffSender} from './conversation-transfer.mjs';
 import {t,getLanguage,initLanguage} from './i18n.mjs';
@@ -22,9 +22,9 @@ const adviceText=advice=>advice.text||({pending:t('r.advice.pending'),running:t(
 const reviewText=()=>t('r.review.warning');
 const evidenceText=item=>item.word_evidence?.length?t('r.evidence.some',{words:item.word_evidence.join(' · ')}):t('r.evidence.none');
 const client=new RealtimeClient({onUpdate:render,onMetrics:value=>{transportMetrics=value;renderMetrics();}});
-const cropPreview=$('crop-preview');
+const cropPreview=$('crop-preview'),effectiveRegion=$('effective-region');
 const capture=new LiveFrameCapture({video,onFrame:frame=>client.sendFrame(frame),onError:message=>stop(message,true),
-  onPreview:canvas=>{const context=cropPreview.getContext('2d');if(!context)return;cropPreview.width=canvas.width;cropPreview.height=canvas.height;context.drawImage(canvas,0,0);cropPreview.hidden=false;video.style.visibility='hidden';},
+  onPreview:canvas=>{const context=cropPreview.getContext('2d');if(!context)return;cropPreview.width=canvas.width;cropPreview.height=canvas.height;context.drawImage(canvas,0,0);cropPreview.hidden=false;video.style.visibility='hidden';paintEffectiveRegion();},
   onMetrics:value=>{captureMetrics=value;renderMetrics();}});
 const screen=new ScreenSource({onState:state=>{if(state.status==='error')status(state.message,true);if(state.status==='ended')resetSource(t('r.status.shareEnded'));}});
 
@@ -32,6 +32,15 @@ function applyMirror(){
   const mirrored=sourceType==='camera'&&$('mirror').checked;
   video.classList.toggle('is-mirrored',mirrored);
   video.controls=!mirrored;
+}
+function paintEffectiveRegion(){
+  const host=cropPreview.getBoundingClientRect(),box=preview.getBoundingClientRect();
+  const rect=effectiveRegionRect(host.width,host.height);
+  const visible=!cropPreview.hidden&&$('effective-region-toggle').checked&&rect!==null;
+  effectiveRegion.hidden=!visible;
+  if(!visible||!box.width)return;
+  Object.assign(effectiveRegion.style,{left:host.left-box.left+rect.x+'px',top:host.top-box.top+rect.y+'px',
+    width:rect.width+'px',height:rect.height+'px'});
 }
 function controls(){
   const running=['running','finishing'].includes(client.status);
@@ -138,6 +147,7 @@ function paint(){
   if(region&&ready){const frame=videoRect(...dimensions);
     Object.assign($('selection').style,{left:frame.x+region.x*frame.width+'px',top:frame.y+region.y*frame.height+'px',width:region.width*frame.width+'px',height:region.height*frame.height+'px'});}
   $('region').textContent=selecting?t('r.roi.dragNow'):region?t('r.roi.confirmed'):t('r.roi.none');
+  paintEffectiveRegion();
 }
 async function health(){
   try{const response=await fetch('/v1/communication/realtime');capabilities=response.ok?await response.json():{ready:false};}
@@ -204,6 +214,7 @@ video.addEventListener('pause',()=>{if(capture.active&&replaySource()&&!video.en
 video.addEventListener('seeking',()=>{if(capture.active)stop(t('r.status.seeked'));});
 video.addEventListener('error',()=>stop(t('r.status.videoError'),true));
 $('mirror').addEventListener('change',applyMirror);
+$('effective-region-toggle').addEventListener('change',paintEffectiveRegion);
 $('clear').onclick=()=>{stop();client.clear();};$('edit-cancel').onclick=()=>$('edit-dialog').close();
 $('edit-use-words').onclick=()=>{const item=client.snapshot().captions.find(x=>x.id===editId);if(item?.word_evidence?.length===1){$('edit-text').value=item.word_evidence[0];$('edit-warning').hidden=false;$('edit-warning').textContent=t('r.edit.useWordsNote');}};
 $('edit-form').onsubmit=event=>{event.preventDefault();client.edit(editId,$('edit-text').value);$('edit-dialog').close();};

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
-import {fullRegion,videoRect} from '../slbridge/animation/web/communication/selection.mjs';
+import {fullRegion,videoRect,effectiveRegionRect} from '../slbridge/animation/web/communication/selection.mjs';
 import {demoItems} from '../slbridge/animation/web/communication/realtime-demo.mjs';
 import {t as uiText,getLanguage,initLanguage} from '../slbridge/animation/web/communication/i18n.mjs';
 
@@ -20,7 +20,7 @@ test('page start forwards the current assistance opt-in',async()=>{
     stop(){}clear(){}
   }
   const context={RealtimeClient:Client,LiveFrameCapture:class{stop(){}},ScreenSource:class{close(){}},
-    fullRegion:()=>({x:0,y:0,width:1,height:1}),videoRect:()=>({x:0,y:0,width:640,height:480}),selectRegion(){},upperBodyRegion:()=>({x:0.05,y:0.02,width:0.9,height:0.9}),
+    fullRegion:()=>({x:0,y:0,width:1,height:1}),videoRect:()=>({x:0,y:0,width:640,height:480}),effectiveRegionRect,selectRegion(){},upperBodyRegion:()=>({x:0.05,y:0.02,width:0.9,height:0.9}),
     document:{getElementById:get,createElement:node,hidden:false,addEventListener(){}},
     navigator:{mediaDevices:{}},window:{addEventListener(){}},ResizeObserver:class{observe(){}},
     fetch:async()=>({ok:true,json:async()=>({ready:true,features:{llm_assistance:true}})}),
@@ -45,7 +45,7 @@ test('the real resize callback hides selection through a zero-size layout and re
     stop(){}clear(){}
   }
   const context={RealtimeClient:Client,LiveFrameCapture:class{stop(){}},ScreenSource:class{close(){}},
-    fullRegion,videoRect,selectRegion(){},upperBodyRegion:()=>({x:0.05,y:0.02,width:0.9,height:0.9}),document:{getElementById:get,createElement:node,hidden:false,addEventListener(){}},
+    fullRegion,videoRect,effectiveRegionRect,selectRegion(){},upperBodyRegion:()=>({x:0.05,y:0.02,width:0.9,height:0.9}),document:{getElementById:get,createElement:node,hidden:false,addEventListener(){}},
     navigator:{mediaDevices:{}},window:{addEventListener(){}},ResizeObserver:class{constructor(fn){resize=fn;}observe(){}},
     fetch:async()=>({ok:true,json:async()=>({ready:true})}),setTimeout:()=>1,clearTimeout(){},URL,console};
   vm.runInNewContext(source.replace(/^import .*;\r?\n/gm,''),{...context,t:uiText,getLanguage,initLanguage});
@@ -75,7 +75,7 @@ test('demo starts at zero and a late old playback cannot cancel a newer file sou
   const entry={id:'school',title:'校园',annotation:'仅作人参考的标注',note:'训练回放',kind:'training_replay',source_split:'train',
     fps:30,frames:85,width:512,height:512,duration_seconds:85/30,sha256:'a'.repeat(64),media_url:'/v1/communication/demos/school/video?sha256='+'a'.repeat(64)};
   const context={RealtimeClient:Client,LiveFrameCapture:class{stop(){}start(options){captures.push(options);}},ScreenSource:class{close(){}},
-    fullRegion,videoRect,demoItems,selectRegion(){},upperBodyRegion:()=>({x:0.05,y:0.02,width:0.9,height:0.9}),document:{getElementById:get,createElement:node,hidden:false,addEventListener(){}},
+    fullRegion,videoRect,effectiveRegionRect,demoItems,selectRegion(){},upperBodyRegion:()=>({x:0.05,y:0.02,width:0.9,height:0.9}),document:{getElementById:get,createElement:node,hidden:false,addEventListener(){}},
     navigator:{mediaDevices:{}},window:{addEventListener(){}},ResizeObserver:class{observe(){}},
     fetch:async path=>({ok:true,json:async()=>path.endsWith('/demos')?{enabled:true,schema_version:1,sign_language:'csl',catalog_sha256:'b'.repeat(64),items:[entry]}:{ready:true}}),
     setTimeout:()=>1,clearTimeout(){},URL,console};
@@ -112,7 +112,7 @@ test('mirror flips only the camera preview class and never the capture source',a
   const context={RealtimeClient:Client,
     LiveFrameCapture:class{constructor(options){captures.push(options);}stop(){}},
     ScreenSource:class{close(){}},
-    fullRegion:()=>({x:0,y:0,width:1,height:1}),videoRect:()=>({x:0,y:0,width:640,height:480}),selectRegion(){},upperBodyRegion:()=>({x:0.05,y:0.02,width:0.9,height:0.9}),
+    fullRegion:()=>({x:0,y:0,width:1,height:1}),videoRect:()=>({x:0,y:0,width:640,height:480}),effectiveRegionRect,selectRegion(){},upperBodyRegion:()=>({x:0.05,y:0.02,width:0.9,height:0.9}),
     document:{getElementById:get,createElement:node,hidden:false,addEventListener(){}},
     navigator:{mediaDevices:{getUserMedia:async()=>stream,getDisplayMedia:async()=>null}},
     window:{addEventListener(){}},ResizeObserver:class{observe(){}},
