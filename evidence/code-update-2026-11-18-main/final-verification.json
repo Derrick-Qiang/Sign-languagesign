@@ -1,0 +1,48 @@
+{
+  "branch": "main",
+  "commit": "7d8a3905e910eb57f96622ddf2d9703007b6b9b2",
+  "archive_files": 1281,
+  "source_matches_archive": true,
+  "git_clean": true,
+  "protected_assets": {
+    "data": {
+      "files": 36258,
+      "bytes": 90561431768,
+      "all_file_metadata_and_identity_unchanged": true
+    },
+    "models": {
+      "files": 3591,
+      "bytes": 48806555093,
+      "all_file_metadata_and_identity_unchanged": true
+    },
+    "assets/action_archive": {
+      "files": 1,
+      "bytes": 40752631,
+      "all_file_metadata_and_identity_unchanged": true
+    },
+    "manifests": {
+      "files": 14,
+      "bytes": 22535,
+      "all_file_metadata_and_identity_unchanged": true
+    }
+  },
+  "conda_prefix": "/media/dglguser/datadisk/software/anaconda3/envs/signlanguage-bridge",
+  "project_venv_directories": [],
+  "services": {
+    "recognition": {
+      "pid": 2648702,
+      "python": "/media/dglguser/datadisk/software/anaconda3/envs/signlanguage-bridge/bin/python"
+    },
+    "product": {
+      "pid": 2648703,
+      "python": "/media/dglguser/datadisk/software/anaconda3/envs/signlanguage-bridge/bin/python"
+    }
+  },
+  "tests": {
+    "python_passed": 52,
+    "python_skipped": 1,
+    "node_passed": 25
+  },
+  "runtime_checks": "Page, API status, real MP4 and WebM HTTP recognition passed; browser rendering and language accuracy not certified",
+  "source_policy": "Original archive bytes restored; previous local HTTP UUID and live status patches not retained"
+}

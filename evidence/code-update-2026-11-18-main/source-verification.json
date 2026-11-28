@@ -1,0 +1,10 @@
+{
+  "source": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/SignLanguage-Bridge-main.zip",
+  "source_sha256": "70d1f12f1605826b58c9886518ba7571ef50f2db6b15eee98147d55418fd53b5",
+  "archive_commit": "7d8a3905e910eb57f96622ddf2d9703007b6b9b2",
+  "branch": "main",
+  "installed_files": 1281,
+  "all_source_bytes_match_archive": true,
+  "source_is_user_downloaded_archive_not_live_remote_fetch": true,
+  "git_status": ""
+}

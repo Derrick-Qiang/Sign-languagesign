@@ -1,0 +1,24 @@
+{
+  "archive": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/assets/action_archive/signbridge-chrome-extension-motion-demo-20261022.zip",
+  "archive_sha256": "4d98380ac0fe08db90b042df63528ae9be5c96b93f492625ec27a015ea5edae5",
+  "checks": {
+    "/animation/": {
+      "status_code": 200
+    },
+    "/v1/animation/assets": {
+      "status_code": 200,
+      "asset_count": 100
+    },
+    "/v1/animation/corpus": {
+      "status_code": 200
+    },
+    "/v3/realtime": {
+      "status_code": 200
+    },
+    "/animation/vendor/three.module.js": {
+      "status_code": 200,
+      "bytes": 1314681
+    }
+  },
+  "scope": "In-process HTTP smoke check using real original archive; no model loaded or inference run"
+}

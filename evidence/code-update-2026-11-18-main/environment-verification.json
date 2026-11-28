@@ -1,0 +1,23 @@
+{
+  "conda_env": "signlanguage-bridge",
+  "python": "3.11.14 | packaged by conda-forge | (main, Oct 22 2025, 22:46:25) [GCC 14.3.0]",
+  "prefix": "/media/dglguser/datadisk/software/anaconda3/envs/signlanguage-bridge",
+  "executable": "/media/dglguser/datadisk/software/anaconda3/envs/signlanguage-bridge/bin/python",
+  "torch": "2.9.1+cu128",
+  "torch_location": "/media/dglguser/datadisk/software/anaconda3/envs/signlanguage-bridge/lib/python3.11/site-packages/torch/__init__.py",
+  "cuda": "12.8",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "onnxruntime": "1.23.2",
+  "onnxruntime_providers": [
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "numpy": "1.26.3",
+  "opencv": "4.11.0",
+  "transformers": "4.40.0",
+  "rtmlib": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/model-support/uni_sign_source/demo/rtmlib-main/rtmlib/__init__.py",
+  "native_ffmpeg": "/media/dglguser/datadisk/software/anaconda3/envs/rd4ad/bin/ffmpeg",
+  "pip_check": "passed"
+}

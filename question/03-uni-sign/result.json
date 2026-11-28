@@ -1,0 +1,18 @@
+{
+  "created_at_utc": "2026-11-22T12:08:34.237595+00:00",
+  "text": "现在就算是中文视频,也一般会配上字幕。",
+  "task": "pose-only sign-language translation (SLT)",
+  "input_pose": "question/02-rtmw/keypoints.npz",
+  "input_pose_sha256": "fd66a445d3cdefbba7db31170910956c5649a796cd8d17e3a46d908fdd507d04",
+  "input_frames": 107,
+  "model_frames": 107,
+  "model_keypoints_per_frame": 69,
+  "model_calls": 1,
+  "checkpoint": "models/uni-sign/csl_daily_pose_only_slt.pth",
+  "checkpoint_sha256": "73bea87a9603f719b4f4a481a3a1a5ed24e7e5f7b81afd14ef498c40469c1a6c",
+  "num_beams": 4,
+  "max_new_tokens": 100,
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "source": "本次模型真实生成结果，未人工改写，未经过外部 LLM 润色。"
+}

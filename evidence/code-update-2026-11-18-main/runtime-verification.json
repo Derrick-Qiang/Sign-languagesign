@@ -1,0 +1,145 @@
+{
+  "scope": "Server-side HTTP and real dataset API functionality in Conda; browser UI and recognition language quality not certified",
+  "checks": [
+    {
+      "path": "/communicate/",
+      "status": 200,
+      "bytes": 7760
+    },
+    {
+      "path": "/animation/",
+      "status": 200,
+      "bytes": 9309
+    },
+    {
+      "path": "/v1/communication/recognition",
+      "status": 200,
+      "bytes": 270,
+      "data": {
+        "enabled": true,
+        "ready": true,
+        "languages": [
+          {
+            "id": "csl",
+            "label": "中国手语",
+            "ready": true,
+            "busy": false,
+            "task_type": "text",
+            "scope": "中文句子识别，请核对后使用"
+          }
+        ],
+        "max_upload_bytes": 134217728,
+        "max_recording_seconds": 12,
+        "recording_available": true,
+        "busy": false
+      }
+    },
+    {
+      "path": "/v1/communication/realtime",
+      "status": 200,
+      "bytes": 1048,
+      "data": {
+        "enabled": true,
+        "ready": true,
+        "busy": false,
+        "protocol": "csl-realtime-v1",
+        "reason": null,
+        "pipeline": {
+          "id": "slrt-pause-unisign-v1",
+          "translation_model_id": "uni-sign-csl-daily-pose-only-182913ca",
+          "model_generation": 1,
+          "slrt_model_id": "slrt-emnlp24-csl-daily",
+          "realtime_config_sha256": "61ae0b49fc3133beabfa14a71bcc5c8e77ffabac981e36ac2cbe2a83e9b98fc0",
+          "slrt_config_sha256": "91491eb90a1cd97e0fccc0d01346b65b4fa959c039c1ad4b4850d4845dbc18d2",
+          "slrt_checkpoint_sha256": "e9fdd3a66d9667e7685c2b1437c67b8cbc9e45d2562730f04c0226717b7cbd4d",
+          "precision": "float16",
+          "pose_detect_stride": 5,
+          "stride": 4,
+          "vote_size": 3
+        },
+        "input": {
+          "image_format": "JPEG",
+          "max_width": 512,
+          "max_height": 512,
+          "capture_fps_range": [
+            10,
+            30
+          ],
+          "pose_protocol": "shared_rtmpose133_square320_ref512_v1"
+        },
+        "features": {
+          "incremental_words": true,
+          "sentence_translation": true,
+          "word_evidence_review": true,
+          "llm_assistance": false,
+          "native_streaming_translation": false
+        },
+        "limits": {
+          "queue_frames": 16,
+          "max_message_bytes": 262144,
+          "max_session_seconds": 1800,
+          "max_utterance_seconds": 8
+        },
+        "performance": {
+          "active": null,
+          "last": null
+        }
+      }
+    },
+    {
+      "path": "/animation/vendor/model.glb",
+      "status": 200,
+      "bytes": 1659576
+    },
+    {
+      "input": "data/csl-daily/raw-video/S005202_P0003_T00.mp4",
+      "status": 200,
+      "seconds": 3.955168253974989,
+      "result": {
+        "request_id": "conda-main-1b68b81c1a6147468ff4f3f9a7b630b7",
+        "recognized": true,
+        "text": "我们每个人都应该掌握一些关于关节保护的尝试。",
+        "translations": {},
+        "output_kind": "text",
+        "sign_language": "csl",
+        "review_status": "unverified",
+        "media": {
+          "source_format": ".mp4",
+          "inference_format": ".mp4",
+          "transcoded": false
+        },
+        "provenance": {
+          "model_id": "uni-sign-csl-daily-pose-only-182913ca",
+          "model_version": "73bea87a9603f719b4f4a481a3a1a5ed24e7e5f7b81afd14ef498c40469c1a6c",
+          "model_generation": 1,
+          "preprocessing_version": "uni_sign_rtmpose133_v1:eed438bcb49e30405cd6ccdfcccca330c134e830"
+        }
+      }
+    },
+    {
+      "input": "artifacts/linux-runtime/upload-check.webm",
+      "status": 200,
+      "seconds": 6.963855607085861,
+      "result": {
+        "request_id": "conda-main-be6f18e9294e43c89aff33ad3c4cebbb",
+        "recognized": true,
+        "text": "我们每个人都应该掌握一些关于关节保护的尝试。",
+        "translations": {},
+        "output_kind": "text",
+        "sign_language": "csl",
+        "review_status": "unverified",
+        "media": {
+          "source_format": ".webm",
+          "inference_format": ".mp4",
+          "transcoded": true
+        },
+        "provenance": {
+          "model_id": "uni-sign-csl-daily-pose-only-182913ca",
+          "model_version": "73bea87a9603f719b4f4a481a3a1a5ed24e7e5f7b81afd14ef498c40469c1a6c",
+          "model_generation": 1,
+          "preprocessing_version": "uni_sign_rtmpose133_v1:eed438bcb49e30405cd6ccdfcccca330c134e830"
+        }
+      }
+    }
+  ]
+}

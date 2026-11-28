@@ -1,0 +1,28 @@
+{
+  "completed_at": "2026-11-18T16:22:01.491647+08:00",
+  "repository": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/project/git-worktree",
+  "branch": "codex/realtime-product-20261112",
+  "head": "7d8a3905e910eb57f96622ddf2d9703007b6b9b2",
+  "upstream": "github/codex/realtime-product-20261112",
+  "matches_fetched_target": true,
+  "working_tree_clean": true,
+  "backup_branch": "backup/pre-realtime-product-20261118",
+  "backup_head": "656f2848621381f3f801fc91916f1e657f272e81",
+  "protected_assets_metadata_unchanged": true,
+  "python_tests": {
+    "passed": 132,
+    "deselected": 2,
+    "deselected_reasons": {
+      "tests/test_animation_handoff.py::test_desktop_has_explicit_animation_action": "Qt desktop dependency PySide6 absent in Web environment",
+      "tests/test_slrt_realtime_options.py::test_frontend_uses_configured_detector_reuse": "Torch absent in Web environment"
+    }
+  },
+  "node_tests": {
+    "node": "24.22.1",
+    "passed": 86,
+    "failed": 0
+  },
+  "real_archive_smoke": "real-archive-smoke.json",
+  "service_started": false,
+  "real_model_inference_executed": false
+}

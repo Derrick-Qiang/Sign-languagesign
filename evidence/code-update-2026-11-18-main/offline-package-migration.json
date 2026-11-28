@@ -1,0 +1,346 @@
+[
+  {
+    "name": "accelerate",
+    "version": "0.29.2",
+    "wheel": "artifacts/linux-runtime/wheels/accelerate-0.29.2-py3-none-any.whl",
+    "bytes": 346469,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "wheel": "artifacts/linux-runtime/wheels/annotated_types-0.8.0-py3-none-any.whl",
+    "bytes": 14709,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "charset-normalizer",
+    "version": "3.5.2",
+    "wheel": "artifacts/linux-runtime/wheels/charset_normalizer-3.5.2-cp311-cp311-manylinux_2_17_x86_64.whl",
+    "bytes": 299386,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "coloredlogs",
+    "version": "15.0.1",
+    "wheel": "artifacts/linux-runtime/wheels/coloredlogs-15.0.1-py3-none-any.whl",
+    "bytes": 52888,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "einops",
+    "version": "0.6.1",
+    "wheel": "artifacts/linux-runtime/wheels/einops-0.6.1-py3-none-any.whl",
+    "bytes": 47316,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "fastapi",
+    "version": "0.118.0",
+    "wheel": "artifacts/linux-runtime/wheels/fastapi-0.118.0-py3-none-any.whl",
+    "bytes": 124669,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "flatbuffers",
+    "version": "25.12.19",
+    "wheel": "artifacts/linux-runtime/wheels/flatbuffers-25.12.19-py3-none-any.whl",
+    "bytes": 30352,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "huggingface_hub",
+    "version": "0.36.2",
+    "wheel": "artifacts/linux-runtime/wheels/huggingface_hub-0.36.2-py3-none-any.whl",
+    "bytes": 659517,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "humanfriendly",
+    "version": "10.0",
+    "wheel": "artifacts/linux-runtime/wheels/humanfriendly-10.0-py3-none-any.whl",
+    "bytes": 99260,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "joblib",
+    "version": "1.4.2",
+    "wheel": "artifacts/linux-runtime/wheels/joblib-1.4.2-py3-none-any.whl",
+    "bytes": 342142,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "numpy",
+    "version": "1.26.3",
+    "wheel": "artifacts/linux-runtime/wheels/numpy-1.26.3-cp311-cp311-manylinux_2_17_x86_64.whl",
+    "bytes": 21079109,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "onnxruntime-gpu",
+    "version": "1.23.2",
+    "wheel": "artifacts/linux-runtime/wheels/onnxruntime_gpu-1.23.2-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "bytes": 311169834,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "pydantic",
+    "version": "2.14.3",
+    "wheel": "artifacts/linux-runtime/wheels/pydantic-2.14.3-py3-none-any.whl",
+    "bytes": 586372,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "pydantic_core",
+    "version": "2.50.4",
+    "wheel": "artifacts/linux-runtime/wheels/pydantic_core-2.50.4-cp311-cp311-manylinux2014_x86_64.whl",
+    "bytes": 2383863,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "python-multipart",
+    "version": "0.0.20",
+    "wheel": "artifacts/linux-runtime/wheels/python_multipart-0.0.20-py3-none-any.whl",
+    "bytes": 29154,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "regex",
+    "version": "2026.11.9",
+    "wheel": "artifacts/linux-runtime/wheels/regex-2026.11.9-cp311-cp311-manylinux_2_17_x86_64.whl",
+    "bytes": 902809,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "requests",
+    "version": "2.34.2",
+    "wheel": "artifacts/linux-runtime/wheels/requests-2.34.2-py3-none-any.whl",
+    "bytes": 83386,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "safetensors",
+    "version": "0.4.5",
+    "wheel": "artifacts/linux-runtime/wheels/safetensors-0.4.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "bytes": 473401,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "scikit-learn",
+    "version": "1.4.0",
+    "wheel": "artifacts/linux-runtime/wheels/scikit_learn-1.4.0-cp311-cp311-manylinux_2_17_x86_64.whl",
+    "bytes": 13789022,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "scipy",
+    "version": "1.15.3",
+    "wheel": "artifacts/linux-runtime/wheels/scipy-1.15.3-cp311-cp311-manylinux_2_17_x86_64.whl",
+    "bytes": 42456362,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "sentencepiece",
+    "version": "0.1.99",
+    "wheel": "artifacts/linux-runtime/wheels/sentencepiece-0.1.99-cp311-cp311-manylinux_2_17_x86_64.whl",
+    "bytes": 1393181,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "starlette",
+    "version": "0.48.0",
+    "wheel": "artifacts/linux-runtime/wheels/starlette-0.48.0-py3-none-any.whl",
+    "bytes": 83385,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "threadpoolctl",
+    "version": "3.8.0",
+    "wheel": "artifacts/linux-runtime/wheels/threadpoolctl-3.8.0-py3-none-any.whl",
+    "bytes": 38267,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "tokenizers",
+    "version": "0.19.1",
+    "wheel": "artifacts/linux-runtime/wheels/tokenizers-0.19.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "bytes": 4059450,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "transformers",
+    "version": "4.40.0",
+    "wheel": "artifacts/linux-runtime/wheels/transformers-4.40.0-py3-none-any.whl",
+    "bytes": 10843224,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "wheel": "artifacts/linux-runtime/wheels/typing_extensions-4.16.0-py3-none-any.whl",
+    "bytes": 55622,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "wheel": "artifacts/linux-runtime/wheels/typing_inspection-0.4.5-py3-none-any.whl",
+    "bytes": 16755,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "urllib3",
+    "version": "2.8.0",
+    "wheel": "artifacts/linux-runtime/wheels/urllib3-2.8.0-py3-none-any.whl",
+    "bytes": 155548,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "uvicorn",
+    "version": "0.37.0",
+    "wheel": "artifacts/linux-runtime/wheels/uvicorn-0.37.0-py3-none-any.whl",
+    "bytes": 76049,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "websockets",
+    "version": "15.0.1",
+    "wheel": "artifacts/linux-runtime/wheels/websockets-15.0.1-cp311-cp311-manylinux_2_5_x86_64.whl",
+    "bytes": 211255,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "anyio",
+    "version": "4.15.1",
+    "wheel": "artifacts/linux-runtime/wheels/anyio-4.15.1-py3-none-any.whl",
+    "bytes": 155033,
+    "origin": "animation",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "certifi",
+    "version": "2026.10.23",
+    "wheel": "artifacts/linux-runtime/wheels/certifi-2026.10.23-py3-none-any.whl",
+    "bytes": 142374,
+    "origin": "animation",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "click",
+    "version": "8.5.0",
+    "wheel": "artifacts/linux-runtime/wheels/click-8.5.0-py3-none-any.whl",
+    "bytes": 148507,
+    "origin": "animation",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "h11",
+    "version": "0.16.0",
+    "wheel": "artifacts/linux-runtime/wheels/h11-0.16.0-py3-none-any.whl",
+    "bytes": 41248,
+    "origin": "animation",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "httpcore",
+    "version": "1.0.9",
+    "wheel": "artifacts/linux-runtime/wheels/httpcore-1.0.9-py3-none-any.whl",
+    "bytes": 89883,
+    "origin": "animation",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "httpx",
+    "version": "0.28.1",
+    "wheel": "artifacts/linux-runtime/wheels/httpx-0.28.1-py3-none-any.whl",
+    "bytes": 84600,
+    "origin": "animation",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "idna",
+    "version": "3.20",
+    "wheel": "artifacts/linux-runtime/wheels/idna-3.20-py3-none-any.whl",
+    "bytes": 79174,
+    "origin": "animation",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "iniconfig",
+    "version": "2.3.1",
+    "wheel": "artifacts/linux-runtime/wheels/iniconfig-2.3.1-py3-none-any.whl",
+    "bytes": 8156,
+    "origin": "animation",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "packaging",
+    "version": "26.3",
+    "wheel": "artifacts/linux-runtime/wheels/packaging-26.3-py3-none-any.whl",
+    "bytes": 152238,
+    "origin": "animation",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "pluggy",
+    "version": "1.7.0",
+    "wheel": "artifacts/linux-runtime/wheels/pluggy-1.7.0-py3-none-any.whl",
+    "bytes": 30183,
+    "origin": "animation",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "Pygments",
+    "version": "2.21.0",
+    "wheel": "artifacts/linux-runtime/wheels/Pygments-2.21.0-py3-none-any.whl",
+    "bytes": 1426745,
+    "origin": "animation",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "pytest",
+    "version": "8.3.5",
+    "wheel": "artifacts/linux-runtime/wheels/pytest-8.3.5-py3-none-any.whl",
+    "bytes": 401253,
+    "origin": "animation",
+    "file_hashes_verified": true
+  },
+  {
+    "name": "protobuf",
+    "version": "4.25.8",
+    "wheel": "artifacts/linux-runtime/wheels/protobuf-4.25.8-cp37-abi3-manylinux2014_x86_64.whl",
+    "bytes": 336713,
+    "origin": "recognition",
+    "file_hashes_verified": true
+  }
+]

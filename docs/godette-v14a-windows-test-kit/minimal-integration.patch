@@ -1,0 +1,710 @@
+--- a/slbridge/animation/web/rig.js
++++ b/slbridge/animation/web/rig.js
+@@ -6,6 +6,8 @@
+ const GODETTE_V12_SHA256 = "a7942f7a69e8fb078d50767e85944c0e59b47dc20b40479ab86d8c16513717c4";
+ 
+ const GODETTE_V13_SHA256 = "2d89e2e33271d2e06c5a834a56675663aa5551814e2c98ef86fc084ca0c151a8";
++
++const GODETTE_V14A_SHA256 = "535fc9ab96ec3d837e2568817abc41d593fac1c4fcad8565b45b29c5f4472f5e";
+ 
+ const HUMANOID_BONES = Object.freeze([
+   "root",
+@@ -289,12 +291,12 @@
+   const jawCalibrationAvailable=Boolean(avatarSha256===JAW_AVATAR_SHA256 && bones.jaw?.name==='Jaw_4' &&
+     lowerLipGroup?.isBone && lowerLipGroup.parent===bones.jaw.parent);
+   if(jawCalibrationAvailable)facialRest.set(lowerLipGroup,{position:lowerLipGroup.position.clone(),quaternion:lowerLipGroup.quaternion.clone()});
+-  // Frozen v11 and neutral v12/v13 have a separate manual-only mouth driver.
+-  // v12/v13 must remain closed if its controls fail validation, never jaw-only.
++  // Frozen v11 and neutral v12/v13/v14A have a separate manual-only mouth driver.
++  // v12/v13/v14A must remain closed if its controls fail validation, never jaw-only.
+   // Never reuse the legacy
+   // source-jaw calibration or enable it from matching bone names alone.
+   const mouthCorners=["Lip_L007_8", "Lip_R007_11"].map(name=>root.getObjectByName?.(name));
+-  const manualMouthRequired=avatarSha256===GODETTE_V12_SHA256 || avatarSha256===GODETTE_V13_SHA256;
++  const manualMouthRequired=avatarSha256===GODETTE_V12_SHA256 || avatarSha256===GODETTE_V13_SHA256 || avatarSha256===GODETTE_V14A_SHA256;
+   const manualMouthAvailable=Boolean((avatarSha256===GODETTE_V11_SHA256 || manualMouthRequired) && profile.id==='godette-v1' &&
+     bones.jaw?.name==='Jaw_4' && lowerLipGroup?.isBone && lowerLipGroup.parent===bones.jaw.parent &&
+     mouthCorners.every(bone=>bone?.isBone && bone.parent===lowerLipGroup));
+--- /dev/null
++++ b/slbridge/animation/godette_v14a_presentation.py
+@@ -0,0 +1,93 @@
++"""Publish the frozen Godette v14a avatar without replacing any motion archive.
++
++This is independent of the legacy, source/target-bound jaw calibration and of
++SignSparK generation. It never imports that calibration, copies baked exports,
++or changes the source catalog, corpus, motion data or review status.
++"""
++from __future__ import annotations
++
++from copy import deepcopy
++import hashlib
++from importlib.resources import files
++import json
++import os
++from pathlib import Path
++import re
++import tempfile
++
++from .presentation import PresentationBundle
++
++AVATAR_SHA256 = '535fc9ab96ec3d837e2568817abc41d593fac1c4fcad8565b45b29c5f4472f5e'
++AVATAR_NAME = 'godette-reference-v14a.glb'
++_MAX_AVATAR_BYTES = 32 * 1024 * 1024
++_DIGEST = re.compile(r'[0-9a-f]{64}\Z')
++
++
++def build_godette_v14a_presentation(output, *, avatar, catalog):
++    """Create a new, validated avatar-only bundle from a real registry catalog.
++
++    ``catalog`` is MotionRegistry.catalog(), not a synthesized six-pilot list.
++    All six frozen source bindings must still match. Unrelated library and
++    generated motions remain in their original registries; this function
++    neither changes nor exports them. Existing output directories are refused.
++    """
++    output = Path(output).absolute()
++    if output.exists() or output.is_symlink():
++        raise ValueError('Presentation output must be a new directory')
++    archive_sha = catalog.get('archive_sha256') if isinstance(catalog, dict) else None
++    assets = catalog.get('assets') if isinstance(catalog, dict) else None
++    if (not isinstance(archive_sha, str) or not _DIGEST.fullmatch(archive_sha)
++            or not isinstance(assets, list)):
++        raise ValueError('Invalid source archive catalog')
++    sources = {}
++    for item in assets:
++        if (not isinstance(item, dict) or not isinstance(item.get('id'), str)
++                or not isinstance(item.get('sha256'), str) or not _DIGEST.fullmatch(item['sha256'])):
++            raise ValueError('Invalid presentation source catalog')
++        if item['id'] in sources:
++            raise ValueError('Presentation source catalog has duplicate identities')
++        sources[item['id']] = item['sha256']
++    resources = files(__package__)
++    manifest = json.loads(resources.joinpath('godette_v14a_manifest.json').read_text(encoding='utf8'))
++    for pilot in manifest['pilots']:
++        if sources.get(pilot['asset_id']) != pilot['source_motion_sha256']:
++            raise ValueError('Godette v14a presentation pilot source mismatch: ' + pilot['asset_id'])
++        pilot.update(language_review='unverified', motion_review='unverified', expression_review='unverified')
++    with Path(avatar).open('rb') as stream:
++        data = stream.read(_MAX_AVATAR_BYTES + 1)
++    if not data or len(data) > _MAX_AVATAR_BYTES:
++        raise ValueError('Godette v14a avatar exceeds size limit')
++    if hashlib.sha256(data).hexdigest() != AVATAR_SHA256:
++        raise ValueError('Frozen Godette v14a avatar SHA256 mismatch')
++    manifest.update(avatar=AVATAR_NAME, files={AVATAR_NAME: AVATAR_SHA256},
++                    source_archive_sha256=archive_sha, status='research_candidate',
++                    export_supported=False, automatic_nonmanual_supported=False,
++                    language_review='unverified', motion_review='unverified', expression_review='unverified')
++    output.parent.mkdir(parents=True, exist_ok=True)
++    with tempfile.TemporaryDirectory(prefix='.' + output.name + '-', dir=output.parent) as name:
++        staging = Path(name)
++        (staging / AVATAR_NAME).write_bytes(data)
++        (staging / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
++        (staging / 'ATTRIBUTION.md').write_text(
++            resources.joinpath('godette_v14a_attribution.md').read_text(encoding='utf8'), encoding='utf8')
++        PresentationBundle(staging, assets)
++        # mkdir is an exclusive cross-platform claim. Check-then-rename would
++        # replace a concurrently created empty directory on POSIX. Validate
++        # first, claim the new directory, then publish manifest.json LAST.
++        # Readers should open the bundle only after this builder returns.
++        try:
++            output.mkdir()
++        except FileExistsError as exc:
++            raise ValueError('Presentation output must be a new directory') from exc
++        published = []
++        try:
++            for filename in (AVATAR_NAME, 'ATTRIBUTION.md', 'manifest.json'):
++                os.rename(staging / filename, output / filename)
++                published.append(output / filename)
++        except OSError:
++            for path in reversed(published):
++                path.unlink(missing_ok=True)
++            output.rmdir()
++            raise
++    return deepcopy(manifest)
++
+--- /dev/null
++++ b/slbridge/animation/godette_v14a_manifest.json
+@@ -0,0 +1,245 @@
++{
++  "schema_version": 1,
++  "avatar": "godette-reference-v14a.glb",
++  "processing_version": "godette-v14a-garment-shape-manual-mouth-v1",
++  "attribution": "Godette (Rigged) by zahlenmaler, CC BY 4.0. Modified hairstyle, clothing, shoes, materials and clothing skin weights; v12 neutral lip-bone default pose and shoe/ankle refinements; v13 reference-guided clothing contours, trouser weights and lower-body default pose. v14A garment POSITION/NORMAL-only shape refinement, preserving v13 nodes, defaults, inverse bind matrices and skin weights. Original face, hands and 227-bone skeleton retained. Source: https://sketchfab.com/3d-models/godette-rigged-dd05b69799a2438e97c90d166f6e416a ; License: https://creativecommons.org/licenses/by/4.0/",
++  "rig_profile": {
++    "id": "godette-v1",
++    "motionSpace": "humanoid-local-v1",
++    "bones": {
++      "root": [
++        "Root_225"
++      ],
++      "body": [
++        "Body_220"
++      ],
++      "hips": [
++        "Hip_218"
++      ],
++      "spine": [
++        "Spine_1_199"
++      ],
++      "chest": [
++        "Spine_2_198"
++      ],
++      "upperChest": [
++        "Ribcage_197"
++      ],
++      "neck": [
++        "Neck_1_132"
++      ],
++      "neck2": [
++        "Neck_2_131"
++      ],
++      "neck3": [
++        "Neck_3_130"
++      ],
++      "head": [
++        "Head_129"
++      ],
++      "rightShoulder": [
++        "ClavicR_192",
++        "Clavic.R_192"
++      ],
++      "rightUpperArm": [
++        "Arm_Upper_1R_187",
++        "Arm_Upper_1.R_187"
++      ],
++      "rightLowerArm": [
++        "Arm_Lower_1R_185",
++        "Arm_Lower_1.R_185"
++      ],
++      "rightHand": [
++        "HandR_184",
++        "Hand.R_184"
++      ],
++      "leftShoulder": [
++        "ClavicL_162",
++        "Clavic.L_162"
++      ],
++      "leftUpperArm": [
++        "Arm_Upper_1L_157",
++        "Arm_Upper_1.L_157"
++      ],
++      "leftLowerArm": [
++        "Arm_Lower_1L_155",
++        "Arm_Lower_1.L_155"
++      ],
++      "leftHand": [
++        "HandL_154",
++        "Hand.L_154"
++      ],
++      "rightThumbMetacarpal": [
++        "ThumbR_178",
++        "Thumb.R_178"
++      ],
++      "rightThumbProximal": [
++        "ThumbR002_177",
++        "Thumb.R.002_177"
++      ],
++      "rightThumbDistal": [
++        "ThumbR001_176",
++        "Thumb.R.001_176"
++      ],
++      "rightIndexProximal": [
++        "Finger_1R_166",
++        "Finger_1.R_166"
++      ],
++      "rightIndexIntermediate": [
++        "Finger_1R002_165",
++        "Finger_1.R.002_165"
++      ],
++      "rightIndexDistal": [
++        "Finger_1R001_164",
++        "Finger_1.R.001_164"
++      ],
++      "rightMiddleProximal": [
++        "Finger_2R_169",
++        "Finger_2.R_169"
++      ],
++      "rightMiddleIntermediate": [
++        "Finger_2R002_168",
++        "Finger_2.R.002_168"
++      ],
++      "rightMiddleDistal": [
++        "Finger_2R001_167",
++        "Finger_2.R.001_167"
++      ],
++      "rightRingProximal": [
++        "Finger_3R_172",
++        "Finger_3.R_172"
++      ],
++      "rightRingIntermediate": [
++        "Finger_3R002_171",
++        "Finger_3.R.002_171"
++      ],
++      "rightRingDistal": [
++        "Finger_3R001_170",
++        "Finger_3.R.001_170"
++      ],
++      "rightLittleProximal": [
++        "Finger_4R_175",
++        "Finger_4.R_175"
++      ],
++      "rightLittleIntermediate": [
++        "Finger_4R002_174",
++        "Finger_4.R.002_174"
++      ],
++      "rightLittleDistal": [
++        "Finger_4R001_173",
++        "Finger_4.R.001_173"
++      ],
++      "leftThumbMetacarpal": [
++        "ThumbL_148",
++        "Thumb.L_148"
++      ],
++      "leftThumbProximal": [
++        "ThumbL002_147",
++        "Thumb.L.002_147"
++      ],
++      "leftThumbDistal": [
++        "ThumbL001_146",
++        "Thumb.L.001_146"
++      ],
++      "leftIndexProximal": [
++        "Finger_1L_136",
++        "Finger_1.L_136"
++      ],
++      "leftIndexIntermediate": [
++        "Finger_1L002_135",
++        "Finger_1.L.002_135"
++      ],
++      "leftIndexDistal": [
++        "Finger_1L001_134",
++        "Finger_1.L.001_134"
++      ],
++      "leftMiddleProximal": [
++        "Finger_2L_139",
++        "Finger_2.L_139"
++      ],
++      "leftMiddleIntermediate": [
++        "Finger_2L002_138",
++        "Finger_2.L.002_138"
++      ],
++      "leftMiddleDistal": [
++        "Finger_2L001_137",
++        "Finger_2.L.001_137"
++      ],
++      "leftRingProximal": [
++        "Finger_3L_142",
++        "Finger_3.L_142"
++      ],
++      "leftRingIntermediate": [
++        "Finger_3L002_141",
++        "Finger_3.L.002_141"
++      ],
++      "leftRingDistal": [
++        "Finger_3L001_140",
++        "Finger_3.L.001_140"
++      ],
++      "leftLittleProximal": [
++        "Finger_4L_145",
++        "Finger_4.L_145"
++      ],
++      "leftLittleIntermediate": [
++        "Finger_4L002_144",
++        "Finger_4.L.002_144"
++      ],
++      "leftLittleDistal": [
++        "Finger_4L001_143",
++        "Finger_4.L.001_143"
++      ],
++      "jaw": [
++        "Jaw_4"
++      ],
++      "leftUpperEyelid": [
++        "Eyelid_Control_UpperL_14"
++      ],
++      "rightUpperEyelid": [
++        "Eyelid_Control_UpperR_15"
++      ],
++      "leftLowerEyelid": [
++        "Eyelid_Control_LowerL_16"
++      ],
++      "rightLowerEyelid": [
++        "Eyelid_Control_LowerR_17"
++      ]
++    }
++  },
++  "files": {
++    "godette-reference-v14a.glb": "535fc9ab96ec3d837e2568817abc41d593fac1c4fcad8565b45b29c5f4472f5e"
++  },
++  "pilots": [
++    {
++      "asset_id": "new-1918b4f42eac7d78-cap-0009",
++      "source_motion_sha256": "02e3cbfaceca600f560b83ccfa5787590ab19ca19a4429fe7336db65e91547af",
++      "text": "认识你很高兴"
++    },
++    {
++      "asset_id": "pilot-greeting-answer-002",
++      "source_motion_sha256": "0087d5024d320ea2564640f538e4cc7a8ff06f36898f9875c32d9add94ed8a6f",
++      "text": "是啊，你过得好不好？"
++    },
++    {
++      "asset_id": "pilot-greeting-how-004",
++      "source_motion_sha256": "0087d5024d320ea2564640f538e4cc7a8ff06f36898f9875c32d9add94ed8a6f",
++      "text": "很好，你呢？"
++    },
++    {
++      "asset_id": "pilot-greeting-busy-005",
++      "source_motion_sha256": "0087d5024d320ea2564640f538e4cc7a8ff06f36898f9875c32d9add94ed8a6f",
++      "text": "工作忙吗？"
++    },
++    {
++      "asset_id": "pilot-hospital-pay-013",
++      "source_motion_sha256": "0087d5024d320ea2564640f538e4cc7a8ff06f36898f9875c32d9add94ed8a6f",
++      "text": "先交费，然后去取药。"
++    },
++    {
++      "asset_id": "new-0ad6eaefc7647487-cap-0067",
++      "source_motion_sha256": "91a8f852780699f4614279c7680c2c236aa4769de03f30ed5e2133b55e5b6c80",
++      "text": "我去开会汇报抽样调查落实的情况",
++      "temporal_profile": "source-quaternion-temporal-v1"
++    }
++  ]
++}
+--- /dev/null
++++ b/slbridge/animation/godette_v14a_attribution.md
+@@ -0,0 +1,20 @@
++# Attribution
++
++**Godette (Rigged)** by **zahlenmaler**.
++
++Source: https://sketchfab.com/3d-models/godette-rigged-dd05b69799a2438e97c90d166f6e416a
++
++License: Creative Commons Attribution 4.0 International (CC BY 4.0).
++https://creativecommons.org/licenses/by/4.0/
++
++This is a modified version. Changes include new hair, clothing, shoes, recolored/reworked materials, clothing skin weights and a continuous trouser pelvis/crotch/leg surface. The original character's face and hands and original 227-bone skeleton are retained. This is not CC0 and does not remove the source author's attribution requirements.
++
++Original source GLB SHA-256:
++97c3bcc37aeb0212203376ba3e69c4c7346357dcef8e2b626768e96ecfe1dc69
++
++V12 additionally changes trouser and ankle contours, two generated ankle skin weights, adds solid shoe soles, and replaces 16 lip-bone default translations with a neutral pose. Original face/hand mesh data and weights and the original 227-bone rest skeleton are retained. This is a research candidate, not linguistic mouth-shape calibration.
++
++V13 further refines seven clothing meshes, trouser skin weights and 13 lower-body default pose channels to match the supplied visual reference. It preserves all 227 original rest bones and inverse-bind matrices, plus the v12 neutral lip nodes, original face/hands and remaining materials/UVs.
++
++
++V14A modifies only POSITION and NORMAL attributes of 12 garment meshes. It preserves the exact v13 nodes and default transforms, inverse bind matrices, skin weights, face and hands, materials, UVs and topology. It remains a research candidate, not linguistic, visual, or collision acceptance.
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -59,7 +59,7 @@
+ [tool.setuptools.package-data]
+ slbridge = ["resources/*.json"]
+ "slbridge.slrt" = ["NOTICE.md"]
+-"slbridge.animation" = ["godette_v11_manifest.json", "godette_v11_attribution.md", "godette_v12_manifest.json", "godette_v12_attribution.md", "godette_v13_manifest.json", "godette_v13_attribution.md", "web/*.html", "web/*.css", "web/*.js", "web/*.mjs", "web/NOTICE.md"]
++"slbridge.animation" = ["godette_v11_manifest.json", "godette_v11_attribution.md", "godette_v12_manifest.json", "godette_v12_attribution.md", "godette_v13_manifest.json", "godette_v13_attribution.md", "godette_v14a_manifest.json", "godette_v14a_attribution.md", "web/*.html", "web/*.css", "web/*.js", "web/*.mjs", "web/NOTICE.md"]
+ 
+ [tool.pytest.ini_options]
+ testpaths = ["tests"]
+--- /dev/null
++++ b/tests/animation_godette_v14a.test.mjs
+@@ -0,0 +1,97 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {pathToFileURL} from 'node:url';
++import fs from 'node:fs';
++import vm from 'node:vm';
++import {PlaybackClock} from '../slbridge/animation/web/player-core.mjs';
++import {createHumanoidRig, GODETTE_PROFILE} from '../slbridge/animation/web/rig.js';
++import {applyExpression} from '../slbridge/animation/web/expression.mjs';
++import {JAW_AVATAR_SHA256, JAW_TEMPLATE_SHA256, JAW_PROFILE, jawCandidateForClip} from '../slbridge/animation/web/nonmanual.mjs';
++// Replaced only after the model author freezes and independently hashes the bytes.
++const V14A_SHA='535fc9ab96ec3d837e2568817abc41d593fac1c4fcad8565b45b29c5f4472f5e';
++const V11_SHA='e4a5766d98ab53871415da3ef4609c4848386c8b4de2958d5e420a8d7524d476';
++const THREE=process.env.ANIMATION_THREE_MODULE?await import(pathToFileURL(process.env.ANIMATION_THREE_MODULE)):null;
++const options={skip:!THREE&&'set ANIMATION_THREE_MODULE to the deployed Three.js module'};
++function fixture(avatarSha256=V14A_SHA, profile=GODETTE_PROFILE){
++  const root=new THREE.Group(),head=new THREE.Bone(),jaw=new THREE.Bone(),lower=new THREE.Bone();
++  head.name='Head_129';jaw.name='Jaw_4';lower.name='Lips_Lower_13';root.add(head);head.add(jaw,lower);
++  for(const name of ['Lip_L007_8','Lip_R007_11']){
++    const bone=new THREE.Bone();bone.name=name;bone.position.set(name.includes('L')?.02:-.02,.0015,.01);lower.add(bone);
++  }
++  return {root,jaw,lower,rig:createHumanoidRig(root,profile,{avatarSha256})};
++}
++function snapshot(root){const nodes=[];root.traverse(n=>nodes.push({name:n.name,p:n.position.toArray(),q:n.quaternion.toArray(),s:n.scale.toArray()}));return nodes;}
++
++test('frozen v14a activates coordinated manual mouth only and never automatic jaw',options,()=>{
++  const {root,rig,jaw,lower}=fixture(),base=snapshot(root);
++  assert.equal(rig.manualMouthAvailable,true);assert.equal(rig.jawCalibrationAvailable,false);
++  assert.equal(rig.applyCalibratedJaw(.08),false);
++  applyExpression(rig,{}, {jawRadians:.08});assert.deepEqual(snapshot(root),base);
++  applyExpression(rig,{jawOpen:1},{jawRadians:.16});
++  const expected=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),.04);
++  assert.ok(jaw.quaternion.angleTo(expected)<1e-7);assert.ok(lower.quaternion.angleTo(expected)<1e-7);
++});
++
++test('v14a 101 levels, backward samples and both resets restore the authored neutral baseline',options,()=>{
++  const {root,rig}=fixture(),base=snapshot(root);
++  for(let i=0;i<=100;i++){
++    applyExpression(rig,{jawOpen:i/100});const first=snapshot(root);
++    applyExpression(rig,{jawOpen:1});applyExpression(rig,{jawOpen:i/100});assert.deepEqual(snapshot(root),first);
++  }
++  applyExpression(rig,{});assert.deepEqual(snapshot(root),base);
++  applyExpression(rig,{jawOpen:1});rig.reset();assert.deepEqual(snapshot(root),base);
++});
++
++test('v14a with invalid profile or mouth hierarchy stays closed instead of unsafe jaw-only fallback',options,()=>{
++  const invalidProfile=fixture(V14A_SHA,{...GODETTE_PROFILE,id:'other'});
++  const missingCorner=fixture();missingCorner.lower.remove(missingCorner.lower.children[0]);
++  const reparented=fixture();reparented.root.add(reparented.lower);
++  for(const {root} of [invalidProfile,missingCorner,reparented]){
++    const profile=root===invalidProfile.root?{...GODETTE_PROFILE,id:'other'}:GODETTE_PROFILE;
++    const rig=createHumanoidRig(root,profile,{avatarSha256:V14A_SHA}),base=snapshot(root);
++    assert.equal(rig.manualMouthAvailable,false);assert.equal(rig.jawCalibrationAvailable,false);
++    assert.equal(rig.manualJawMaxAngle,0);
++    applyExpression(rig,{jawOpen:1});assert.deepEqual(snapshot(root),base);
++  }
++});
++
++test('unknown bytes and legacy identity cannot gain the frozen manual driver',options,()=>{
++  for(const sha of [null,'unknown','f'.repeat(64),JAW_AVATAR_SHA256]){
++    const {rig}=fixture(sha);assert.equal(rig.manualMouthAvailable,false);
++    assert.equal(rig.jawCalibrationAvailable,sha===JAW_AVATAR_SHA256);
++  }
++  assert.equal(fixture(V11_SHA).rig.manualMouthAvailable,true);
++  assert.equal(fixture('a7942f7a69e8fb078d50767e85944c0e59b47dc20b40479ab86d8c16513717c4').rig.manualMouthAvailable,true);
++});
++
++test('v14a cannot relabel the legacy automatic candidate',()=>{
++  const candidate={profile:JAW_PROFILE,source_joint:22,source_template_sha256:JAW_TEMPLATE_SHA256,
++    target_avatar_sha256:JAW_AVATAR_SHA256,status:'research_candidate',export_supported:false};
++  const clip={template_sha256:JAW_TEMPLATE_SHA256,nonmanual_candidate:candidate};
++  assert.equal(jawCandidateForClip(clip,V14A_SHA),null);
++  assert.equal(jawCandidateForClip({...clip,nonmanual_candidate:{...candidate,target_avatar_sha256:V14A_SHA}},V14A_SHA),null);
++});
++
++
++test('stage playback keeps frozen v14a automatic jaw unavailable and reports only manual opening',options,async()=>{
++  const source=fs.readFileSync(new URL('../slbridge/animation/web/stage.js',import.meta.url),'utf8')
++    .replace(/^import .*;\r?\n/gm,'').replace('export class MotionStage','class MotionStage')+'\nMotionStage;';
++  const Stage=vm.runInNewContext(source,{performance:{now:()=>1000},PlaybackClock,applyExpression,jawCandidateForClip,MAX_JAW_ANGLE:.16});
++  const {root,rig,jaw,lower}=fixture(),base=snapshot(root),stage=Object.create(Stage.prototype);
++  const tracks={original:[{},{}],improved:[{},{}],bounds:{},hands:{}};
++  Object.assign(stage,{clock:new PlaybackClock(),ready:Promise.resolve(),cache:new Map([['clip',tracks]]),profile:'improved',
++    presentation:{avatar_sha256:V14A_SHA,pilots:[]},renderer:{render(){}},rig,model:root,
++    originalRig:{interpolate(){},reset(){}},originalModel:{updateMatrixWorld(){}},poseNeutral(){}});
++  const clip={frames:2,fps:30,poses:Array.from({length:2},()=>Array.from({length:55},()=>[0,0,0])),
++    template_sha256:JAW_TEMPLATE_SHA256,nonmanual_candidate:{profile:JAW_PROFILE,source_joint:22,
++      source_template_sha256:JAW_TEMPLATE_SHA256,target_avatar_sha256:JAW_AVATAR_SHA256,status:'research_candidate',export_supported:false}};
++  await stage.loadMotion({clip,parents:[]},'clip',()=>true,'source');
++  assert.equal(stage.nonmanualAvailable,false);assert.equal(stage.nonmanualEnabled,false);assert.deepEqual(snapshot(root),base);
++  stage.setNonmanualEnabled(true);assert.equal(stage.nonmanualEnabled,false);
++  stage.setExpression({jawOpen:.5});assert.equal(stage.jawAngle(0),.02);
++  const expected=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),.02);
++  assert.ok(jaw.quaternion.angleTo(expected)<1e-7);assert.ok(lower.quaternion.angleTo(expected)<1e-7);
++  const review=stage.exportReview();assert.equal(review.nonmanual.angle_radians,.02);assert.equal(review.nonmanual.profile,null);
++  assert.equal(review.nonmanual.available,false);assert.equal(review.nonmanual.export_supported,false);
++  stage.stop();assert.deepEqual(snapshot(root),base);
++});
+--- /dev/null
++++ b/tests/animation_godette_v14a_glb.test.mjs
+@@ -0,0 +1,79 @@
++// Actual GLTFLoader and CPU skinning. Texture decode is stubbed, not geometry.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import crypto from 'node:crypto';
++import {pathToFileURL} from 'node:url';
++import {createHumanoidRig} from '../slbridge/animation/web/rig.js';
++import {applyExpression} from '../slbridge/animation/web/expression.mjs';
++const V14A_SHA='535fc9ab96ec3d837e2568817abc41d593fac1c4fcad8565b45b29c5f4472f5e';
++const enabled=process.env.ANIMATION_THREE_MODULE&&process.env.ANIMATION_GLTF_LOADER&&process.env.ANIMATION_V14A_AVATAR_GLB;
++
++test('frozen v14a real loader and skinned geometry remain stable through 101 manual mouth levels and neutral reset',
++  {skip:!enabled&&'set ANIMATION_THREE_MODULE, ANIMATION_GLTF_LOADER and ANIMATION_V14A_AVATAR_GLB'},async()=>{
++  const THREE=await import(pathToFileURL(process.env.ANIMATION_THREE_MODULE));
++  const {GLTFLoader}=await import(pathToFileURL(process.env.ANIMATION_GLTF_LOADER));
++  const bytes=fs.readFileSync(process.env.ANIMATION_V14A_AVATAR_GLB);
++  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),V14A_SHA,'test only frozen candidate bytes');
++  const loader=new GLTFLoader();
++  loader.register(parser=>{parser.loadTexture=()=>Promise.resolve(new THREE.Texture());return {name:'CPU_GEOMETRY_ONLY_TEXTURE_STUB'};});
++  const gltf=await new Promise((resolve,reject)=>loader.parse(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'',resolve,reject));
++  const root=gltf.scene,meshes=[],bones=[];
++  root.traverse(node=>{if(node.isSkinnedMesh)meshes.push(node);if(node.isBone)bones.push(node);});
++  const update=()=>{root.updateMatrixWorld(true);new Set(meshes.map(m=>m.skeleton)).forEach(s=>s.update());};
++  const points=m=>Array.from({length:m.geometry.attributes.position.count},(_,i)=>m.getVertexPosition(i,new THREE.Vector3()).applyMatrix4(m.matrixWorld));
++  const capture=()=>bones.map(b=>({name:b.name,p:b.position.toArray(),q:b.quaternion.toArray(),s:b.scale.toArray()}));
++  const rig=createHumanoidRig(root,undefined,{avatarSha256:V14A_SHA});
++  assert.equal(rig.isSigningReady,true);assert.equal(rig.manualMouthAvailable,true);assert.equal(rig.jawCalibrationAvailable,false);
++  assert.equal(bones.length,227);update();
++  const retained=meshes.filter(m=>/^Object_0(?:_\d+)?$/.test(m.name));assert.equal(retained.length,5);
++  const base=new Map(meshes.map(m=>[m,points(m)])),baseBones=capture();
++  const faces=[],cross=(P,t)=>P[t[1]].clone().sub(P[t[0]]).cross(P[t[2]].clone().sub(P[t[0]]));
++  for(const m of retained){
++    const P=base.get(m),idx=m.geometry.index?.array||Array.from({length:P.length},(_,i)=>i);
++    for(let i=0;i<idx.length;i+=3){const t=Array.from(idx.slice(i,i+3)),n=cross(P,t);if(n.length()/2>1e-8)faces.push({m,t,n});}
++  }
++  assert.ok(faces.length>8000,'check retained face, hand and skin triangles, not just a sparse facial fixture');
++  const lower=root.getObjectByName('Teeth_Lower_12'),upper=root.getObjectByName('Teeth_Upper_71');
++  const lo=lower.getWorldPosition(new THREE.Vector3()),up=upper.getWorldPosition(new THREE.Vector3());let previous=lo.y;
++  const report={candidate_sha256:V14A_SHA,three_revision:THREE.REVISION,intensity_samples:101,bones:bones.length,
++    retained_meshes:retained.map(m=>({name:m.name,vertices:m.geometry.attributes.position.count})),triangle_count:faces.length,
++    relative_normal_reversal_samples:0,minimum_area_ratio:1,maximum_area_ratio:1,maximum_edge_ratio:1,maximum_upper_teeth_motion_m:0};
++  for(let k=0;k<=100;k++){
++    applyExpression(rig,{jawOpen:k/100});update();const y=lower.getWorldPosition(new THREE.Vector3()).y;
++    assert.ok(y<=previous+1e-10,'lower teeth should open monotonically downward');previous=y;
++    report.maximum_upper_teeth_motion_m=Math.max(report.maximum_upper_teeth_motion_m,upper.getWorldPosition(new THREE.Vector3()).distanceTo(up));
++    const curr=new Map(retained.map(m=>[m,points(m)]));
++    for(const face of faces){
++      const P=curr.get(face.m),n=cross(P,face.t),ratio=n.length()/face.n.length();
++      assert.ok(Number.isFinite(ratio));report.minimum_area_ratio=Math.min(report.minimum_area_ratio,ratio);report.maximum_area_ratio=Math.max(report.maximum_area_ratio,ratio);
++      if(n.dot(face.n)<0)report.relative_normal_reversal_samples++;
++      for(let j=0;j<3;j++){const a=face.t[j],b=face.t[(j+1)%3],L=base.get(face.m)[a].distanceTo(base.get(face.m)[b]);
++        if(L>1e-9)report.maximum_edge_ratio=Math.max(report.maximum_edge_ratio,P[a].distanceTo(P[b])/L);}
++    }
++    const current=capture();applyExpression(rig,{jawOpen:1});applyExpression(rig,{jawOpen:k/100});assert.deepEqual(capture(),current);
++  }
++  report.lower_teeth_drop_m=lo.y-previous;
++  report.maximum_nonface_mesh_motion_m=0;
++  for(const m of meshes.filter(m=>!retained.includes(m))){const P=points(m),B=base.get(m);for(let i=0;i<P.length;i++)report.maximum_nonface_mesh_motion_m=Math.max(report.maximum_nonface_mesh_motion_m,P[i].distanceTo(B[i]));}
++  const openBones=capture();
++  applyExpression(rig,{});update();assert.deepEqual(capture(),baseBones);
++  report.maximum_reset_vertex_error_m=0;
++  for(const m of meshes){const P=points(m),B=base.get(m);for(let i=0;i<P.length;i++)report.maximum_reset_vertex_error_m=Math.max(report.maximum_reset_vertex_error_m,P[i].distanceTo(B[i]));}
++  applyExpression(rig,{jawOpen:1});rig.reset();assert.deepEqual(capture(),baseBones);
++  applyExpression(rig,{}, {jawRadians:.16});assert.deepEqual(capture(),baseBones,'automatic jaw must not move v14a');
++  assert.equal(report.relative_normal_reversal_samples,0);
++  assert.ok(report.minimum_area_ratio>.8);assert.ok(report.maximum_area_ratio<3.1);assert.ok(report.maximum_edge_ratio<1.75);
++  assert.ok(report.lower_teeth_drop_m>.003);assert.equal(report.maximum_upper_teeth_motion_m,0);
++  assert.equal(report.maximum_nonface_mesh_motion_m,0);assert.equal(report.maximum_reset_vertex_error_m,0);
++  report.reset_node_component_exact=true;report.repeated_backward_node_component_exact=true;
++  report.limits=['CPU GLTFLoader with stubbed texture decode, not WebGL/browser visual certification.',
++    'Normal and area checks are relative to the neutral baseline, not proof of absolute manifoldness or absence of collision.',
++    'No semantic mouthing, lip sync, corpus, GPU generation or mobile performance certification.'];
++  if(process.env.ANIMATION_V14A_REPORT_DIR){
++    const dir=process.env.ANIMATION_V14A_REPORT_DIR;fs.mkdirSync(dir,{recursive:true});
++    fs.writeFileSync(path.join(dir,`mouth-skin-three-${THREE.REVISION}.json`),JSON.stringify(report,null,2)+'\n');
++    fs.writeFileSync(path.join(dir,'mouth-open1-nodes.json'),JSON.stringify(openBones,null,2)+'\n');
++  }
++});
+--- /dev/null
++++ b/tests/test_v14a_presentation.py
+@@ -0,0 +1,120 @@
++"""Builder contract tests using a synthetic catalog, not MotionRegistry end-to-end.
++
++The optional frozen-GLB check requires ANIMATION_V14A_AVATAR_GLB. Unit tests
++use fixture bytes with a test-only expected digest; production identity is unchanged.
++"""
++import hashlib
++from importlib.resources import files
++import json
++import os
++from pathlib import Path
++import struct
++
++import pytest
++from slbridge.animation import godette_v14a_presentation as builder
++
++
++def sources():
++    base = json.loads(files('slbridge.animation').joinpath('godette_v13_manifest.json').read_text(encoding='utf8'))
++    return base, {'archive_sha256': 'a' * 64, 'assets': [
++        {'id': p['asset_id'], 'sha256': p['source_motion_sha256']} for p in base['pilots']
++    ]}
++
++
++@pytest.fixture
++def fixture_avatar(tmp_path, monkeypatch):
++    document = json.dumps({'asset': {'version': '2.0'}}).encode()
++    document += b' ' * (-len(document) % 4)
++    data = struct.pack('<4sIIII', b'glTF', 2, 20 + len(document), len(document), 0x4e4f534a) + document
++    avatar = tmp_path / 'fixture.glb'
++    avatar.write_bytes(data)
++    monkeypatch.setattr(builder, 'AVATAR_SHA256', hashlib.sha256(data).hexdigest())
++    return avatar
++
++
++def assert_bundle(output, avatar, base, catalog):
++    manifest = builder.build_godette_v14a_presentation(output, avatar=avatar, catalog=catalog)
++    assert manifest['files'] == {'godette-reference-v14a.glb': hashlib.sha256(avatar.read_bytes()).hexdigest()}
++    assert manifest['rig_profile'] == base['rig_profile']
++    assert manifest['pilots'] == [{**p, 'language_review': 'unverified', 'motion_review': 'unverified', 'expression_review': 'unverified'} for p in base['pilots']]
++    assert manifest['automatic_nonmanual_supported'] is False
++    assert manifest['export_supported'] is False
++    assert manifest['status'] == 'research_candidate'
++    assert (output / 'ATTRIBUTION.md').is_file()
++    assert (output / builder.AVATAR_NAME).read_bytes() == avatar.read_bytes()
++    return manifest
++
++
++def test_synthetic_catalog_bundle_preserves_all_six_source_bindings(tmp_path, fixture_avatar):
++    base, catalog = sources()
++    assert len(base['pilots']) == 6
++    assert_bundle(tmp_path / 'bundle', fixture_avatar, base, catalog)
++
++
++@pytest.mark.parametrize('mutation, message', [
++    ('missing', 'pilot source mismatch'), ('duplicate', 'duplicate identities'),
++    ('wrong_source', 'pilot source mismatch'), ('bad_archive', 'Invalid source archive catalog'),
++    ('bad_source', 'Invalid presentation source catalog'),
++])
++def test_invalid_catalog_rejected_without_output(tmp_path, fixture_avatar, mutation, message):
++    _, catalog = sources()
++    if mutation == 'missing': catalog['assets'].pop()
++    elif mutation == 'duplicate': catalog['assets'].append(dict(catalog['assets'][0]))
++    elif mutation == 'wrong_source': catalog['assets'][0]['sha256'] = 'f' * 64
++    elif mutation == 'bad_archive': catalog['archive_sha256'] = 'invalid'
++    elif mutation == 'bad_source': catalog['assets'][0]['sha256'] = 'invalid'
++    output = tmp_path / 'bundle'
++    with pytest.raises(ValueError, match=message):
++        builder.build_godette_v14a_presentation(output, avatar=fixture_avatar, catalog=catalog)
++    assert not output.exists()
++
++
++def test_wrong_avatar_identity_rejected(tmp_path, fixture_avatar):
++    _, catalog = sources()
++    fixture_avatar.write_bytes(b'wrong identity')
++    with pytest.raises(ValueError, match='SHA256 mismatch'):
++        builder.build_godette_v14a_presentation(tmp_path / 'bundle', avatar=fixture_avatar, catalog=catalog)
++    assert not (tmp_path / 'bundle').exists()
++
++
++@pytest.mark.parametrize('kind', ['directory', 'symlink', 'dangling_symlink'])
++def test_existing_output_refused(tmp_path, fixture_avatar, kind):
++    _, catalog = sources()
++    output = tmp_path / 'bundle'
++    if kind == 'directory': output.mkdir()
++    else:
++        target = tmp_path / 'target'
++        if kind == 'symlink': target.mkdir()
++        try: output.symlink_to(target, target_is_directory=True)
++        except (OSError, NotImplementedError): pytest.skip('symlink creation unavailable on this platform')
++    with pytest.raises(ValueError, match='new directory'):
++        builder.build_godette_v14a_presentation(output, avatar=fixture_avatar, catalog=catalog)
++    if kind == 'directory': assert list(output.iterdir()) == []
++    else: assert output.is_symlink()
++
++
++def test_concurrently_created_empty_output_is_not_replaced(tmp_path, fixture_avatar, monkeypatch):
++    _, catalog = sources()
++    output = tmp_path / 'bundle'
++    original_mkdir = Path.mkdir
++    raced = []
++    def racing_mkdir(self, *args, **kwargs):
++        if self == output and not raced:
++            original_mkdir(self)
++            raced.append(True)
++        return original_mkdir(self, *args, **kwargs)
++    monkeypatch.setattr(Path, 'mkdir', racing_mkdir)
++    with pytest.raises(ValueError, match='new directory'):
++        builder.build_godette_v14a_presentation(output, avatar=fixture_avatar, catalog=catalog)
++    assert raced == [True]
++    assert output.is_dir() and list(output.iterdir()) == []
++
++
++def test_optional_real_frozen_glb_with_synthetic_catalog(tmp_path):
++    configured = os.environ.get('ANIMATION_V14A_AVATAR_GLB')
++    if not configured: pytest.skip('set ANIMATION_V14A_AVATAR_GLB for frozen-byte integration check')
++    avatar = Path(configured)
++    assert avatar.is_file(), 'configured ANIMATION_V14A_AVATAR_GLB must exist'
++    assert builder.AVATAR_SHA256 == '535fc9ab96ec3d837e2568817abc41d593fac1c4fcad8565b45b29c5f4472f5e'
++    base, catalog = sources()
++    assert_bundle(tmp_path / 'bundle', avatar, base, catalog)

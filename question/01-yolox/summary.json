@@ -1,0 +1,208 @@
+{
+  "created_at_utc": "2026-11-22T11:38:02.897864+00:00",
+  "purpose": "单切片 YOLOX 人物框可视化；不包含关键点提取、手语翻译或准确率评测。",
+  "source_video": "data/csl-daily/raw-video/S005980_P0000_T00.mp4",
+  "source_sha256": "653aa43fca6525972c8f5271acf0c6bacd6fa2423c6077087d6e5b8d5e1c1924",
+  "source_video_info": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 1280,
+        "height": 1280,
+        "avg_frame_rate": "30/1",
+        "nb_frames": "193"
+      }
+    ],
+    "format": {
+      "duration": "6.433333"
+    }
+  },
+  "slice": {
+    "mode": "pause",
+    "record": {
+      "name": "meeting-1.webm",
+      "size": 691045,
+      "type": "video/webm;codecs=vp8",
+      "meta": {
+        "epoch": 2,
+        "startSeconds": 0,
+        "endSeconds": 6.433333,
+        "reason": "end"
+      },
+      "saved_path": "artifacts/linux-runtime/segment-trace-S005980_P0000_T00-20261122/pause-1.webm"
+    },
+    "region": {
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1
+    },
+    "webm_sha256": "d43d4d9ea3b88c05df74cbf0929161f2e07c63628d379239f42b638c1021774b",
+    "webm_info": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 720,
+          "height": 720,
+          "avg_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "6.317774"
+      }
+    },
+    "converted_mp4_sha256": "909cc5e07879a50686dbebf2d6ee7f7281c8e7a5c18ee23fb7ca702ad92e4dff",
+    "converted_info": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 720,
+          "height": 720,
+          "avg_frame_rate": "107000/6179",
+          "nb_frames": "107"
+        }
+      ],
+      "format": {
+        "duration": "6.179000"
+      }
+    }
+  },
+  "model": {
+    "name": "YOLOX-tiny",
+    "weights": "models/uni-sign/rtmlib-cache/hub/checkpoints/yolox_tiny_8xb8-300e_humanart-6f3252f9.onnx",
+    "sha256": "ceb11c07298f95c50d7c5abeb906d03340c85f23aa79e3e66966e7fb6c307250",
+    "input_size_wh": [
+      416,
+      416
+    ],
+    "backend": "onnxruntime",
+    "active_providers": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "provider_options": {
+      "CPUExecutionProvider": {},
+      "CUDAExecutionProvider": {
+        "sdpa_kernel": "0",
+        "use_tf32": "1",
+        "fuse_conv_bias": "0",
+        "prefer_nhwc": "0",
+        "tunable_op_max_tuning_duration_ms": "0",
+        "enable_skip_layer_norm_strict_mode": "0",
+        "tunable_op_tuning_enable": "0",
+        "tunable_op_enable": "0",
+        "use_ep_level_unified_stream": "0",
+        "device_id": "0",
+        "has_user_compute_stream": "0",
+        "gpu_external_empty_cache": "0",
+        "cudnn_conv_algo_search": "EXHAUSTIVE",
+        "cudnn_conv1d_pad_to_nc1d": "0",
+        "gpu_mem_limit": "18446744073709551615",
+        "gpu_external_alloc": "0",
+        "gpu_external_free": "0",
+        "arena_extend_strategy": "kNextPowerOfTwo",
+        "do_copy_in_default_stream": "1",
+        "enable_cuda_graph": "0",
+        "user_compute_stream": "0",
+        "cudnn_conv_use_max_workspace": "1"
+      }
+    },
+    "rtmlib_source": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/model-support/uni_sign_source/demo/rtmlib-main/rtmlib/__init__.py",
+    "output_signature": [
+      {
+        "name": "dets",
+        "shape": [
+          1,
+          "Gatherdets_dim_1",
+          5
+        ]
+      },
+      {
+        "name": "labels",
+        "shape": [
+          1,
+          "Gatherlabels_dim_1"
+        ]
+      }
+    ],
+    "bbox_selection": "RTMLib 原始后处理：仅保留面积最大的一个人物框。",
+    "confidence_note": "原始 YOLOX 接口只返回坐标，因此图片未编造置信度。"
+  },
+  "processing": {
+    "decode": "cv2.VideoCapture.read，BGR，解码全部帧",
+    "detect_stride": 5,
+    "decoded_frames": 107,
+    "detection_calls": 22,
+    "detection_frame_indices": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      105
+    ],
+    "reused_box_frames": 85,
+    "frames_with_person_box": 107,
+    "timestamps": "ffprobe best_effort_timestamp_time，切片内时间，非原始视频精确帧时间",
+    "runtime_manifest_sha256": "74d4d00d0b6abb28c0ff6406261990d210baad2fb662e1ac59ced57018fab230",
+    "conversion_command": [
+      "/media/dglguser/datadisk/software/anaconda3/envs/rd4ad/bin/ffmpeg",
+      "-v",
+      "fatal",
+      "-xerror",
+      "-y",
+      "-i",
+      "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/question/01-yolox/input/segment.webm",
+      "-map",
+      "0:v:0",
+      "-an",
+      "-t",
+      "15.1",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "20",
+      "-pix_fmt",
+      "yuv420p",
+      "-threads",
+      "2",
+      "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/question/01-yolox/input/segment.mp4"
+    ]
+  },
+  "environment": {
+    "python": "/media/dglguser/datadisk/software/anaconda3/envs/signlanguage-bridge/bin/python",
+    "torch": "2.9.1+cu128",
+    "onnxruntime": "1.23.2",
+    "opencv": "4.11.0",
+    "cuda_visible_devices": "1",
+    "cuda_device_name": "NVIDIA GeForce RTX 4090"
+  },
+  "script_sha256": "3d0dddebed0bd43eae02aa8df668b6ac4e1141e1c461ecd6155128a55f147629",
+  "notes": [
+    "浏览器已将整个识别区域绘制为 720x720 的新录制视频，所以帧数不等于原视频的 193 帧。",
+    "绿色为本帧实际运行 YOLOX；橙色为沿用此前的检测框。",
+    "overview.jpg 的 12 张图均为实际检测帧；全部逐帧记录见 detections.json。",
+    "此演示仅验证可以运行并展示人物框，不代表手语识别准确率或模型验收结果。"
+  ]
+}

@@ -1,0 +1,302 @@
+diff --git a/docs/agents/model-evaluation-pitfalls.md b/docs/agents/model-evaluation-pitfalls.md
+index 14d1f2d..7b78116 100644
+--- a/docs/agents/model-evaluation-pitfalls.md
++++ b/docs/agents/model-evaluation-pitfalls.md
+@@ -500,3 +500,9 @@
+ - 后续接续使用[当前缺陷、证据与改进计划](https://github.com/betterway614/SignLanguage-Bridge/blob/codex/realtime-model-20261112/docs/superpowers/plans/2026-11-12-avatar-motion-quality.md)，按 AV-01～AV-13 缺陷和 M0～M6 依赖推进；历史原报告不改写。动作序列先准备、浏览器实时渲染、测试画布录制后回放必须分开描述，不将本批实验写成流式动作生成、直接实时采集或摄像头验收。本次只归档文档，没有新增运行或语义验收结论。
+ 
+ 模型分支的完整补充记录保留于[模型侧坑点记忆](model-evaluation-pitfalls-model-2026-11-12.md)。
++
++## Linux 本机浏览器访问与端口（2026-11-18）
++
++- **已修复服务监听，客户端连通待验证：** 浏览器位于另一台电脑时，绑定 `127.0.0.1:8879` 无法通过服务器 IP 访问。本地部署配置已显式使用 `--host 0.0.0.0`，重启身份匹配的网页进程；`10.45.25.55:8879` 的页面、模块、Three.js、GLB 和动作目录均实测 HTTP 200。识别服务继续通过回环地址供网页服务调用。
++- **防火墙放行待管理员执行：** UFW 已启用，日志记录外部连接访问 `DPT=8879` 被阻断；当前会话 `sudo -n` 需要密码，尚未修改防火墙。管理员可在服务器终端执行 `sudo ufw allow 8879/tcp`。服务器自身通过 IP 返回 200 不能替代客户端跨机连通验收。
++- **渲染验收边界：** 远程桌面浏览器曾报告 `Error creating WebGL context`；HTTP 资源成功、服务器 CUDA 可用均不能证明客户端 WebGL 2 或动画播放通过。本机浏览器渲染仍待验证，不按端口调整宣称三维播放已修复。
+diff --git a/slbridge/animation/web/communication/app.js b/slbridge/animation/web/communication/app.js
+index a75ea32..6f726f2 100644
+--- a/slbridge/animation/web/communication/app.js
++++ b/slbridge/animation/web/communication/app.js
+@@ -3,6 +3,7 @@ import {FastCompositionController} from '/generate/fast-composition-controller.m
+ import {GenerationController} from '/generate/generate-controller.mjs';
+ import {Conversation,readableTranscript} from './conversation.mjs';
+ import {RecognitionController} from './recognition-controller.mjs';
++import {createRequestId} from './request-id.mjs';
+ import {CameraCapture} from './capture.mjs';
+ import {RealtimeHandoffReceiver} from './conversation-transfer.mjs';
+ 
+@@ -183,7 +184,7 @@ function beginReply(mode=plannerReady?'fast':'generate',replay=false){
+   const text=$('reply-text').value;
+   if(!text.trim()||[...text].length>200){notice('请填写200字以内的中文。');return;}
+   if(!stageReady||(mode==='fast'&&!plannerReady)){notice('手语表达服务还在准备，请稍后重试。');return;}
+-  invalidateReply('');replyMode=mode;pendingReply={id:crypto.randomUUID(),replay};
++  invalidateReply('');replyMode=mode;pendingReply={id:createRequestId(),replay};
+   if(mode==='fast')fast.generate(text);else generator.generate(text,[...text].length>30?10:6);
+ }
+ function updateCapabilityList(){
+diff --git a/slbridge/animation/web/communication/caption-session.mjs b/slbridge/animation/web/communication/caption-session.mjs
+index 9901efa..edd19d3 100644
+--- a/slbridge/animation/web/communication/caption-session.mjs
++++ b/slbridge/animation/web/communication/caption-session.mjs
+@@ -1,4 +1,5 @@
+ import {RecognitionController} from './recognition-controller.mjs';
++import {createRequestId} from './request-id.mjs';
+ 
+ export const captionKind=kind=>kind==='text'?'句子草稿':kind==='gloss_sequence'?'手语词序列':kind==='classification'?'词语释义':'待核对文字';
+ export function clock(seconds){
+@@ -6,7 +7,7 @@ export function clock(seconds){
+ }
+ 
+ export class CaptionSession {
+-  constructor({fetcher=globalThis.fetch,uid=()=>crypto.randomUUID(),now=()=>new Date().toISOString(),onUpdate=()=>{},maxQueued=2,limit=200}={}){
++  constructor({fetcher=globalThis.fetch,uid=createRequestId,now=()=>new Date().toISOString(),onUpdate=()=>{},maxQueued=2,limit=200}={}){
+     if(!Number.isInteger(maxQueued)||maxQueued<1||maxQueued>4||!Number.isInteger(limit)||limit<1||limit>1000)throw new RangeError('Invalid caption budget');
+     this.uid=uid;this.now=now;this.onUpdate=onUpdate;this.maxQueued=maxQueued;this.limit=limit;
+     this.epoch=0;this.status='idle';this.inputFinished=false;this.language='csl';this.sourceLabel='共享画面';
+diff --git a/slbridge/animation/web/communication/recognition-controller.mjs b/slbridge/animation/web/communication/recognition-controller.mjs
+index e9aa75d..700c4e9 100644
+--- a/slbridge/animation/web/communication/recognition-controller.mjs
++++ b/slbridge/animation/web/communication/recognition-controller.mjs
+@@ -1,5 +1,7 @@
++import {createRequestId} from './request-id.mjs';
++
+ export class RecognitionController {
+-  constructor({fetcher=globalThis.fetch,onState=()=>{},uid=()=>crypto.randomUUID(),maxBytes=128*1024*1024}={}){
++  constructor({fetcher=globalThis.fetch,onState=()=>{},uid=createRequestId,maxBytes=128*1024*1024}={}){
+     this.fetcher=fetcher.bind(globalThis);this.onState=onState;this.uid=uid;this.maxBytes=maxBytes;this.generation=0;this.abort=null;
+   }
+   invalidate(message='输入已改变，请重新识别。'){
+@@ -11,10 +13,11 @@ export class RecognitionController {
+     if(!file?.size||file.size>this.maxBytes||!['csl','libras'].includes(language)){
+       this.onState({status:'error',message:'请选择128MB以内的手语短视频。'});return;
+     }
+-    const generation=this.generation,abort=new AbortController(),requestId=this.uid();this.abort=abort;
++    const generation=this.generation,abort=new AbortController();this.abort=abort;
+     const current=()=>generation===this.generation&&!abort.signal.aborted;
+     this.onState({status:'working',message:'正在识别这段手语，请稍候…'});
+     try{
++      const requestId=this.uid();
+       const params=new URLSearchParams({sign_language:language,request_id:requestId,filename:file.name});
+       const response=await this.fetcher('/v1/communication/recognitions?'+params,{method:'POST',body:file,headers:{'Content-Type':file.type||'application/octet-stream'},signal:abort.signal});
+       if(!current())return;
+diff --git a/slbridge/communication.py b/slbridge/communication.py
+index ced5f67..fa6eb5b 100644
+--- a/slbridge/communication.py
++++ b/slbridge/communication.py
+@@ -75,7 +75,9 @@ class RecognitionGateway:
+ 
+     async def status(self):
+         async with self.client() as client:
+-            data = await self.payload(client, 'GET', '/v3/models')
++            # Availability polling must finish before the page's six-second
++            # deadline; uploaded video inference keeps its longer budget.
++            data = await self.payload(client, 'GET', '/v3/models', timeout=httpx.Timeout(4, connect=3))
+         caps = data.get('capabilities', {})
+         if 'inputs' in caps:
+             caps = {caps['sign_language']: caps}
+diff --git a/slbridge/communication_routes.py b/slbridge/communication_routes.py
+index c8ddb36..3419729 100644
+--- a/slbridge/communication_routes.py
++++ b/slbridge/communication_routes.py
+@@ -10,7 +10,7 @@ from starlette.requests import ClientDisconnect
+ from .communication import RecognitionBusy, RecognitionContractChanged, RecognitionUnavailable, VideoInputError
+ 
+ _WEB = Path(__file__).with_name('animation')/'web'/'communication'
+-_STATIC = {'index.html', 'assist.html', 'meeting.html', 'app.js', 'product.css', 'conversation.mjs', 'recognition-controller.mjs', 'capture.mjs',
++_STATIC = {'index.html', 'assist.html', 'meeting.html', 'app.js', 'product.css', 'conversation.mjs', 'recognition-controller.mjs', 'request-id.mjs', 'capture.mjs',
+            'meeting-app.js', 'meeting.css', 'selection.mjs', 'screen-capture.mjs', 'caption-session.mjs',
+            'realtime.html', 'realtime.css', 'realtime-app.mjs', 'realtime-client.mjs', 'realtime-capture.mjs', 'realtime-demo.mjs',
+            'conversation-transfer.mjs'}
+diff --git a/slbridge/uni_sign.py b/slbridge/uni_sign.py
+index 2fe44de..8a78890 100644
+--- a/slbridge/uni_sign.py
++++ b/slbridge/uni_sign.py
+@@ -9,6 +9,7 @@ from __future__ import annotations
+ 
+ from collections import OrderedDict
+ from contextlib import contextmanager
++from copy import deepcopy
+ from dataclasses import dataclass
+ import gc
+ import importlib.util
+@@ -613,6 +614,7 @@ class UniSignBackend:
+             modes=("clip",),
+             score_type=SCORE_TYPE,
+         )
++        self._runtime_info_snapshot = self.runtime_info
+ 
+     def _resolve_runtime_settings(self) -> None:
+         runtime = self.config.runtime
+@@ -680,7 +682,13 @@ class UniSignBackend:
+ 
+     @property
+     def runtime_info(self) -> dict[str, Any]:
+-        with self._lock:
++        # Live pose borrowing holds this lock for the whole session. Status
++        # polling must not wait for it while the event loop receives frames or
++        # while ModelManager holds its own lock. Publish the last diagnostics
++        # snapshot during native work; inference keeps its exclusive lock.
++        if not self._lock.acquire(blocking=False):
++            return deepcopy(self._runtime_info_snapshot)
++        try:
+             runtime = self._runtime.runtime_info if self._runtime is not None else {}
+             extractor = self._extractor.runtime_info if self._extractor is not None else {}
+             info = {
+@@ -708,7 +716,10 @@ class UniSignBackend:
+             }
+             info.update(extractor)
+             info.update(runtime)
++            self._runtime_info_snapshot = deepcopy(info)
+             return info
++        finally:
++            self._lock.release()
+ 
+     def get_model_info(self) -> dict[str, Any]:
+         try:
+diff --git a/tests/communication_product.test.mjs b/tests/communication_product.test.mjs
+index 99df163..ba519ce 100644
+--- a/tests/communication_product.test.mjs
++++ b/tests/communication_product.test.mjs
+@@ -8,6 +8,26 @@ const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {
+ const recognized=(id='r1')=>({request_id:id,recognized:true,text:'你 好',sign_language:'csl',output_kind:'gloss_sequence',review_status:'unverified',provenance:{model_generation:1}});
+ const video=()=>new File(['video'],'clip.mp4',{type:'video/mp4'});
+ 
++test('LAN HTTP recognition works when crypto.randomUUID is unavailable',async()=>{
++  const descriptor=Object.getOwnPropertyDescriptor(globalThis,'crypto');
++  const nativeCrypto=globalThis.crypto;
++  Object.defineProperty(globalThis,'crypto',{configurable:true,value:{getRandomValues:array=>nativeCrypto.getRandomValues(array)}});
++  try{
++    const calls=[],states=[];
++    const controller=new RecognitionController({onState:state=>states.push(state),fetcher:async(url,options)=>{
++      const requestId=new URL(url,'http://10.45.25.55:8879').searchParams.get('request_id');
++      calls.push({requestId,options});
++      return {ok:true,json:async()=>recognized(requestId)};
++    }});
++    await controller.recognize(video(),'csl');
++    await controller.recognize(video(),'csl');
++    assert.equal(calls.length,2);
++    assert.match(calls[0].requestId,/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$/);
++    assert.notEqual(calls[0].requestId,calls[1].requestId);
++    assert.equal(states.at(-1).status,'ready');
++  }finally{Object.defineProperty(globalThis,'crypto',descriptor);}
++});
++
+ test('recognition becomes a conversation turn only after explicit text confirmation',()=>{
+   const conversation=new Conversation();const result=recognized();
+   assert.equal(conversation.messages.length,0);
+diff --git a/tests/meeting_session.test.mjs b/tests/meeting_session.test.mjs
+index 18ef937..6314f8d 100644
+--- a/tests/meeting_session.test.mjs
++++ b/tests/meeting_session.test.mjs
+@@ -13,6 +13,22 @@ function harness({maxQueued=2}={}){
+   })});
+   return {session,calls,states};
+ }
++test('LAN HTTP meeting segments are submitted without crypto.randomUUID',async()=>{
++  const descriptor=Object.getOwnPropertyDescriptor(globalThis,'crypto'),nativeCrypto=globalThis.crypto;
++  Object.defineProperty(globalThis,'crypto',{configurable:true,value:{getRandomValues:array=>nativeCrypto.getRandomValues(array)}});
++  try{
++    const calls=[];
++    const session=new CaptionSession({fetcher:async url=>{
++      const requestId=new URL(url,'http://10.45.25.55:8879').searchParams.get('request_id');calls.push(requestId);
++      return {ok:true,json:async()=>({request_id:requestId,sign_language:'csl',recognized:true,text:'测试字幕',output_kind:'text'})};
++    }});
++    session.start({language:'csl',sourceLabel:'上传视频'});
++    assert.equal(session.enqueue(clip(),{startSeconds:0,endSeconds:3}),true);
++    session.finishInput();await tick();
++    assert.equal(calls.length,1);assert.equal(session.snapshot().captions[0].text,'测试字幕');
++    assert.equal(session.snapshot().status,'stopped');
++  }finally{Object.defineProperty(globalThis,'crypto',descriptor);}
++});
+ test('separate segments with the same recognized sentence stay separate and retain raw results',async()=>{
+   const {session,calls}=harness();session.start({language:'csl',sourceLabel:'会议画面'});
+   session.enqueue(clip(),{startSeconds:0,endSeconds:3});
+diff --git a/tests/test_communication.py b/tests/test_communication.py
+index 0a1cfbc..b965cbc 100644
+--- a/tests/test_communication.py
++++ b/tests/test_communication.py
+@@ -64,6 +64,8 @@ def test_real_contract_is_negotiated_and_gloss_is_not_relabelled_as_translation(
+     assert data['review_status']=='unverified' and data['provenance']['model_generation']==3
+     assert not list(tmp_path.iterdir()),'temporary uploads must be removed'
+     assert [r.url.path for r in calls][-2:]==['/v3/models/negotiate','/v3/recognitions']
++    assert calls[0].extensions['timeout']['read'] < 6
++    assert calls[-1].extensions['timeout']['read'] >= 120
+ 
+ 
+ @pytest.mark.parametrize('kwargs',[{'wrong_generation':True},{'wrong_language':True}])
+diff --git a/tests/test_communication_live.py b/tests/test_communication_live.py
+index 0c80218..e8afd87 100644
+--- a/tests/test_communication_live.py
++++ b/tests/test_communication_live.py
+@@ -20,7 +20,7 @@ def test_realtime_page_is_linked_and_its_modules_are_served():
+         assert '/communicate/realtime.html' in client.get('/communicate/').text
+         page=client.get('/communicate/realtime.html')
+         assert page.status_code==200 and '实时词' in page.text
+-        for name in ['realtime-app.mjs','realtime-client.mjs','realtime-capture.mjs','realtime.css']:
++        for name in ['realtime-app.mjs','realtime-client.mjs','realtime-capture.mjs','realtime.css','request-id.mjs']:
+             assert client.get('/communicate/'+name).status_code==200
+ 
+ 
+diff --git a/tests/test_uni_sign_adapter.py b/tests/test_uni_sign_adapter.py
+index 039e956..2c162c0 100644
+--- a/tests/test_uni_sign_adapter.py
++++ b/tests/test_uni_sign_adapter.py
+@@ -1,5 +1,6 @@
+ from pathlib import Path
+ import json
++import threading
+ 
+ import numpy as np
+ import pytest
+@@ -124,6 +125,52 @@ def test_uni_sign_adapter_is_registered_and_typed():
+     assert SCORE_TYPE == 'uncalibrated_text'
+ 
+ 
++def test_manager_status_remains_available_during_a_live_pose_lease(tmp_path):
++    from slbridge.runtime import ModelManager
++
++    adapter = UniSignAdapter(config(tmp_path), RuntimeOptions(device='cpu'))
++    backend = adapter.recognizer
++    backend._loaded = True
++    backend._runtime = FakeRuntime(backend.config, device='cpu', dtype='float32')
++    extractor = FakeExtractor()
++    extractor._detect_stride = 1
++    extractor.reset_detection = lambda: None
++    backend._extractor = extractor
++    manager = ModelManager(initial_recognizer=adapter)
++    expected = manager.status()['active']['runtime']
++    entered, release, reported = threading.Event(), threading.Event(), threading.Event()
++    results = []
++
++    def borrow():
++        with manager.native_session() as native:
++            with native.live_pose_extractor(detect_stride=5):
++                entered.set()
++                release.wait(3)
++
++    def report():
++        results.append(manager.status())
++        reported.set()
++
++    worker = threading.Thread(target=borrow, daemon=True)
++    reader = threading.Thread(target=report, daemon=True)
++    worker.start()
++    try:
++        assert entered.wait(1)
++        reader.start()
++        available_during_lease = reported.wait(.5)
++    finally:
++        release.set()
++        worker.join(3)
++        if reader.ident is not None:
++            reader.join(3)
++        manager.close()
++    assert available_during_lease, 'status must not wait for the entire live session'
++    assert results[0]['state'] == 'inferencing'
++    assert results[0]['active']['runtime'] == expected
++    results[0]['active']['runtime']['providers'].clear()
++    assert backend.runtime_info['providers'], 'status snapshots must not share mutable diagnostics'
++
++
+ def test_pose_cache_reuses_overlapping_frames(tmp_path):
+     backend = UniSignBackend(config(tmp_path), RuntimeOptions(device='cpu'))
+     extractor = FakeExtractor()

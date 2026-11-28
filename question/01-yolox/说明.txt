@@ -1,0 +1,33 @@
+YOLOX 人物检测：一个会议切片
+日期：2026-11-22
+
+输入原视频：data/csl-daily/raw-video/S005980_P0000_T00.mp4
+使用切片：之前实际会议页面录制的 pause-1.webm；原视频时间范围 0–6.433333 秒，全画面识别。
+浏览器录制为 720×720，使用当前 communication.py 参数转码，再通过 OpenCV 逐帧解码。
+
+本次结果：解码 107 帧，YOLOX 实际运行 22 次，其余 85 帧复用最近的检测框。
+检测帧号：0、5、10……105。原始视频是 193 帧，浏览器录制后的帧数与原文件不同。
+每帧结果均有人物框。这是人物检测演示，不是手语识别准确率评测。
+
+权重：models/uni-sign/rtmlib-cache/hub/checkpoints/yolox_tiny_8xb8-300e_humanart-6f3252f9.onnx
+模型输入：416×416；原始图片和坐标：720×720。
+后处理：使用项目自带 RTMLib，仅保留面积最大的一个人物框。
+运行环境：Conda signlanguage-bridge，ONNX Runtime CUDA，RTX 4090。
+
+先看这些文件：
+  before-after.jpg       第 0 帧原图（左）和人物检测框（右）
+  overview.jpg           12 张实际运行 YOLOX 的帧的总览
+  model-input-416.jpg    第 0 帧缩放后送入模型的图像
+  frames/raw/            全部 107 张解码图片
+  frames/boxed/          全部 107 张标框图片；绿色=当前帧检测，橙色=复用之前的框
+  detections.json        每帧时间戳、坐标、是否实际运行检测、框来自哪一帧
+  summary.json           权重和文件哈希、切片来源、运行配置和环境
+  input/                 这一个切片及来源记录
+  run_yolox.py            运行代码
+  run.log                本次成功运行日志
+
+从项目根目录重跑：
+  CUDA_VISIBLE_DEVICES=1 conda run -n signlanguage-bridge python question/01-yolox/run_yolox.py
+
+当前步骤只输出人物位置。后续 RTMW 使用人物框提取身体、双手、面部关键点；再之后才是 Uni-Sign 翻译。
+此目录没有执行 RTMW、Uni-Sign 或 LLM。

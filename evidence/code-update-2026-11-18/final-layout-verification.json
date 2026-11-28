@@ -1,0 +1,40 @@
+{
+  "repository_root": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge",
+  "branch": "codex/realtime-product-20261112",
+  "commit": "7d8a3905e910eb57f96622ddf2d9703007b6b9b2",
+  "origin": "https://github.com/derrick-sz/SignLanguage-Bridge.git",
+  "working_tree_clean": true,
+  "git_blob_hashes_verified": 1281,
+  "missing_files": [],
+  "different_files": [],
+  "only_local_code_branch": "codex/realtime-product-20261112",
+  "old_project_directory_removed": true,
+  "old_source_archives_removed": true,
+  "protected_assets_unchanged": true,
+  "protected_assets": {
+    "data": {
+      "files": 36253,
+      "bytes": 90561431680,
+      "symlinks": 5,
+      "metadata_sha256": "3914c2bbc72b1c9bd4cc28e95d9af437ac6440dc45e5e6520761417092cf01dd"
+    },
+    "models": {
+      "files": 3591,
+      "bytes": 48806555093,
+      "symlinks": 0,
+      "metadata_sha256": "5b96acbbba5d961e40553d2a0afaf5090bbafac5e6f5f541d0af434a54efc39b"
+    },
+    "assets/action_archive": {
+      "files": 1,
+      "bytes": 40752631,
+      "symlinks": 0,
+      "metadata_sha256": "dbe5ad44fe4992d717aaf1de68a51ac0bf76ca5c4a13324856f91daaf0c91d8a"
+    },
+    "manifests": {
+      "files": 14,
+      "bytes": 22535,
+      "symlinks": 0,
+      "metadata_sha256": "bf6edd66bc1fdab12ebe1d3c93ca5f6c17447ecfab5043fc13dc353d25d9e3dc"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "workspace": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge",
+  "method": "Read-only metadata inventory: relative path, mode, device, inode, hardlink count, size, mtime_ns, symlink target; no file-content hashing",
+  "assets": {
+    "data": {
+      "files": 36253,
+      "directories": 2196,
+      "symlinks": 5,
+      "apparent_bytes": 90561431680,
+      "unique_inode_bytes": 90561431680,
+      "mp4_files": 25516,
+      "metadata_sha256": "3914c2bbc72b1c9bd4cc28e95d9af437ac6440dc45e5e6520761417092cf01dd"
+    },
+    "models": {
+      "files": 3591,
+      "directories": 661,
+      "symlinks": 0,
+      "apparent_bytes": 48806555093,
+      "unique_inode_bytes": 48806555093,
+      "mp4_files": 4,
+      "metadata_sha256": "5b96acbbba5d961e40553d2a0afaf5090bbafac5e6f5f541d0af434a54efc39b"
+    },
+    "assets": {
+      "files": 1,
+      "directories": 1,
+      "symlinks": 0,
+      "apparent_bytes": 40752631,
+      "unique_inode_bytes": 40752631,
+      "mp4_files": 0,
+      "metadata_sha256": "b127d2de943a61f6aa83b079e434e8de2d29b47b6648047281c0a62349c1b638"
+    }
+  },
+  "matches_before": true
+}

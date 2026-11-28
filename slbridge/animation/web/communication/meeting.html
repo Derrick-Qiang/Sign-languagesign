@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F3F6FB"><link rel="icon" href="data:,">
+  <title>手语桥 · 会议字幕</title>
+  <link rel="stylesheet" href="/communicate/meeting.css">
+  <script type="module" src="/communicate/meeting-app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="/communicate/" aria-label="手语桥首页" data-i18n-aria-label="c.brand.home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 27V14a7 7 0 0 1 7-7h12a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H15l-8 3v-9Z"/><path d="M13 24c2-6 12-6 14 0M14 15v5m6-7v6m6-4v5"/></svg><span>手语桥<small>SignLanguage Bridge</small></span></a>
+    <nav aria-label="产品功能" data-i18n-aria-label="c.nav.label"><a href="/communicate/" aria-current="page" data-i18n="c.nav.meeting">会议字幕</a><a href="/communicate/realtime.html" data-i18n="c.nav.realtime">实时字幕</a><a href="/communicate/assist.html" target="_blank" rel="noopener" data-i18n="c.nav.assist">文字转手语</a></nav>
+    <div class="header-actions"><span id="connection" class="connection" data-i18n="c.connection.connecting">正在连接</span><div class="lang-menu"><button id="language-toggle" class="quiet" type="button" aria-haspopup="menu">中文</button><ul class="lang-options" role="menu" aria-label="语言 Language Idioma"><li role="none"><button type="button" id="language-option-zh" role="menuitemradio" aria-checked="true">中文</button></li><li role="none"><button type="button" id="language-option-en" role="menuitemradio" aria-checked="false">English</button></li><li role="none"><button type="button" id="language-option-pt" role="menuitemradio" aria-checked="false">Português</button></li></ul></div><button id="settings-open" class="quiet" data-i18n="c.settings">设置</button></div>
+  </header>
+  <main class="shell">
+    <div class="intro"><div><h1 data-i18n="m.intro.title">看懂屏幕里的手语</h1><p data-i18n="m.intro.body">共享会议画面，在预览中框选手语者，字幕会随片段识别完成而更新。</p></div><span class="local-note" data-i18n="m.localNote">在本机识别视频 · 不采集声音</span></div>
+    <div class="meeting-grid">
+      <section class="source-panel" aria-labelledby="source-title">
+        <div class="panel-heading"><h2 id="source-title" data-i18n="m.source.title">会议画面</h2><span id="source-label" class="source-label" data-i18n="m.source.none">尚未选择来源</span></div>
+        <div class="preview-box" id="preview-box">
+          <video id="meeting-video" muted playsinline hidden></video>
+          <div id="selection-overlay" class="selection-overlay" hidden aria-label="在视频预览中拖动框选手语者" data-i18n-aria-label="m.source.overlayAria"><div id="selection-rect" class="selection-rect" hidden><span data-i18n="m.source.regionLabel">识别区域</span><i></i></div></div>
+          <div id="preview-empty" class="preview-empty"><svg viewBox="0 0 90 70" aria-hidden="true"><rect x="8" y="8" width="74" height="48" rx="5"/><path d="M33 64h24M45 56v8M26 23v-5h7m24 0h7v5m0 18v5h-7m-24 0h-7v-5"/><circle cx="45" cy="29" r="6"/><path d="M34 44c0-9 22-9 22 0"/></svg><h3 data-i18n="m.empty.title">把手语者的画面带进来</h3><p data-i18n="m.empty.body">可选择任意会议窗口、屏幕，或用已有视频演示。</p></div>
+          <span id="capture-badge" class="capture-badge" hidden><i></i><span data-i18n="m.badge.capturing">正在采集</span></span>
+        </div>
+        <div class="source-toolbar"><button id="share-screen" class="primary" data-i18n="m.shareScreen">共享屏幕</button><button id="upload-demo" class="secondary" data-i18n="m.useDemo">用视频演示</button><input id="source-file" type="file" accept="video/*,.mp4,.webm,.mov,.mkv" class="sr-only" aria-label="选择演示视频" data-i18n-aria-label="m.chooseDemoAria"><button id="end-source" class="quiet" disabled data-i18n="m.endSource">结束采集</button></div>
+        <div class="region-row"><div class="region-preview"><canvas id="crop-preview" width="160" height="100" aria-label="实际送入识别的选区预览" data-i18n-aria-label="m.cropAria"></canvas><span id="crop-empty" data-i18n="m.cropEmpty">选区预览</span></div><div class="region-info"><strong id="region-label" data-i18n="m.region.dragFirst">先选择画面，再框选手语者</strong><p id="selection-hint" data-i18n="m.region.dragHint">请包含脸部、双手和上半身。</p><div><button id="full-region" class="text-button" disabled data-i18n="m.region.full">使用全画面</button><button id="reselect" class="text-button" disabled data-i18n="m.region.reselect">重新框选</button></div></div></div>
+        <div class="capture-controls"><div><button id="start-captions" class="primary" disabled data-i18n="m.start">开始字幕</button><button id="pause-captions" class="secondary" hidden data-i18n="m.pause">暂停</button><button id="submit-segment" class="quiet" hidden data-i18n="m.submitSegment">提交当前片段</button></div><span id="segment-progress" class="segment-progress" data-i18n="m.progress.idle">准备就绪后开始</span></div>
+        <p id="capture-status" class="status-line" role="status" data-i18n="m.status.connecting">正在连接识别服务…</p>
+      </section>
+      <section class="caption-panel" aria-labelledby="captions-title">
+        <div class="panel-heading"><h2 id="captions-title" data-i18n="m.captions.title">会议字幕</h2><label><span class="sr-only" data-i18n="m.captions.selectAria">识别的手语</span><select id="sign-language" aria-label="识别的手语" data-i18n-aria-label="m.captions.selectAria"><option value="csl" data-i18n="c.language.csl">中国手语</option><option value="libras" data-i18n="c.language.librasPilot">巴西手语 · 12词试点</option></select></label></div>
+        <div class="current-caption" data-empty="true"><span id="caption-state" class="caption-state" data-i18n="m.state.waitingVideo">等待画面</span><p id="live-caption" aria-live="polite" aria-atomic="true" data-i18n="m.live.placeholder">字幕将在这里出现</p><span id="caption-kind" class="caption-kind" data-i18n="m.live.idleHint">选择画面后，开始一次手语交流。</span></div>
+        <div class="history-heading"><h3 data-i18n="m.history.title">字幕记录 <span id="caption-count">0</span></h3><div><button id="export-captions" class="quiet" disabled data-i18n="m.export">导出</button><button id="clear-captions" class="quiet" disabled data-i18n="m.clear">清空</button></div></div>
+        <div id="history-empty" class="history-empty"><span data-i18n="m.history.empty1">识别完成的片段会按顺序保留。</span><br><span data-i18n="m.history.empty2">你可以核对并修改文字。</span></div>
+        <ol id="caption-history" class="caption-history" aria-label="已识别字幕" data-i18n-aria-label="m.history.aria"></ol>
+        <div class="caption-foot"><p id="queue-status" role="status" data-i18n="m.queue.append">字幕在每段识别完成后追加。</p><button id="undo-clear" class="text-button" hidden data-i18n="m.undoClear">撤销清空</button><p id="session-notice" class="session-notice" role="status" hidden></p></div>
+      </section>
+    </div>
+    <footer class="page-footer"><p data-i18n="m.footer">自动识别结果请结合上下文核对。会话保留最近200段字幕，可导出保存。</p><div><a href="/communicate/index.html" target="_blank" rel="noopener" data-i18n="m.openSample">打开样例视频窗口</a><span aria-hidden="true"> · </span><a href="/communicate/assist.html" target="_blank" rel="noopener" data-i18n="c.nav.assist">文字转手语</a></div></footer>
+  </main>
+  <dialog id="settings"><form method="dialog" class="dialog-heading"><h2 data-i18n="m.settings.title">会议字幕设置</h2><button class="quiet" aria-label="关闭设置" data-i18n-aria-label="c.closeSettings" data-i18n="c.close">关闭</button></form><div class="dialog-body"><label class="setting-label" for="segment-mode" data-i18n="m.settings.segmentMode">如何分段</label><select id="segment-mode"><option value="pause" data-i18n="m.settings.modePause">按画面停顿分段（最长8秒）</option><option value="interval" data-i18n="m.settings.modeInterval">定时分段（每6秒）</option></select><p class="small-note" data-i18n="m.settings.modeNote">停顿分段依据画面活动。静态手势可点“提交当前片段”；较长表达可用定时分段。改变方式会暂停采集。</p><h3 data-i18n="m.settings.capabilities">当前识别能力</h3><ul id="capability-list"><li data-i18n="c.reading">正在读取…</li></ul><button id="retry-connections" class="secondary" data-i18n="c.reconnect">重新连接服务</button><details><summary data-i18n="m.settings.helpTitle">演示与使用说明</summary><p data-i18n="m.settings.help1">点击“共享屏幕”，在浏览器中选择屏幕或会议窗口，再在本页预览中框选。也可以播放上传的视频，实际采集选区并调用模型。</p><p data-i18n="m.settings.help2">请保持本页可见。页面切到后台时会暂停采集，避免低帧率片段影响识别。选区尺寸或共享来源变化后，请重新确认。</p><p data-i18n="m.settings.help3">字幕在片段完成后更新。词序列与句子草稿按模型实际任务显示；数字人辅助表达不作为识别模型的标准答案。</p><a href="/communicate/assist.html" target="_blank" rel="noopener" data-i18n="m.settings.assistLink">面对面沟通与数字人表达</a></details></div></dialog>
+  <dialog id="edit-dialog"><form id="edit-form"><div class="dialog-heading"><h2 data-i18n="m.edit.title">核对这段字幕</h2><button id="edit-close" type="button" class="quiet" data-i18n="c.close">关闭</button></div><div class="dialog-body"><label class="sr-only" for="edit-text" data-i18n="m.edit.textAria">修改字幕文字</label><textarea id="edit-text" rows="4" maxlength="8000"></textarea><p class="small-note" data-i18n="m.edit.note">原始识别结果会保留在记录中。</p><div class="edit-actions"><button class="primary" type="submit" data-i18n="m.edit.save">保存修改</button></div></div></form></dialog>
+  <div id="notice" class="toast" role="status" hidden></div>
+</body>
+</html>

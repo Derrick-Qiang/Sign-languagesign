@@ -1,0 +1,6 @@
+{
+  "models": {
+    "csl": "E:/githubproject/SignLanguage-Bridge/models/external/uni_sign/model_bundle"
+  },
+  "schema_version": 1
+}

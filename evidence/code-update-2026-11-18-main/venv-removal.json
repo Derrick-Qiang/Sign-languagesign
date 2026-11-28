@@ -1,0 +1,8 @@
+{
+  "removed": [
+    ".venv-animation",
+    ".venv-recognition"
+  ],
+  "remaining_project_venv_directories": [],
+  "active_python": "/media/dglguser/datadisk/software/anaconda3/envs/signlanguage-bridge/bin/python"
+}

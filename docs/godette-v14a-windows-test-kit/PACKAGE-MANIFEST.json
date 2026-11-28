@@ -1,0 +1,30 @@
+{
+  "base_commit": "e8477dcd5c53495c0f555ae55fa8a1d97213f9a2",
+  "status": "local_research_candidate_not_deployed",
+  "files": {
+    "minimal-integration.patch": {
+      "bytes": 35801,
+      "sha256": "fb82cf353dfaa98f360a1d968c832bc14bf63caa08c2dabd2fb49937f7ef23ad"
+    },
+    "README-Windows.md": {
+      "bytes": 6984,
+      "sha256": "acbec0f92276c0170e407632672715729ab60a67455ce98dad8fe190d5ac9be6"
+    },
+    "candidate-manifest.json": {
+      "bytes": 2347,
+      "sha256": "5f8b9bf12f08e69fc6be268d84e98b268c8e9e80d7ecd9d046f5647760f06d2d"
+    },
+    "evidence.zip": {
+      "bytes": 245772,
+      "sha256": "02e41304a7aeb44c0bcebf55088932f25865a5084bc6639fe96e3183501d97eb"
+    },
+    "ATTRIBUTION.md": {
+      "bytes": 1630,
+      "sha256": "7f73272b79d771ae4ae09e2671e022bc7a923a9361c7d4246b8fe26a8af70588"
+    },
+    "assets/godette-reference-v14a.glb": {
+      "bytes": 17381928,
+      "sha256": "535fc9ab96ec3d837e2568817abc41d593fac1c4fcad8565b45b29c5f4472f5e"
+    }
+  }
+}

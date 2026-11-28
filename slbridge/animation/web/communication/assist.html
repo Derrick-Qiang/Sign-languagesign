@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F4F7FC"><link rel="icon" href="data:,">
+  <title>手语桥 · 面对面沟通</title>
+  <link rel="stylesheet" href="/communicate/product.css">
+  <script type="module" src="/communicate/app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="/communicate/" aria-label="手语桥首页" data-i18n-aria-label="c.brand.home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 27V14a7 7 0 0 1 7-7h12a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H15l-8 3v-9Z"/><path d="M13 24c2-6 12-6 14 0M14 15v5m6-7v6m6-4v5"/></svg><span>手语桥<small>SignLanguage Bridge</small></span></a>
+    <div class="header-actions"><a href="/communicate/" target="_blank" rel="noopener" style="font-size:13px;text-decoration:none" data-i18n="c.nav.meeting">会议字幕</a><span id="connection" class="connection"><span aria-hidden="true"></span><span data-i18n="c.connection.connecting">正在连接</span></span><div class="lang-menu"><button id="language-toggle" class="quiet" type="button" aria-haspopup="menu">中文</button><ul class="lang-options" role="menu" aria-label="语言 Language Idioma"><li role="none"><button type="button" id="language-option-zh" role="menuitemradio" aria-checked="true">中文</button></li><li role="none"><button type="button" id="language-option-en" role="menuitemradio" aria-checked="false">English</button></li><li role="none"><button type="button" id="language-option-pt" role="menuitemradio" aria-checked="false">Português</button></li></ul></div><button id="settings-open" class="quiet" data-i18n="c.settings">设置</button></div>
+  </header>
+  <main class="shell">
+    <div class="intro"><div><h1 data-i18n="a.intro.title">面对面沟通</h1><p data-i18n="a.intro.body">用手语理解对方，用文字继续表达。</p></div><span class="local-note" data-i18n="a.localNote">在本机处理视频</span></div>
+    <div class="mobile-switch" role="group" aria-label="选择沟通方式" data-i18n-aria-label="a.switchAria"><button id="tab-understand" aria-pressed="true" data-i18n="a.tab.understand">看懂手语</button><button id="tab-express" aria-pressed="false" data-i18n="a.tab.express">表达文字</button></div>
+    <div class="communication-grid" id="communication-grid" data-mobile="understand">
+      <section class="work-panel understand-panel" aria-labelledby="understand-title">
+        <div class="panel-heading"><div><span class="direction" data-i18n="a.understand.direction">理解对方</span><h2 id="understand-title" data-i18n="a.understand.title">看懂手语</h2></div><label class="language-select"><span class="sr-only" data-i18n="m.captions.selectAria">识别的手语</span><select id="sign-language" aria-label="识别的手语" data-i18n-aria-label="m.captions.selectAria"><option value="csl" data-i18n="c.language.csl">中国手语</option><option value="libras" data-i18n="c.language.libras">巴西手语 Libras</option></select></label></div>
+        <div class="capture-stage" id="capture-stage">
+          <video id="source-video" playsinline hidden></video>
+          <div class="video-empty" id="video-empty"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="16" width="34" height="32" rx="7"/><path d="m43 26 12-7v26l-12-7"/></svg><h3 data-i18n="a.video.emptyTitle">让双手和上半身进入画面</h3><p data-i18n="a.video.emptyBody">录下一段手语，或上传已有视频。</p><button id="camera-open" class="button-white" data-i18n="a.camera.open">开启摄像头</button></div>
+          <div class="record-indicator" id="record-indicator" hidden><span></span><span data-i18n="a.record.active">录制中</span> <time id="record-time">0:00</time></div>
+          <button id="camera-close" class="camera-close" hidden data-i18n="a.camera.close">关闭摄像头</button>
+        </div>
+        <div class="source-actions"><input id="video-file" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-msvideo,video/x-matroska,.mp4,.mov,.avi,.mkv,.webm" class="sr-only" aria-label="上传手语视频" data-i18n-aria-label="a.upload.videoAria"><button id="upload-video" class="secondary" data-i18n="a.upload.button">上传视频</button><button id="camera-switch" class="secondary" data-i18n="a.upload.camera">使用摄像头</button><button id="record-start" class="secondary" hidden data-i18n="a.record.start">开始录制</button><button id="record-finish" class="record-button" hidden data-i18n="a.record.finish">结束并识别</button><button id="recognize" class="primary" disabled data-i18n="a.recognize">识别这段手语</button><button id="recognition-cancel" class="quiet" hidden data-i18n="a.cancel">取消</button></div>
+        <p id="recognition-status" class="status-line" role="status" data-i18n="m.status.connecting">正在连接识别服务…</p>
+        <p id="source-info" class="small-note" data-i18n="a.source.hint">上传15秒以内、双手清楚可见的视频；单次录制最长12秒。</p>
+        <div class="recognition-result" id="recognition-result" hidden>
+          <div class="result-heading"><h3 data-i18n="a.result.title">核对识别文字</h3><span id="result-language"></span></div>
+          <p id="recognition-kind" class="small-note"></p>
+          <label class="sr-only" for="recognized-text" data-i18n="a.result.textAria">核对识别文字</label><textarea id="recognized-text" rows="3" spellcheck="false"></textarea>
+          <p id="portuguese-caption" class="portuguese-caption" hidden></p>
+          <details class="original-result"><summary data-i18n="a.result.originalSummary">查看识别原文</summary><p id="original-text"></p></details>
+          <div class="result-actions"><button id="confirm-recognition" class="primary" data-i18n="a.result.join">加入对话</button><button id="use-recognition" class="quiet" data-i18n="a.result.use">带入文字回复</button></div>
+        </div>
+      </section>
+      <section class="work-panel express-panel" aria-labelledby="express-title">
+        <div class="panel-heading"><div><span class="direction" data-i18n="a.express.direction">向对方表达</span><h2 id="express-title" data-i18n="a.express.title">用文字说给对方</h2></div><span id="avatar-status" class="panel-state" data-i18n="a.avatar.preparing">正在准备人物</span></div>
+        <div id="avatar-stage" class="avatar-stage" aria-label="中国手语数字人" data-i18n-aria-label="c.language.cslAvatar"></div>
+        <div class="avatar-toolbar"><span id="avatar-time" class="time">0:00 / 0:00</span><button id="motion-play" class="quiet" disabled data-i18n="a.avatar.play">播放</button><button id="motion-stop" class="quiet" disabled data-i18n="a.avatar.stop">停止</button><button id="motion-slow" class="quiet" aria-pressed="false" data-i18n="a.avatar.slow">慢放</button><button id="motion-closeup" class="quiet" aria-pressed="false" data-i18n="a.avatar.closeup">近景</button></div>
+        <p id="avatar-caption" class="avatar-caption" data-i18n="a.avatar.captionPlaceholder">你的文字会显示在这里，方便一起核对。</p>
+        <div class="compose-area">
+          <div class="compose-label"><label for="reply-text" data-i18n="a.compose.label">写下你想说的话</label><div class="quick-phrases" aria-label="常用表达" data-i18n-aria-label="a.compose.quickAria"><button data-phrase="你好。" data-i18n="a.compose.phrase1">你好</button><button data-phrase="请等一下。" data-i18n="a.compose.phrase2">请等一下</button><button data-phrase="谢谢。" data-i18n="a.compose.phrase3">谢谢</button></div></div>
+          <form id="reply-form"><textarea id="reply-text" rows="2" maxlength="200" placeholder="例如：我想喝水。" data-i18n-placeholder="a.compose.placeholder" spellcheck="false" aria-describedby="reply-hint"></textarea><div class="compose-bottom"><span id="reply-count" class="small-note">0 / 200</span><div><button id="reply-cancel" type="button" class="quiet" hidden data-i18n="a.compose.cancel">取消</button><button id="send-reply" type="submit" class="primary" disabled data-i18n="a.compose.send">转成手语</button></div></div></form>
+          <p id="reply-status" class="status-line" role="status" data-i18n="a.reply.preparingSlow">正在准备文字表达，请稍候…</p>
+          <p id="reply-hint" class="small-note" data-i18n="a.compose.hint">当前支持中文转中国手语。</p>
+          <div id="reply-recovery" class="recovery" hidden><p data-i18n="a.recovery.body">可以缩短、分句或调整表达，也可以尝试生成完整动作。</p><button id="try-generation" class="secondary" data-i18n="a.recovery.button">尝试完整生成</button><span data-i18n="a.recovery.note">需要更长时间，可取消</span></div>
+          <p id="motion-quality" class="inline-note" hidden data-i18n="a.quality.warning">这次动作可能不稳定，请同时出示文字确认。</p>
+        </div>
+      </section>
+    </div>
+    <section class="conversation" aria-labelledby="conversation-title"><div class="conversation-heading"><div><h2 id="conversation-title" data-i18n="a.conversation.title">本次对话</h2><p data-i18n="a.conversation.intro">核对过的手语文字和你发送的回复，会保存在这里。</p></div><div><button id="export-conversation" class="quiet" disabled data-i18n="a.conversation.export">导出对话</button><button id="clear-conversation" class="quiet" disabled data-i18n="a.conversation.clear">清空记录</button></div></div><div id="conversation-empty" class="conversation-empty" data-i18n="a.conversation.empty">还没有对话。可以先录一段手语，或写下第一句话。</div><ol id="conversation-list" class="conversation-list"></ol><button id="undo-clear" class="quiet" hidden data-i18n="a.conversation.undoClear">撤销清空</button></section>
+    <footer class="page-footer"><p data-i18n="a.footer">辅助沟通结果请与对方核对。对话仅保留在本次页面会话中。</p><span data-i18n="a.footerLangs">中国手语 / Libras</span></footer>
+  </main>
+  <div id="notice" class="toast" role="status" hidden></div>
+  <dialog id="settings"><form method="dialog" class="dialog-heading"><h2 data-i18n="a.settings.title">沟通设置</h2><button aria-label="关闭设置" data-i18n-aria-label="c.closeSettings" class="quiet" data-i18n="c.close">关闭</button></form><div class="dialog-body"><label class="check-setting"><input id="mirror-camera" type="checkbox" checked><span data-i18n="a.settings.mirror">镜像显示摄像头预览</span></label><p class="small-note" data-i18n="a.settings.mirrorNote">镜像只影响你看到的预览。</p><h3 data-i18n="a.settings.capabilities">当前可用能力</h3><ul id="capability-list"><li data-i18n="c.reading">正在读取…</li></ul><p data-i18n="a.settings.scopeNote">文字表达目前支持中国手语。Libras动作输出和完整中葡句子互译尚未接入。</p><button id="retry-connections" class="secondary" data-i18n="c.reconnect">重新连接服务</button><details class="advanced-tools"><summary data-i18n="a.settings.toolsTitle">开发与诊断工具</summary><p data-i18n="a.settings.toolsNote">用于资源审核和模型调试。</p><a href="/generate/" target="_blank" rel="noopener" data-i18n="a.settings.toolGenerate">文字动作调试</a><a href="/animation/" target="_blank" rel="noopener" data-i18n="a.settings.toolAnimation">手形与接触检查</a><a href="/scenes/library" target="_blank" rel="noopener" data-i18n="a.settings.toolLibrary">已有原句资源</a></details></div></dialog>
+</body>
+</html>

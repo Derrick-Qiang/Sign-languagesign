@@ -1,0 +1,17 @@
+{
+  "state": "complete",
+  "downloaded_bytes": 0,
+  "expected_bytes": 2522783797,
+  "sha256": "b49e4c62b2b5461a304d68ae9d6de0ad7b77d8e76a41f5c291dd903408185fcb",
+  "zip_entries": [
+    "mBart_zh_t2g/config.json",
+    "mBart_zh_t2g/gloss_embeddings.bin",
+    "mBart_zh_t2g/gloss2ids.pkl",
+    "mBart_zh_t2g/old2new_vocab.pkl",
+    "mBart_zh_t2g/pytorch_model.bin",
+    "mBart_zh_t2g/sentence.bpe.model",
+    "mBart_zh_t2g/sentencepiece.bpe.model",
+    "mBart_zh_t2g/text_embeddings.bin"
+  ],
+  "path": "G:\\Archive\\Zenodo\\Spoken2Sign\\mBart_zh_t2g.zip"
+}

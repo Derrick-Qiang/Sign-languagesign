@@ -1,0 +1,10 @@
+asset,bytes,sha256,evidence
+source-archive,11666834,2bcc06ba97ec72201b9e7e71815367d3363857a37aa7792df7cd265155062a1b,Generated from current worktree
+action-archive,40752631,4d98380ac0fe08db90b042df63528ae9be5c96b93f492625ec27a015ea5edae5,Upstream SignBridge motion ZIP
+ce-csl-tfnet,879605267,160d35a42d9f8f52a090d0131586df1631d2fcf8c9f41ee94729cae1fb6b0386,Existing CE-CSL model record
+uni-sign-csl-daily-pose-only-slt,1186925112,73bea87a9603f719b4f4a481a3a1a5ed24e7e5f7b81afd14ef498c40469c1a6c,Existing download manifest
+slrt-csl-daily-gloss,499554423,e9fdd3a66d9667e7685c2b1437c67b8cbc9e45d2562730f04c0226717b7cbd4d,SLRT bundle manifest
+mbart-zh-gloss-embeddings,1059020103,df3530c07ae5f300c90e732cc91cf1ad2ba4c98d6800312cf7bd199dd156b319,Existing artifact
+mbart-zh-text-embeddings,25838315,d287f6c6886a0ca1ee33481a62b1cb02a93f7e249ebb4a1e9d257e88a1a2d10c,Existing artifact
+mbart-zh-t2g-author-zip,2522783797,b49e4c62b2b5461a304d68ae9d6de0ad7b77d8e76a41f5c291dd903408185fcb,Author Drive package downloaded 2026-10-28; ZIP CRC passed
+mbart-de-t2g-author-zip,1448459049,f490a41ce8544dd9b73adb9d863f20160da63e4038dbae32c9aebea58d4d14cd,Local package ZIP CRC passed; optional German support asset

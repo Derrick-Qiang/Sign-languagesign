@@ -1,0 +1,60 @@
+{
+  "checkpoint": {
+    "path": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/csl_daily_pose_only_slt.pth",
+    "exists": true,
+    "bytes": 1186925112,
+    "sha256": "73bea87a9603f719b4f4a481a3a1a5ed24e7e5f7b81afd14ef498c40469c1a6c",
+    "ok": true,
+    "reason": null
+  },
+  "mt5": {
+    "config.json": {
+      "path": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/mt5-base/config.json",
+      "exists": true,
+      "bytes": 702,
+      "sha256": null,
+      "ok": true,
+      "reason": null
+    },
+    "generation_config.json": {
+      "path": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/mt5-base/generation_config.json",
+      "exists": true,
+      "bytes": 147,
+      "sha256": null,
+      "ok": true,
+      "reason": null
+    },
+    "pytorch_model.bin": {
+      "path": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/mt5-base/pytorch_model.bin",
+      "exists": true,
+      "bytes": 2329735129,
+      "sha256": "180573b534144580f04af026da62bf71bc976ee1b7eb311b8945e2fefde8d614",
+      "ok": true,
+      "reason": null
+    },
+    "special_tokens_map.json": {
+      "path": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/mt5-base/special_tokens_map.json",
+      "exists": true,
+      "bytes": 65,
+      "sha256": null,
+      "ok": true,
+      "reason": null
+    },
+    "spiece.model": {
+      "path": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/mt5-base/spiece.model",
+      "exists": true,
+      "bytes": 4309802,
+      "sha256": null,
+      "ok": true,
+      "reason": null
+    },
+    "tokenizer_config.json": {
+      "path": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/mt5-base/tokenizer_config.json",
+      "exists": true,
+      "bytes": 376,
+      "sha256": null,
+      "ok": true,
+      "reason": null
+    }
+  }
+}

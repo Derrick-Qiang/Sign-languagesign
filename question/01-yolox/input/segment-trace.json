@@ -1,0 +1,946 @@
+{
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36",
+  "traces": [
+    {
+      "mode": "pause",
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "samples": [
+        {
+          "time": 0,
+          "activity": 0,
+          "elapsed": 0,
+          "lastActive": 0,
+          "activeFrames": 0,
+          "decision": null
+        },
+        {
+          "time": 0.110841,
+          "activity": 0.6798304723466144,
+          "elapsed": 0.110841,
+          "lastActive": 0.110841,
+          "activeFrames": 1,
+          "decision": null
+        },
+        {
+          "time": 0.213068,
+          "activity": 0.016532202722395167,
+          "elapsed": 0.213068,
+          "lastActive": 0.213068,
+          "activeFrames": 2,
+          "decision": null
+        },
+        {
+          "time": 0.316969,
+          "activity": 0.016278594897853004,
+          "elapsed": 0.316969,
+          "lastActive": 0.316969,
+          "activeFrames": 3,
+          "decision": null
+        },
+        {
+          "time": 0.430007,
+          "activity": 0.0147177968003781,
+          "elapsed": 0.430007,
+          "lastActive": 0.430007,
+          "activeFrames": 4,
+          "decision": null
+        },
+        {
+          "time": 0.530557,
+          "activity": 0.010447304242966221,
+          "elapsed": 0.530557,
+          "lastActive": 0.430007,
+          "activeFrames": 4,
+          "decision": null
+        },
+        {
+          "time": 0.635441,
+          "activity": 0.01281658588281644,
+          "elapsed": 0.635441,
+          "lastActive": 0.635441,
+          "activeFrames": 5,
+          "decision": null
+        },
+        {
+          "time": 0.737098,
+          "activity": 0.02301028110817367,
+          "elapsed": 0.737098,
+          "lastActive": 0.737098,
+          "activeFrames": 6,
+          "decision": null
+        },
+        {
+          "time": 0.846857,
+          "activity": 0.02084524836025986,
+          "elapsed": 0.846857,
+          "lastActive": 0.846857,
+          "activeFrames": 7,
+          "decision": null
+        },
+        {
+          "time": 0.951611,
+          "activity": 0.023214528850870195,
+          "elapsed": 0.951611,
+          "lastActive": 0.951611,
+          "activeFrames": 8,
+          "decision": null
+        },
+        {
+          "time": 1.062792,
+          "activity": 0.019059776276155235,
+          "elapsed": 1.062792,
+          "lastActive": 1.062792,
+          "activeFrames": 9,
+          "decision": null
+        },
+        {
+          "time": 1.163141,
+          "activity": 0.015116081416022545,
+          "elapsed": 1.163141,
+          "lastActive": 1.163141,
+          "activeFrames": 10,
+          "decision": null
+        },
+        {
+          "time": 1.280062,
+          "activity": 0.013153594698196922,
+          "elapsed": 1.280062,
+          "lastActive": 1.280062,
+          "activeFrames": 11,
+          "decision": null
+        },
+        {
+          "time": 1.38316,
+          "activity": 0.029547929383960423,
+          "elapsed": 1.38316,
+          "lastActive": 1.38316,
+          "activeFrames": 12,
+          "decision": null
+        },
+        {
+          "time": 1.496283,
+          "activity": 0.029353894186175726,
+          "elapsed": 1.496283,
+          "lastActive": 1.496283,
+          "activeFrames": 13,
+          "decision": null
+        },
+        {
+          "time": 1.596464,
+          "activity": 0.01571691267046274,
+          "elapsed": 1.596464,
+          "lastActive": 1.596464,
+          "activeFrames": 14,
+          "decision": null
+        },
+        {
+          "time": 1.699116,
+          "activity": 0.015902438594235315,
+          "elapsed": 1.699116,
+          "lastActive": 1.699116,
+          "activeFrames": 15,
+          "decision": null
+        },
+        {
+          "time": 1.80189,
+          "activity": 0.021965209959573996,
+          "elapsed": 1.80189,
+          "lastActive": 1.80189,
+          "activeFrames": 16,
+          "decision": null
+        },
+        {
+          "time": 1.905618,
+          "activity": 0.01999931954870037,
+          "elapsed": 1.905618,
+          "lastActive": 1.905618,
+          "activeFrames": 17,
+          "decision": null
+        },
+        {
+          "time": 2.02919,
+          "activity": 0.012966367709480859,
+          "elapsed": 2.02919,
+          "lastActive": 2.02919,
+          "activeFrames": 18,
+          "decision": null
+        },
+        {
+          "time": 2.130049,
+          "activity": 0.03757829581892568,
+          "elapsed": 2.130049,
+          "lastActive": 2.130049,
+          "activeFrames": 19,
+          "decision": null
+        },
+        {
+          "time": 2.241068,
+          "activity": 0.03202614429729437,
+          "elapsed": 2.241068,
+          "lastActive": 2.241068,
+          "activeFrames": 20,
+          "decision": null
+        },
+        {
+          "time": 2.34391,
+          "activity": 0.019612949882067885,
+          "elapsed": 2.34391,
+          "lastActive": 2.34391,
+          "activeFrames": 21,
+          "decision": null
+        },
+        {
+          "time": 2.449096,
+          "activity": 0.022462215035959007,
+          "elapsed": 2.449096,
+          "lastActive": 2.449096,
+          "activeFrames": 22,
+          "decision": null
+        },
+        {
+          "time": 2.563456,
+          "activity": 0.03652471392567641,
+          "elapsed": 2.563456,
+          "lastActive": 2.563456,
+          "activeFrames": 23,
+          "decision": null
+        },
+        {
+          "time": 2.672612,
+          "activity": 0.020436750849088033,
+          "elapsed": 2.672612,
+          "lastActive": 2.672612,
+          "activeFrames": 24,
+          "decision": null
+        },
+        {
+          "time": 2.814909,
+          "activity": 0.03502178659626082,
+          "elapsed": 2.814909,
+          "lastActive": 2.814909,
+          "activeFrames": 25,
+          "decision": null
+        },
+        {
+          "time": 2.951932,
+          "activity": 0.02768926978890413,
+          "elapsed": 2.951932,
+          "lastActive": 2.951932,
+          "activeFrames": 26,
+          "decision": null
+        },
+        {
+          "time": 3.089922,
+          "activity": 0.018343204878319322,
+          "elapsed": 3.089922,
+          "lastActive": 3.089922,
+          "activeFrames": 27,
+          "decision": null
+        },
+        {
+          "time": 3.233112,
+          "activity": 0.021163535356716393,
+          "elapsed": 3.233112,
+          "lastActive": 3.233112,
+          "activeFrames": 28,
+          "decision": null
+        },
+        {
+          "time": 3.374021,
+          "activity": 0.019403594834547417,
+          "elapsed": 3.374021,
+          "lastActive": 3.374021,
+          "activeFrames": 29,
+          "decision": null
+        },
+        {
+          "time": 3.519726,
+          "activity": 0.03154956403803202,
+          "elapsed": 3.519726,
+          "lastActive": 3.519726,
+          "activeFrames": 30,
+          "decision": null
+        },
+        {
+          "time": 3.620273,
+          "activity": 0.02373366000410778,
+          "elapsed": 3.620273,
+          "lastActive": 3.620273,
+          "activeFrames": 31,
+          "decision": null
+        },
+        {
+          "time": 3.720401,
+          "activity": 0.007849945020831488,
+          "elapsed": 3.720401,
+          "lastActive": 3.620273,
+          "activeFrames": 31,
+          "decision": null
+        },
+        {
+          "time": 3.821547,
+          "activity": 0.014756943675038083,
+          "elapsed": 3.821547,
+          "lastActive": 3.821547,
+          "activeFrames": 32,
+          "decision": null
+        },
+        {
+          "time": 3.966456,
+          "activity": 0.027439065326273052,
+          "elapsed": 3.966456,
+          "lastActive": 3.966456,
+          "activeFrames": 33,
+          "decision": null
+        },
+        {
+          "time": 4.116315,
+          "activity": 0.025633169710636138,
+          "elapsed": 4.116315,
+          "lastActive": 4.116315,
+          "activeFrames": 34,
+          "decision": null
+        },
+        {
+          "time": 4.217705,
+          "activity": 0.0186427692669669,
+          "elapsed": 4.217705,
+          "lastActive": 4.217705,
+          "activeFrames": 35,
+          "decision": null
+        },
+        {
+          "time": 4.363951,
+          "activity": 0.03430351276023715,
+          "elapsed": 4.363951,
+          "lastActive": 4.363951,
+          "activeFrames": 36,
+          "decision": null
+        },
+        {
+          "time": 4.5067,
+          "activity": 0.01949210220984384,
+          "elapsed": 4.5067,
+          "lastActive": 4.5067,
+          "activeFrames": 37,
+          "decision": null
+        },
+        {
+          "time": 4.646741,
+          "activity": 0.02034994559058177,
+          "elapsed": 4.646741,
+          "lastActive": 4.646741,
+          "activeFrames": 38,
+          "decision": null
+        },
+        {
+          "time": 4.789089,
+          "activity": 0.02140352708938854,
+          "elapsed": 4.789089,
+          "lastActive": 4.789089,
+          "activeFrames": 39,
+          "decision": null
+        },
+        {
+          "time": 4.938583,
+          "activity": 0.022034995662036285,
+          "elapsed": 4.938583,
+          "lastActive": 4.938583,
+          "activeFrames": 40,
+          "decision": null
+        },
+        {
+          "time": 5.086023,
+          "activity": 0.017471746462427714,
+          "elapsed": 5.086023,
+          "lastActive": 5.086023,
+          "activeFrames": 41,
+          "decision": null
+        },
+        {
+          "time": 5.2268,
+          "activity": 0.027319921066168866,
+          "elapsed": 5.2268,
+          "lastActive": 5.2268,
+          "activeFrames": 42,
+          "decision": null
+        },
+        {
+          "time": 5.369032,
+          "activity": 0.022009462765813653,
+          "elapsed": 5.369032,
+          "lastActive": 5.369032,
+          "activeFrames": 43,
+          "decision": null
+        },
+        {
+          "time": 5.513638,
+          "activity": 0.02609613304044686,
+          "elapsed": 5.513638,
+          "lastActive": 5.513638,
+          "activeFrames": 44,
+          "decision": null
+        },
+        {
+          "time": 5.656208,
+          "activity": 0.025020425445308872,
+          "elapsed": 5.656208,
+          "lastActive": 5.656208,
+          "activeFrames": 45,
+          "decision": null
+        },
+        {
+          "time": 5.800283,
+          "activity": 0.024334491823428596,
+          "elapsed": 5.800283,
+          "lastActive": 5.800283,
+          "activeFrames": 46,
+          "decision": null
+        },
+        {
+          "time": 5.901007,
+          "activity": 0.015447985936029284,
+          "elapsed": 5.901007,
+          "lastActive": 5.901007,
+          "activeFrames": 47,
+          "decision": null
+        },
+        {
+          "time": 6.002321,
+          "activity": 0.007945261135989545,
+          "elapsed": 6.002321,
+          "lastActive": 5.901007,
+          "activeFrames": 47,
+          "decision": null
+        },
+        {
+          "time": 6.146861,
+          "activity": 0.008181848099418715,
+          "elapsed": 6.146861,
+          "lastActive": 5.901007,
+          "activeFrames": 47,
+          "decision": null
+        },
+        {
+          "time": 6.289235,
+          "activity": 0.005238969940570445,
+          "elapsed": 6.289235,
+          "lastActive": 5.901007,
+          "activeFrames": 47,
+          "decision": null
+        },
+        {
+          "time": 6.431184,
+          "activity": 0.004578567642012453,
+          "elapsed": 6.431184,
+          "lastActive": 5.901007,
+          "activeFrames": 47,
+          "decision": null
+        }
+      ],
+      "cuts": [
+        {
+          "start": 0,
+          "end": 6.433333,
+          "publish": true,
+          "reason": "end",
+          "frames": 249
+        }
+      ],
+      "files": [
+        {
+          "name": "meeting-1.webm",
+          "size": 691045,
+          "type": "video/webm;codecs=vp8",
+          "meta": {
+            "epoch": 2,
+            "startSeconds": 0,
+            "endSeconds": 6.433333,
+            "reason": "end"
+          },
+          "saved_path": "artifacts/linux-runtime/segment-trace-S005980_P0000_T00-20261122/pause-1.webm"
+        }
+      ],
+      "finished": true,
+      "source": {
+        "duration": 6.433333,
+        "width": 1280,
+        "height": 1280
+      },
+      "canvas": {
+        "width": 720,
+        "height": 720
+      }
+    },
+    {
+      "mode": "interval",
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "samples": [
+        {
+          "time": 0.063472,
+          "activity": 0,
+          "elapsed": 0.062131,
+          "lastActive": 0.001341,
+          "activeFrames": 0,
+          "decision": null
+        },
+        {
+          "time": 0.172485,
+          "activity": 0.012210648054001377,
+          "elapsed": 0.171144,
+          "lastActive": 0.172485,
+          "activeFrames": 1,
+          "decision": null
+        },
+        {
+          "time": 0.309957,
+          "activity": 0.018561069881604386,
+          "elapsed": 0.308616,
+          "lastActive": 0.309957,
+          "activeFrames": 2,
+          "decision": null
+        },
+        {
+          "time": 0.449845,
+          "activity": 0.014893109677663816,
+          "elapsed": 0.448504,
+          "lastActive": 0.449845,
+          "activeFrames": 3,
+          "decision": null
+        },
+        {
+          "time": 0.587724,
+          "activity": 0.013863357736004724,
+          "elapsed": 0.586383,
+          "lastActive": 0.587724,
+          "activeFrames": 4,
+          "decision": null
+        },
+        {
+          "time": 0.731014,
+          "activity": 0.023869826454742282,
+          "elapsed": 0.729673,
+          "lastActive": 0.731014,
+          "activeFrames": 5,
+          "decision": null
+        },
+        {
+          "time": 0.838051,
+          "activity": 0.019121051798848546,
+          "elapsed": 0.83671,
+          "lastActive": 0.838051,
+          "activeFrames": 6,
+          "decision": null
+        },
+        {
+          "time": 0.958159,
+          "activity": 0.022038399101861943,
+          "elapsed": 0.956818,
+          "lastActive": 0.958159,
+          "activeFrames": 7,
+          "decision": null
+        },
+        {
+          "time": 1.099588,
+          "activity": 0.02280603238180572,
+          "elapsed": 1.098247,
+          "lastActive": 1.099588,
+          "activeFrames": 8,
+          "decision": null
+        },
+        {
+          "time": 1.200732,
+          "activity": 0.015116081416022545,
+          "elapsed": 1.1993909999999999,
+          "lastActive": 1.200732,
+          "activeFrames": 9,
+          "decision": null
+        },
+        {
+          "time": 1.349007,
+          "activity": 0.018738085192208195,
+          "elapsed": 1.347666,
+          "lastActive": 1.349007,
+          "activeFrames": 10,
+          "decision": null
+        },
+        {
+          "time": 1.491091,
+          "activity": 0.037765523557569465,
+          "elapsed": 1.48975,
+          "lastActive": 1.491091,
+          "activeFrames": 11,
+          "decision": null
+        },
+        {
+          "time": 1.63034,
+          "activity": 0.01849298818049088,
+          "elapsed": 1.6289989999999999,
+          "lastActive": 1.63034,
+          "activeFrames": 12,
+          "decision": null
+        },
+        {
+          "time": 1.770299,
+          "activity": 0.021325232185959036,
+          "elapsed": 1.768958,
+          "lastActive": 1.770299,
+          "activeFrames": 13,
+          "decision": null
+        },
+        {
+          "time": 1.916012,
+          "activity": 0.026492716386622074,
+          "elapsed": 1.914671,
+          "lastActive": 1.916012,
+          "activeFrames": 14,
+          "decision": null
+        },
+        {
+          "time": 2.058924,
+          "activity": 0.01119621506119086,
+          "elapsed": 2.057583,
+          "lastActive": 1.916012,
+          "activeFrames": 14,
+          "decision": null
+        },
+        {
+          "time": 2.161401,
+          "activity": 0.028480733580449048,
+          "elapsed": 2.16006,
+          "lastActive": 2.161401,
+          "activeFrames": 15,
+          "decision": null
+        },
+        {
+          "time": 2.268773,
+          "activity": 0.03402267210915977,
+          "elapsed": 2.267432,
+          "lastActive": 2.268773,
+          "activeFrames": 16,
+          "decision": null
+        },
+        {
+          "time": 2.371909,
+          "activity": 0.019612949882067885,
+          "elapsed": 2.370568,
+          "lastActive": 2.371909,
+          "activeFrames": 17,
+          "decision": null
+        },
+        {
+          "time": 2.47353,
+          "activity": 0.022462215035959007,
+          "elapsed": 2.4721889999999997,
+          "lastActive": 2.47353,
+          "activeFrames": 18,
+          "decision": null
+        },
+        {
+          "time": 2.57431,
+          "activity": 0.030507897678153966,
+          "elapsed": 2.572969,
+          "lastActive": 2.57431,
+          "activeFrames": 19,
+          "decision": null
+        },
+        {
+          "time": 2.724412,
+          "activity": 0.023505582606870364,
+          "elapsed": 2.723071,
+          "lastActive": 2.724412,
+          "activeFrames": 20,
+          "decision": null
+        },
+        {
+          "time": 2.869001,
+          "activity": 0.04428955729490791,
+          "elapsed": 2.86766,
+          "lastActive": 2.869001,
+          "activeFrames": 21,
+          "decision": null
+        },
+        {
+          "time": 2.971217,
+          "activity": 0.015977326882820504,
+          "elapsed": 2.969876,
+          "lastActive": 2.971217,
+          "activeFrames": 22,
+          "decision": null
+        },
+        {
+          "time": 3.073538,
+          "activity": 0.013788465834131429,
+          "elapsed": 3.072197,
+          "lastActive": 3.073538,
+          "activeFrames": 23,
+          "decision": null
+        },
+        {
+          "time": 3.183412,
+          "activity": 0.01735089835193422,
+          "elapsed": 3.182071,
+          "lastActive": 3.183412,
+          "activeFrames": 24,
+          "decision": null
+        },
+        {
+          "time": 3.328188,
+          "activity": 0.024189814613535515,
+          "elapsed": 3.326847,
+          "lastActive": 3.328188,
+          "activeFrames": 25,
+          "decision": null
+        },
+        {
+          "time": 3.470785,
+          "activity": 0.028536901637619617,
+          "elapsed": 3.4694439999999998,
+          "lastActive": 3.470785,
+          "activeFrames": 26,
+          "decision": null
+        },
+        {
+          "time": 3.574471,
+          "activity": 0.027689269686641257,
+          "elapsed": 3.57313,
+          "lastActive": 3.574471,
+          "activeFrames": 27,
+          "decision": null
+        },
+        {
+          "time": 3.674821,
+          "activity": 0.013122957482252246,
+          "elapsed": 3.67348,
+          "lastActive": 3.674821,
+          "activeFrames": 28,
+          "decision": null
+        },
+        {
+          "time": 3.824806,
+          "activity": 0.015611382374186921,
+          "elapsed": 3.823465,
+          "lastActive": 3.824806,
+          "activeFrames": 29,
+          "decision": null
+        },
+        {
+          "time": 3.925971,
+          "activity": 0.02428002456823985,
+          "elapsed": 3.92463,
+          "lastActive": 3.925971,
+          "activeFrames": 30,
+          "decision": null
+        },
+        {
+          "time": 4.026599,
+          "activity": 0.02191755194095225,
+          "elapsed": 4.025258,
+          "lastActive": 4.026599,
+          "activeFrames": 31,
+          "decision": null
+        },
+        {
+          "time": 4.173304,
+          "activity": 0.026337826758428336,
+          "elapsed": 4.171963,
+          "lastActive": 4.173304,
+          "activeFrames": 32,
+          "decision": null
+        },
+        {
+          "time": 4.32169,
+          "activity": 0.03127553041269577,
+          "elapsed": 4.320349,
+          "lastActive": 4.32169,
+          "activeFrames": 33,
+          "decision": null
+        },
+        {
+          "time": 4.464593,
+          "activity": 0.01974571007821295,
+          "elapsed": 4.463252,
+          "lastActive": 4.464593,
+          "activeFrames": 34,
+          "decision": null
+        },
+        {
+          "time": 4.611439,
+          "activity": 0.021377996350425522,
+          "elapsed": 4.610098,
+          "lastActive": 4.611439,
+          "activeFrames": 35,
+          "decision": null
+        },
+        {
+          "time": 4.758036,
+          "activity": 0.025417007369543214,
+          "elapsed": 4.756695,
+          "lastActive": 4.758036,
+          "activeFrames": 36,
+          "decision": null
+        },
+        {
+          "time": 4.900883,
+          "activity": 0.017296432245985354,
+          "elapsed": 4.899542,
+          "lastActive": 4.900883,
+          "activeFrames": 37,
+          "decision": null
+        },
+        {
+          "time": 5.04749,
+          "activity": 0.020823120223540884,
+          "elapsed": 5.046149,
+          "lastActive": 5.04749,
+          "activeFrames": 38,
+          "decision": null
+        },
+        {
+          "time": 5.1952,
+          "activity": 0.02654377651078249,
+          "elapsed": 5.193859,
+          "lastActive": 5.1952,
+          "activeFrames": 39,
+          "decision": null
+        },
+        {
+          "time": 5.346103,
+          "activity": 0.02404173410503693,
+          "elapsed": 5.344762,
+          "lastActive": 5.346103,
+          "activeFrames": 40,
+          "decision": null
+        },
+        {
+          "time": 5.491457,
+          "activity": 0.029355596862976847,
+          "elapsed": 5.4901159999999996,
+          "lastActive": 5.491457,
+          "activeFrames": 41,
+          "decision": null
+        },
+        {
+          "time": 5.635846,
+          "activity": 0.025020425445308872,
+          "elapsed": 5.634505,
+          "lastActive": 5.635846,
+          "activeFrames": 42,
+          "decision": null
+        },
+        {
+          "time": 5.781818,
+          "activity": 0.023013684859657598,
+          "elapsed": 5.780477,
+          "lastActive": 5.781818,
+          "activeFrames": 43,
+          "decision": null
+        },
+        {
+          "time": 5.882061,
+          "activity": 0.013029343834499907,
+          "elapsed": 5.88072,
+          "lastActive": 5.882061,
+          "activeFrames": 44,
+          "decision": null
+        },
+        {
+          "time": 5.99326,
+          "activity": 0.011985974939040888,
+          "elapsed": 5.991919,
+          "lastActive": 5.882061,
+          "activeFrames": 44,
+          "decision": null
+        },
+        {
+          "time": 6.138141,
+          "activity": 0.010035402220643424,
+          "elapsed": 6.1368,
+          "lastActive": 5.882061,
+          "activeFrames": 44,
+          "decision": {
+            "publish": true,
+            "reason": "interval"
+          }
+        },
+        {
+          "time": 6.241961,
+          "activity": 0.004302832016757891,
+          "elapsed": 0.1038199999999998,
+          "lastActive": 6.138141,
+          "activeFrames": 0,
+          "decision": null
+        },
+        {
+          "time": 6.388951,
+          "activity": 0.005225353015988481,
+          "elapsed": 0.25080999999999953,
+          "lastActive": 6.138141,
+          "activeFrames": 0,
+          "decision": null
+        }
+      ],
+      "cuts": [
+        {
+          "start": 0.001341,
+          "end": 6.138141,
+          "publish": true,
+          "reason": "interval",
+          "frames": 125
+        },
+        {
+          "start": 6.138141,
+          "end": 6.433333,
+          "publish": true,
+          "reason": "end",
+          "frames": 9
+        }
+      ],
+      "files": [
+        {
+          "name": "meeting-2.webm",
+          "size": 432583,
+          "type": "video/webm;codecs=vp8",
+          "meta": {
+            "epoch": 3,
+            "startSeconds": 0.001341,
+            "endSeconds": 6.138141,
+            "reason": "interval"
+          },
+          "saved_path": "artifacts/linux-runtime/segment-trace-S005980_P0000_T00-20261122/interval-1.webm"
+        }
+      ],
+      "finished": true,
+      "source": {
+        "duration": 6.433333,
+        "width": 1280,
+        "height": 1280
+      },
+      "canvas": {
+        "width": 720,
+        "height": 720
+      }
+    }
+  ],
+  "source": "data/csl-daily/raw-video/S005980_P0000_T00.mp4",
+  "page_url": "http://10.45.25.55:8879/communicate/meeting.html",
+  "source_sha256": "653aa43fca6525972c8f5271acf0c6bacd6fa2423c6077087d6e5b8d5e1c1924",
+  "inference_intercepted": true,
+  "frontend_sha256": {
+    "meeting-app.js": "98d7900d7bee7e6f8b4ed2ac17a9af0c07af1bf6031f0d368b3bc03c3cce48fc",
+    "screen-capture.mjs": "c04aa69380432acdc4cd5c47d3a420c7b795434291be395577e6368fa3e6d2e1",
+    "selection.mjs": "b64285bb4ac9df7ff4361408d47bd956c70af5a133719b899c5f1ab9ea0bdd12"
+  },
+  "javascript_errors": [],
+  "recognition_posts": []
+}

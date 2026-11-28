@@ -1,0 +1,13 @@
+{
+  "word_library": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/external/SignSparK_Retrieval/word-library-v1",
+  "standalone_library": null,
+  "planner": {
+    "python": "/media/dglguser/datadisk/software/anaconda3/envs/signspark/bin/python",
+    "script": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/scripts/animation/text_gloss_worker.py",
+    "model_dir": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/external/SignSparK_Retrieval/t2g/CSL-Daily",
+    "device": "cuda",
+    "startup_timeout": 180,
+    "request_timeout": 30,
+    "stderr_log": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/artifacts/logs/text-gloss-worker.log"
+  }
+}

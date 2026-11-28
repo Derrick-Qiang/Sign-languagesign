@@ -1,0 +1,63 @@
+{
+  "base_commit": "e8477dcd5c53495c0f555ae55fa8a1d97213f9a2",
+  "avatar_sha256": "535fc9ab96ec3d837e2568817abc41d593fac1c4fcad8565b45b29c5f4472f5e",
+  "remote_writes": false,
+  "files": [
+    {
+      "path": "slbridge/animation/web/rig.js",
+      "sha256": "1eb2940cb51941eed60a1834e36c49accf75426cc2f2e67b8d14ea13a03be7c9"
+    },
+    {
+      "path": "slbridge/animation/godette_v14a_presentation.py",
+      "sha256": "a7065c8422acff4a57e9a5f29f8c22134667c6db34f4afc99849d060ac58374f"
+    },
+    {
+      "path": "slbridge/animation/godette_v14a_manifest.json",
+      "sha256": "f3539e500f8a27763c19ad95a479f1e3d3297bfb532db7afec9d2ab749b981cd"
+    },
+    {
+      "path": "slbridge/animation/godette_v14a_attribution.md",
+      "sha256": "7f73272b79d771ae4ae09e2671e022bc7a923a9361c7d4246b8fe26a8af70588"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "22e00902c172a3402c2c568eedfd496ed4616934adf4887454037d792077b2db"
+    },
+    {
+      "path": "tests/animation_godette_v14a.test.mjs",
+      "sha256": "cd3762774a682bf56b7abeae9233d6e7bd9cfb04104436176ae541dedb22b233"
+    },
+    {
+      "path": "tests/animation_godette_v14a_glb.test.mjs",
+      "sha256": "f0d2eab7bf81d5903c3aa988a763fa9f6a03cbe2274c56479b0c462fd55a0fd3"
+    },
+    {
+      "path": "tests/test_v14a_presentation.py",
+      "sha256": "0bf26bf0b1e3743972c449fdc3313fa25140bd618bdc19419ece3bfbd0700114"
+    }
+  ],
+  "checks": {
+    "js": {
+      "total": 53,
+      "pass": 52,
+      "skip": 1,
+      "skip_reason": "exact v12 GLB unavailable"
+    },
+    "builder": {
+      "portable_pytest": "11 passed, 1 optional real-GLB check skipped",
+      "with_real_glb_env": "12 passed",
+      "catalog": "synthetic catalog derived from packaged v13 manifest; not real MotionRegistry/archive end-to-end",
+      "coverage": [
+        "six unchanged pilot source bindings and rig profile",
+        "wrong digest",
+        "missing/duplicate/wrong/malformed source",
+        "malformed archive digest",
+        "existing directory",
+        "existing and dangling symlink",
+        "concurrently created empty directory"
+      ]
+    },
+    "full_repository_suite": "not run: local candidate is a focused subset; pytest now available via fusion_test_deps"
+  },
+  "scope": "CPU geometry and identity guards only; no browser, linguistic, visual or general collision acceptance"
+}

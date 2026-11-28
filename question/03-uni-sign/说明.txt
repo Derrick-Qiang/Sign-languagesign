@@ -1,0 +1,68 @@
+Uni-Sign：承接上一问的 RTMW 关键点，生成中文
+日期：2026-11-22
+
+本次实际输出（保留模型原文）：
+现在就算是中文视频,也一般会配上字幕。
+
+本次处理顺序：
+  上一步 107 帧 × 每帧 133 个关键点及分数
+  → 坐标归一化、选点及相对位置处理
+  → 每帧 69 点：身体 9 + 左手 21 + 右手 21 + 面部 18
+  → 四个部位分支的空间与时间图卷积，融合并投影为视觉特征
+  → 视觉特征和翻译任务提示送入模型内置的 mT5
+  → 自回归生成文本 token，再解码为上面的整句中文
+
+本次是对整段 107 帧调用一次 Uni-Sign，不是对每帧分别翻译。
+输入中保留了全部 107 帧，没有补齐到 256 帧，也没有再次切片。
+当前为 pose-only：这一阶段输入的是数值关键点，不再读取视频图像。
+没有重新运行 YOLOX 或 RTMW，没有使用参考译文作为模型输入，没有调用外部 LLM。
+
+输入文件：
+  question/02-rtmw/keypoints.npz
+  关键点形状：(107, 1, 133, 2)；分数形状：(107, 1, 133)
+  来自同一视频 S005980_P0000_T00.mp4 的一个会议录制切片，原视频区间 0–6.433333 秒。
+  录制图像为 720×720；先按短边将 x、y 都除以 720，再调用项目原有的部位预处理。
+
+模型输入：
+  body      (1, 107, 9, 3)
+  left      (1, 107, 21, 3)
+  right     (1, 107, 21, 3)
+  face_all  (1, 107, 18, 3)
+  三个通道分别是处理后的 x、y、关键点分数，不是三维坐标 x、y、z。
+  分数不高于 0.3 的点按原有预处理置零；脚本未增加额外筛选规则。
+  身体位置按整段有效身体点的范围中心化并缩放；双手分别以手根为原点，面部以指定面部点为原点。
+  保留原方向（preserve），没有镜像；具体选点索引见 preprocessing.json。
+
+语言生成：
+  视觉特征为 107 个时间位置，加上 8 个任务提示 token 的嵌入。
+  本次送入 mT5 的 inputs_embeds 实际形状为 (1, 115, 768)。
+  提示文本为：Translate sign language video to Chinese:
+  输出 token 及对应子词见 generation.json；它们不是逐词手语 Gloss，也未对齐视频动作时间。
+  中文来自 Uni-Sign 内置的 mT5 生成部分，未人工修正或额外润色。
+
+权重与环境：
+  权重：models/uni-sign/csl_daily_pose_only_slt.pth
+  SHA256：73bea87a9603f719b4f4a481a3a1a5ed24e7e5f7b81afd14ef498c40469c1a6c
+  任务：CSL-Daily pose-only 整句手语翻译（SLT）
+  配置：当前 artifacts/linux-runtime/unisign-pose/manifest.json
+  解码：num_beams=4，max_new_tokens=100
+  环境：Conda signlanguage-bridge；PyTorch CUDA；bfloat16；RTX 4090。
+  只执行推理，没有训练、微调或修改模型权重。
+
+文件说明：
+  result.txt               最直接的中文结果
+  result.json              中文结果、输入和权重标识、解码参数
+  run_uni_sign.py           运行代码，直接调用项目原有预处理和模型实现
+  preprocessing.json       133→69 的点位索引、坐标处理、张量尺寸和保留帧号
+  normalized-133.npz       像素坐标归一化后的 133 点
+  model-input-69.npz       模型四个部位的实际输入张量（保存时不含 batch 维）
+  generation.json          真实生成的 token ID、子词、文本和 mT5 输入形状
+  runtime-manifest.json    本次使用的配置快照
+  asset-checks.json        Uni-Sign 权重及 mT5 文件的大小、哈希核验结果
+  summary.json             来源、运行环境和单次内部诊断记录
+  run.log                  本次成功运行日志
+
+从项目根目录重跑：
+  CUDA_VISIBLE_DEVICES=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 conda run -n signlanguage-bridge python question/03-uni-sign/run_uni_sign.py
+
+这是一个离线片段的推理演示，不是整套数据集的准确率评测，也不代表会议页面已完成实时验收。

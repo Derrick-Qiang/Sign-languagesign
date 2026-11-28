@@ -1,0 +1,43 @@
+RTMW 关键点可视化：与 01-yolox 相同的 107 帧
+日期：2026-11-22
+
+先看：
+  overview.jpg          与上一步总览相同的 12 个帧号，方便对照人物框与关键点
+  details.jpg           第 25 帧（录制切片内 0.978 秒）的面部、左手、右手放大图
+  before-after.jpg      第 0 帧原图与关键点叠加对比
+  frames/               全部 107 帧的关键点可视化图
+  model-input-192x256.jpg  第 0 帧经人物框外扩及仿射变换后送入 RTMW 的图像（归一化前）
+
+输入：
+  ../01-yolox/input/segment.mp4
+  ../01-yolox/detections.json 中保存的人物框
+  原视频：data/csl-daily/raw-video/S005980_P0000_T00.mp4
+  原视频区间：0–6.433333 秒；使用的是上一步会议页面录制的同一个切片。
+  实际输入为从同一 MP4 重新解码的 BGR 图像，没有将保存的 JPEG 作为模型输入。
+  107 帧均重新编码并核对了与上一步原图的 JPEG 哈希，全部匹配。
+
+运行方式：
+  本次沿用 YOLOX 的已有框（包括检测框复用），未重新运行 YOLOX。
+  RTMW 对每一帧运行，共 107 次；本次不是“全图跳过人物框”的对照实验。
+  使用 Conda signlanguage-bridge 环境与 ONNX Runtime CUDA。
+  模型权重：models/uni-sign/rtmlib-cache/hub/checkpoints/rtmw-dw-l-m_simcc-cocktail14_270e-256x192_20231122.onnx
+  输入尺寸：宽 192 × 高 256，人物框 padding=1.25。
+  代码中 RTMPose 是通用推理封装的类名，加载的实际权重是 RTMW。
+
+关键点：每帧 133 点，输出为原始 720×720 图像中的 (x,y) 像素坐标及分数。
+  身体 17 点，足部 6 点，面部 68 点，左手 21 点，右手 21 点。
+  左右按人物自身的解剖学方向理解。
+  绘图阈值为 0.3，低于阈值的点和相关连线不绘制；不修改模型原始结果。
+  放大图来自同一轮预测，不额外运行手部或面部模型。
+
+数据文件：
+  keypoints.json        每帧坐标、分数、人物框、时间戳、输入哈希及点位名称
+  keypoints.npz         keypoints=(107,1,133,2)，scores=(107,1,133)
+  summary.json          输入、权重、源代码哈希、CUDA 环境、绘图参数
+  run_rtmw.py           运行代码
+  run.log               本次运行日志
+
+项目根目录重跑：
+  CUDA_VISIBLE_DEVICES=1 conda run -n signlanguage-bridge python question/02-rtmw/run_rtmw.py
+
+本次只展示关键点预测，没有运行 Uni-Sign 翻译，也没有做识别准确率评测。

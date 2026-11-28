@@ -1,0 +1,13 @@
+{
+  "python": "/media/dglguser/datadisk/software/anaconda3/envs/signspark/bin/python",
+  "worker_script": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/scripts/animation/generate_custom_signspark.py",
+  "source": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/external/SignSparK/source",
+  "text_assets": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/external/SignSparK/text-assets",
+  "models": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/external/SignSparK/segmented-checkpoints",
+  "base_archive": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/assets/action_archive/signbridge-chrome-extension-motion-demo-20261022.zip",
+  "source_presentation": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/external/SOKE/gesture-corpus-100-20261106/presentation",
+  "smplx_model": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/external/SOKE/dependencies/SMPLX_NEUTRAL.npz",
+  "output_root": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/artifacts/signspark-generation",
+  "readonly_checkpoint_mmap": true,
+  "cpu_offload": true
+}

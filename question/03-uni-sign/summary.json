@@ -1,0 +1,59 @@
+{
+  "result": {
+    "created_at_utc": "2026-11-22T12:08:34.237595+00:00",
+    "text": "现在就算是中文视频,也一般会配上字幕。",
+    "task": "pose-only sign-language translation (SLT)",
+    "input_pose": "question/02-rtmw/keypoints.npz",
+    "input_pose_sha256": "fd66a445d3cdefbba7db31170910956c5649a796cd8d17e3a46d908fdd507d04",
+    "input_frames": 107,
+    "model_frames": 107,
+    "model_keypoints_per_frame": 69,
+    "model_calls": 1,
+    "checkpoint": "models/uni-sign/csl_daily_pose_only_slt.pth",
+    "checkpoint_sha256": "73bea87a9603f719b4f4a481a3a1a5ed24e7e5f7b81afd14ef498c40469c1a6c",
+    "num_beams": 4,
+    "max_new_tokens": 100,
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "source": "本次模型真实生成结果，未人工改写，未经过外部 LLM 润色。"
+  },
+  "runtime": {
+    "backend": "pytorch_uni_sign",
+    "model_inference_path": "upstream_visual_inputs_then_generate",
+    "providers": [
+      "PyTorch CUDA"
+    ],
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "load_ms": 27965.215172152966,
+    "parameter_count": 587747368,
+    "gpu_allocated_mb": 1146.85009765625,
+    "gpu_reserved_mb": 2688.0,
+    "gpu_peak_allocated_mb": 1202.23828125,
+    "gpu_peak_reserved_mb": 2738.0
+  },
+  "single_run_internal_timings_ms": {
+    "model_forward_ms": 873.4871579799801,
+    "generation_ms": 1151.0894771199673,
+    "decode_ms": 1.1174408718943596,
+    "model_total_ms": 2025.6940759718418
+  },
+  "timing_scope": "单次模型内部诊断时间，不包含前两步耗时，不作为性能评测。",
+  "input_rtmw_summary_sha256": "00d348b18c1aa523bd66defceaaf6fe86612d51dc8b93b2170b41215d69d5431",
+  "input_yolox_summary_sha256": "23afcef08198369772c1bcd32a7cdad99d00bfa66ec40273e48b0ccc76250022",
+  "input_pose_sha256": "fd66a445d3cdefbba7db31170910956c5649a796cd8d17e3a46d908fdd507d04",
+  "manifest_sha256": "74d4d00d0b6abb28c0ff6406261990d210baad2fb662e1ac59ced57018fab230",
+  "source_hashes": {
+    "slbridge/uni_sign.py": "8a4cbc7ea453a23d35590d55f52d6b7eab21c3da6d2cd4abee5b2da8d94f4b3b",
+    "slbridge/uni_sign_preprocess.py": "f32e621bb97bd0b1d03a31c4d7c626c1d5617212810816b4b323f19c4d8da6ed",
+    "upstream_models.py": "e4ce146e084e7edce20d244024f97db6404311529be31161ff23df040dbbd8ac",
+    "run_uni_sign.py": "8f3dc79ec779cabf0b5e9dff96613c0cea81303a37321dc068def659f62b4fd0"
+  },
+  "environment": {
+    "python": "/media/dglguser/datadisk/software/anaconda3/envs/signlanguage-bridge/bin/python",
+    "torch": "2.9.1+cu128",
+    "cuda_visible_devices": "1",
+    "cuda_device_name": "NVIDIA GeForce RTX 4090"
+  },
+  "scope": "承接前两步的一个会议录制片段，仅验证离线姿态到中文推理，不是准确率或实时页面验收。"
+}

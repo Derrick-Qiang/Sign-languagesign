@@ -1,0 +1,118 @@
+[
+  {
+    "name": "numpy",
+    "version": "1.26.3"
+  },
+  {
+    "name": "fastapi",
+    "version": "0.118.0"
+  },
+  {
+    "name": "click",
+    "version": "8.5.0"
+  },
+  {
+    "name": "typing-inspection",
+    "version": "0.4.4"
+  },
+  {
+    "name": "starlette",
+    "version": "0.48.0"
+  },
+  {
+    "name": "packaging",
+    "version": "26.3"
+  },
+  {
+    "name": "pillow",
+    "version": "12.3.0"
+  },
+  {
+    "name": "iniconfig",
+    "version": "2.3.1"
+  },
+  {
+    "name": "threadpoolctl",
+    "version": "3.7.0"
+  },
+  {
+    "name": "certifi",
+    "version": "2026.10.23"
+  },
+  {
+    "name": "joblib",
+    "version": "1.4.2"
+  },
+  {
+    "name": "uvicorn",
+    "version": "0.37.0"
+  },
+  {
+    "name": "pytest",
+    "version": "8.3.5"
+  },
+  {
+    "name": "scipy",
+    "version": "1.16.3"
+  },
+  {
+    "name": "idna",
+    "version": "3.20"
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.16.0"
+  },
+  {
+    "name": "pydantic",
+    "version": "2.14.2"
+  },
+  {
+    "name": "anyio",
+    "version": "4.15.1"
+  },
+  {
+    "name": "httpx",
+    "version": "0.28.1"
+  },
+  {
+    "name": "httpcore",
+    "version": "1.0.9"
+  },
+  {
+    "name": "Pygments",
+    "version": "2.21.0"
+  },
+  {
+    "name": "pydantic_core",
+    "version": "2.50.2"
+  },
+  {
+    "name": "python-multipart",
+    "version": "0.0.20"
+  },
+  {
+    "name": "h11",
+    "version": "0.16.0"
+  },
+  {
+    "name": "pluggy",
+    "version": "1.7.0"
+  },
+  {
+    "name": "websockets",
+    "version": "15.0.1"
+  },
+  {
+    "name": "scikit-learn",
+    "version": "1.4.0"
+  },
+  {
+    "name": "annotated-types",
+    "version": "0.8.0"
+  },
+  {
+    "name": "PyYAML",
+    "version": "6.0.3"
+  }
+]

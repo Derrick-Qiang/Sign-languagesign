@@ -1,0 +1,41 @@
+{
+  "url": "http://10.45.25.55:8879/animation/",
+  "services": {
+    "recognition": {
+      "port": 8765,
+      "command": [
+        "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/.venv-recognition/bin/python",
+        "-u",
+        "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/artifacts/linux-runtime/recognition.py",
+        "--catalog",
+        "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/artifacts/linux-runtime/recognition-catalog.json",
+        "--route",
+        "csl=unisign_pose_stage1",
+        "--device",
+        "cuda",
+        "--intra-op-threads",
+        "4",
+        "--realtime-config",
+        "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/artifacts/linux-runtime/realtime.json",
+        "--port",
+        "8765"
+      ]
+    },
+    "product": {
+      "port": 8879,
+      "command": [
+        "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/.venv-animation/bin/python",
+        "-u",
+        "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/artifacts/linux-runtime/server.py",
+        "--port",
+        "8879",
+        "--recognition-url",
+        "http://127.0.0.1:8765",
+        "--host",
+        "0.0.0.0",
+        "--ffmpeg",
+        "/media/dglguser/datadisk/software/anaconda3/envs/rd4ad/bin/ffmpeg"
+      ]
+    }
+  }
+}

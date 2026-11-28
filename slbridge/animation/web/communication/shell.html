@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F3F6FB"><link rel="icon" href="data:,">
+  <title>手语桥 · 会议字幕</title>
+  <link rel="stylesheet" href="/communicate/meeting.css">
+  <script type="module" src="/communicate/shell.js"></script>
+  <style>
+    html,body{height:100%;overflow:hidden}
+    body{display:flex;flex-direction:column}
+    .frame-stack{position:relative;flex:1;min-height:0;background:#f3f6fb}
+    .frame-stack iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#f3f6fb;opacity:1;transition:opacity .18s ease}
+    .frame-stack iframe.entering{opacity:0}
+    .app-header nav a{transition:color .16s ease,border-color .16s ease;border-radius:9px 9px 0 0}
+    .app-header nav a:hover{color:var(--ink);border-bottom-color:#c9d6ee}
+    .app-header nav a[aria-current="page"]{color:var(--action);border-bottom-color:var(--action);font-weight:650}
+    @media(max-width:760px){.app-header{height:auto;flex-wrap:wrap;padding:8px 14px;gap:10px 16px}.app-header nav{gap:14px}.app-header nav a{border-bottom:0;border-radius:7px;padding:6px 9px}.app-header nav a[aria-current="page"]{background:#eaf0ff}}
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="#/meeting" data-view-link="meeting" aria-label="手语桥首页" data-i18n-aria-label="c.brand.home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 27V14a7 7 0 0 1 7-7h12a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H15l-8 3v-9Z"/><path d="M13 24c2-6 12-6 14 0M14 15v5m6-7v6m6-4v5"/></svg><span>手语桥<small>SignLanguage Bridge</small></span></a>
+    <nav aria-label="产品功能" data-i18n-aria-label="c.nav.label">
+      <a href="#/meeting" data-view-link="meeting" data-i18n="c.nav.meeting">会议字幕</a>
+      <a href="#/realtime" data-view-link="realtime" data-i18n="c.nav.realtime">实时字幕</a>
+      <a href="#/assist" data-view-link="assist" data-i18n="c.nav.assist">文字转手语</a>
+      <a href="#/review" data-view-link="review" data-i18n="c.nav.review">识别核对</a>
+    </nav>
+    <div class="header-actions"><span id="connection" class="connection" data-i18n="c.connection.connecting">正在连接</span><div class="lang-menu"><button id="language-toggle" class="quiet" type="button" aria-haspopup="menu">中文</button><ul class="lang-options" role="menu" aria-label="语言 Language Idioma"><li role="none"><button type="button" id="language-option-zh" role="menuitemradio" aria-checked="true">中文</button></li><li role="none"><button type="button" id="language-option-en" role="menuitemradio" aria-checked="false">English</button></li><li role="none"><button type="button" id="language-option-pt" role="menuitemradio" aria-checked="false">Português</button></li></ul></div><button id="settings-open" class="quiet" data-i18n="c.settings" hidden>设置</button></div>
+  </header>
+  <div class="frame-stack" id="frame-stack">
+    <iframe id="frame-a" title="会议字幕" allow="camera; display-capture; clipboard-write"></iframe>
+    <iframe id="frame-b" title="会议字幕" allow="camera; display-capture; clipboard-write" hidden></iframe>
+  </div>
+</body>
+</html>

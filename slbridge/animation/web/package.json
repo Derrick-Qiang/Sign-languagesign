@@ -1,0 +1,6 @@
+{
+  "name": "slbridge-animation-web",
+  "private": true,
+  "type": "module",
+  "description": "Marks the browser sources in this tree as ES modules so Node tests import the .js files without relying on Node 22 automatic module detection."
+}

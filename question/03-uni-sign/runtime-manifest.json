@@ -1,0 +1,53 @@
+{
+  "backend": "uni_sign_pose_slt",
+  "capabilities": [
+    "clip"
+  ],
+  "checkpoint": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/csl_daily_pose_only_slt.pth",
+  "checkpoint_bytes": 1186925112,
+  "checkpoint_sha256": "73bea87a9603f719b4f4a481a3a1a5ed24e7e5f7b81afd14ef498c40469c1a6c",
+  "display_name": "Uni-Sign Pose-only（CSL-Daily，实验）",
+  "license": {
+    "model": "CC-BY-NC-4.0",
+    "model_note": "Uni-Sign model weights are CC BY-NC 4.0: attribution is required and commercial use is not permitted by that license.",
+    "mt5": "Apache-2.0",
+    "source_note": "The pinned Uni-Sign source tree contains no explicit LICENSE file. Do not redistribute the upstream source in this repository or use it commercially without written clarification from the authors.",
+    "source_status": "no-license-file-at-pinned-commit"
+  },
+  "model_repo": "ZechengLi19/Uni-Sign",
+  "model_revision": "182913ca7a8b7dd9837d7d6f10717353f4408f80",
+  "mt5_dir": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/mt5-base",
+  "mt5_model_file_sha256": "180573b534144580f04af026da62bf71bc976ee1b7eb311b8945e2fefde8d614",
+  "mt5_repo": "google/mt5-base",
+  "mt5_revision": "2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f",
+  "provenance": {
+    "model_card": "https://huggingface.co/ZechengLi19/Uni-Sign",
+    "not": "general-purpose CSL recognition or Libras classification",
+    "paper": "https://arxiv.org/abs/2501.15187",
+    "source": "https://github.com/ZechengLi19/Uni-Sign/tree/eed438bcb49e30405cd6ccdfcccca330c134e830",
+    "task": "CSL-Daily pose-only sign-language translation (SLT)"
+  },
+  "run_id": "uni-sign-csl-daily-pose-only-182913ca",
+  "runtime": {
+    "device": "cuda",
+    "dtype": "auto",
+    "max_frames": 256,
+    "max_new_tokens": 100,
+    "max_video_frames": 600,
+    "num_beams": 4,
+    "pose_backend": "onnxruntime",
+    "pose_device": "cuda",
+    "pose_mode": "lightweight",
+    "pose_normalization": "isotropic_short_side",
+    "stabilize_after": 2,
+    "pose_detect_stride": 5,
+    "rtmlib_cache_dir": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/rtmlib-cache"
+  },
+  "schema_version": 1,
+  "sign_language": "csl",
+  "source_commit": "eed438bcb49e30405cd6ccdfcccca330c134e830",
+  "source_dir": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/model-support/uni_sign_source",
+  "source_repo": "ZechengLi19/Uni-Sign",
+  "source_zip_sha256": "8022b073bb1de962a8e3f424e9858ee50465e46228bc8854b966d54107d8cc97",
+  "task_type": "text"
+}

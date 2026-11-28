@@ -1,0 +1,55 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.tmp-tests/
+*.egg-info/
+build/
+dist/
+.venv/
+.venv-libras/
+.venv-gpu/
+artifacts/
+data/
+Libras-EQT-UECE (RGB)/
+.superpowers/
+.worktrees/
+.env
+.env.*
+*.log
+docs/reports/**/sample_contact_sheet.jpg
+.conda-env/
+.cache/
+models/
+.tmp-unisign/
+.slrt-env/
+.tmp-slrt/
+EMNLP24_Online.zip
+
+# ---- P-1 freeze boundary (see experiments/p1/FREEZE.json) ----
+Paper-algorithm/
+outputs/
+experiments/p1/runs/*/artifact/
+experiments/p1/runs/*/predictions-raw/
+experiments/p1/runs/*/inputs/
+experiments/p1/runs/*/eval_records.jsonl
+experiments/p1/references/gt_1086.csv
+experiments/p1/references/pilot_50_diagnostic_EVAL_ONLY.csv
+
+# ---- G2 stage: EVAL-ONLY artifacts stay local (see experiments/p1/FREEZE.json) ----
+experiments/p1/e02/llm_fusion/runs/*/eval_records.jsonl
+experiments/p1/e06/human_review/
+
+experiments/p1/e05/replay-probe-*/negatives/
+
+# ONNX runtime cache pulled during runs (large, reproducible)
+rtmlib-cache/
+
+# ---- environment-aware model defaults (task-36) ----
+# Real config pins local bundle paths; the *.example.json is the committed schema.
+configs/model_defaults.json
+
+# ---- third-party / local tooling assets (do not ship to remote) ----
+external/
+.codeartsdoer/
+.arts/
+

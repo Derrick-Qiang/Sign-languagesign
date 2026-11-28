@@ -1,0 +1,32 @@
+priority,category,local_path,remote_path,files,approx_size_gib,state,notes
+P0,project_source,G:/SignLanguage-Bridge-transfer-20261028/01_project_source,signlanguage-bridge/project,,0.02,ready,Source archive plus git SHA and status
+P0,docs,G:/SignLanguage-Bridge-transfer-20261028/03_docs,signlanguage-bridge/docs,,0.01,ready,Architecture and acceptance evidence
+P0,action_archive,G:/SignLanguage-Bridge-transfer-20261028/02_small_assets/action_archive,signlanguage-bridge/assets/action-archive,1,0.04,ready,Verbatim 100-motion ZIP and avatar dependencies
+P0,acceptance_evidence,G:/SignLanguage-Bridge-transfer-20261028/02_small_assets/acceptance_evidence,signlanguage-bridge/evidence,,0.01,ready,Screenshots tests wheel and real-recognition evidence
+P1,csl_daily_video,G:/Archive/Zenodo/csl-daliy,signlanguage-bridge/data/csl-daily/raw-video,19528,25.11,ready,Original MP4 files not moved
+P1,csl_daily_annotations_keypoints,F:/model_weigth/data/csl-daily,signlanguage-bridge/data/csl-daily/annotations-keypoints,11,2.00,ready,11 canonical payload files; six alias names are recreated as remote symlinks
+P1,uni_sign_models,E:/githubproject/SignLanguage-Bridge/models/external/uni_sign,signlanguage-bridge/models/uni-sign,48,13.39,ready,Recognition and 2D pose-extraction models; not text-to-motion
+P1,slrt_online_models,E:/githubproject/SignLanguage-Bridge/models/external/SLRT_Online,signlanguage-bridge/models/slrt-online,33,5.11,ready,CSL recognition and mBART support assets
+P1,emnlp24_online_models,E:/githubproject/SignLanguage-Bridge/models/external/EMNLP24_Online,signlanguage-bridge/models/emnlp24-online,14,2.52,ready,SLRT CSL-Daily Gloss recognition models
+P2,spoken2sign_source,G:/Archive/Zenodo/Spoken2Sign/SLRT-source/Spoken2Sign,signlanguage-bridge/models/spoken2sign/source,154,0.01,ready,Official upstream source at 38a4f7b
+P2,mbart_zh_t2g_author_package,G:/Archive/Zenodo/Spoken2Sign/mBart_zh_t2g.zip,signlanguage-bridge/models/spoken2sign/mbart_zh_t2g/mBart_zh_t2g.zip,1,2.35,ready,Downloaded complete; length SHA256 and ZIP CRC verified
+P3,mbart_de_t2g_author_package,G:/Archive/Zenodo/Spoken2Sign/mBart_de_t2g.zip,signlanguage-bridge/models/spoken2sign_optional/mbart_de_t2g/mBart_de_t2g.zip,1,1.35,ready,German Text2Gloss support package; optional and not used by CSL workflow
+P2,mbart_existing_partial,E:/githubproject/SignLanguage-Bridge/artifacts/slrt-gdrive-20261025/mBart_zh_t2g,signlanguage-bridge/models/spoken2sign/mbart_zh_t2g_existing,2,1.01,partial,Only two embedding files; do not present as complete task model
+P3,ce_csl_dataset,G:/Archive/Zenodo/CE-CSL/CE-CSL,signlanguage-bridge/data/ce-csl,5991,9.17,optional,CSL videos and labels; useful for cross-domain recognition not the current core fit
+P3,ce_csl_tfnet_weight,G:/Archive/Zenodo/CE-CSL/TFNet-CE-CSL-CSLDaily-32.46.pth,signlanguage-bridge/models/ce-csl/TFNet-CE-CSL-CSLDaily-32.46.pth,1,0.82,optional,Existing CE-CSL recognition and feature model
+P3,csl_daily_official_pose_archive,F:/model_weigth/csl_daily_pose_format.zip,signlanguage-bridge/data/csl-daily/reference/csl_daily_pose_format.zip,1,4.28,optional,Official pose archive; existing canonical keypoint file is enough for the immediate workflow
+P3,msasl_keypoints,F:/model_weigth/data/msasl,signlanguage-bridge/data/other/msasl,6,1.90,optional,ASL isolated-recognition data and keypoints
+P3,nmfs_csl_keypoints,F:/model_weigth/data/NMFs-CSL,signlanguage-bridge/data/other/NMFs-CSL,4,3.93,optional,CSL non-manual-feature related keypoint data; verify exact protocol before reuse
+P3,phoenix2014_data,F:/model_weigth/data/phoenix-2014,signlanguage-bridge/data/other/phoenix-2014,5,0.72,optional,German weather-domain upstream experiment data
+P3,phoenix2014t_data,F:/model_weigth/data/phoenix-2014t,signlanguage-bridge/data/other/phoenix-2014t,9,0.71,optional,German weather-domain translation data
+P3,tvb_twostream_data,F:/model_weigth/data/TVB_twostream,signlanguage-bridge/data/other/TVB_twostream,5,1.46,optional,Legacy TVB experiment checkpoint and predictions; confirm dataset role before reuse
+P3,wlasl2000_keypoints,F:/model_weigth/data/wlasl_2000,signlanguage-bridge/data/other/wlasl_2000,9,0.92,optional,ASL isolated-recognition data and keypoints
+P3,nla_slr_checkpoints,F:/model_weigth/ckpts/NLA-SLR,signlanguage-bridge/models/legacy-checkpoints/NLA-SLR,15,3.73,optional,Isolated-sign recognition checkpoints across experiment vocabularies
+P3,twostream_slt_checkpoints,F:/model_weigth/ckpts/TwoStreamSLT,signlanguage-bridge/models/legacy-checkpoints/TwoStreamSLT,34,15.42,optional,SLRT recognition/translation experiment checkpoints including Phoenix and CSL-Daily
+P3,lcsa_results,F:/model_weigth/ckpts/lcsa_c2slr_srm_results,signlanguage-bridge/models/legacy-checkpoints/lcsa_c2slr_srm_results,18,0.69,optional,Legacy experiment outputs; retain only if reproducing prior LCSA work
+P3,libras_eqt_t_archive,G:/Archive/Zenodo/Libras-EQT-UECE/Libras-EQT-UECE-T.zip,signlanguage-bridge/data/libras/Libras-EQT-UECE-T.zip,1,33.16,optional,Processed Brazilian dataset archive for the Brazil team
+P3,libras_eqt_landmarks,G:/Archive/Zenodo/Libras-EQT-UECE/Landmarks,signlanguage-bridge/data/libras/Landmarks,10682,0.97,optional,Landmark files accompanying the Libras processed dataset
+P4,three_d_dictionary,,signlanguage-bridge/models/spoken2sign/3d-dictionary,,,missing,Official old link returns HTTP 404; no confirmed downloadable copy found
+P4,sign_connector,,signlanguage-bridge/models/spoken2sign/connector,,,missing,Upstream inference expects data/connector.pth; no confirmed local or published copy found
+P4,text2gloss_task_checkpoint,,signlanguage-bridge/models/spoken2sign/text2gloss-checkpoint,,,missing,Author mBART package contains base components but upstream prediction separately expects dataset-best ckpt
+P4,smplx_mano_model_bundle,,signlanguage-bridge/models/smplx-mano,,,missing,Obtain from official SMPL-X portal after license review; not present under models/external
