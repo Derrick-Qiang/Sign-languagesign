@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "protocol": "slrt-realtime-diag-v1",
+  "experiment_id": "B-unisign-independent",
+  "created_at_utc": "2026-11-28T09:29:28+00:00",
+  "git_sha": "2fc67f56f7f3309433522c34b7a9ff13cfd17729",
+  "git_dirty": "M docs/agents/model-evaluation-pitfalls.md\n M slbridge/animation/web/communication/i18n.mjs\n M slbridge/animation/web/communication/realtime-app.mjs\n M slbridge/animation/web/communication/realtime.css\n M slbridge/animation/web/communication/realtime.html\n M slbridge/animation/web/communication/selection.mjs\n M slbridge/slrt/backend.py\n M slbridge/slrt/cli.py\n M slbridge/slrt/network.py\n M slbridge/slrt/preprocess.py\n M slbridge/slrt/runtime.py\n M slbridge/slrt/stream.py\n?? experiments/realtime-diag/\n?? question/04-mt5-gloss/\n?? question/05-live-gloss-diagnosis/\n?? question/06-gloss-stability/\n?? question/07-fixed-input-gloss/\n?? question/08-blank-recall/\n?? scripts/experiment_cecsl_framing.py\n?? slbridge/slrt/diagnostics.py\n?? slbridge/slrt/framing.py\n?? tests/realtime_effective_region.test.mjs\n?? tests/test_slrt_diagnostics.py\n?? tests/test_slrt_framing.py",
+  "input_protocol": "unisign-pose-only whole-clip vs auto-segment; pose inputs [320, 512]; detect_stride 1; no SLRT words; reference not in model",
+  "config": {
+    "bundle_dir": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/model_bundle",
+    "checkpoint": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/csl_daily_pose_only_slt.pth",
+    "checkpoint_bytes": 1186925112,
+    "checkpoint_sha256": "73bea87a9603f719b4f4a481a3a1a5ed24e7e5f7b81afd14ef498c40469c1a6c",
+    "mt5_dir": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/mt5-base",
+    "source_dir": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/model-support/uni_sign_source",
+    "source_commit": "eed438bcb49e30405cd6ccdfcccca330c134e830",
+    "source_zip_sha256": "8022b073bb1de962a8e3f424e9858ee50465e46228bc8854b966d54107d8cc97",
+    "model_revision": "182913ca7a8b7dd9837d7d6f10717353f4408f80",
+    "mt5_revision": "2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f",
+    "run_id": "uni-sign-csl-daily-pose-only-182913ca",
+    "display_name": "Uni-Sign Pose-only（CSL-Daily，实验）",
+    "runtime": {
+      "device": "auto",
+      "dtype": "auto",
+      "max_frames": 256,
+      "max_new_tokens": 100,
+      "max_video_frames": 600,
+      "num_beams": 4,
+      "pose_backend": "onnxruntime",
+      "pose_device": "auto",
+      "pose_mode": "lightweight",
+      "pose_normalization": "isotropic_short_side",
+      "stabilize_after": 2
+    },
+    "license": {
+      "model": "CC-BY-NC-4.0",
+      "model_note": "Uni-Sign model weights are CC BY-NC 4.0: attribution is required and commercial use is not permitted by that license.",
+      "mt5": "Apache-2.0",
+      "source_note": "The pinned Uni-Sign source tree contains no explicit LICENSE file. Do not redistribute the upstream source in this repository or use it commercially without written clarification from the authors.",
+      "source_status": "no-license-file-at-pinned-commit"
+    }
+  },
+  "runtime": null,
+  "frontend": null,
+  "code_sha256": {
+    "slbridge/slrt/runtime.py": "6c8af82c4cfa8d35a11387a8d6d04968bc4bab35482460edf4471a25f4f3a81e",
+    "slbridge/slrt/network.py": "2c09759456d314b808933b7a0800dd56f9685f41c7849476c227ab4409c81812",
+    "slbridge/slrt/stream.py": "0df66414565e53b1330fd20d53d2caa96a2c4f96ef3daac1296cc1f3c949e8a0",
+    "slbridge/slrt/decoder.py": "d6a84ab9bf69cd4e4221b12a6efb88d3d30153f79769273e37c1de7c1c485458",
+    "slbridge/slrt/preprocess.py": "0e662ae2c6df262735f74d243c61ab42b0ac9a200ff0fd14cb3045771d6b32ae",
+    "slbridge/slrt/pose.py": "4005f1110178fe38edc00dd47ef3f48d8d919124ab75501100e45f88ff99b222",
+    "slbridge/slrt/diagnostics.py": "f0344207015db4d068509934e61e40c6522a0c27793264a7a742c6203f67ef46",
+    "slbridge/realtime_segment.py": "32e725ec6b43d1e36e7a5b10c06f943cc78992d8a8369a258d4e6ec612895b70",
+    "slbridge/realtime_engine.py": "f8b5e923f86ffb4ab98c386ac8bdf0bb5b2f97a5d54a92b587e087900d222c2a"
+  },
+  "effective_region": {
+    "reference_size": 512,
+    "rgb_margin_512": 40.0,
+    "heatmap_margin_512": 40.65882352941176,
+    "rgb_region_512": [
+      40.0,
+      472.0
+    ],
+    "side_512": 432.0
+  },
+  "video": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/data/d1d9967ab7539896309f0dd302b9bf2b.mp4",
+  "video_sha256": "e9d578e9b0343b6e6dd75eec27b019da328f758159c4990f689a2650c6a11e83",
+  "decoded_frames": 118,
+  "declared_frames": 118,
+  "fps": 30.0,
+  "pause_seconds": 0.8,
+  "max_seconds": 20.0,
+  "source_geometry": "center-square-cover",
+  "modes": [
+    320,
+    512
+  ],
+  "intervals": [
+    "full",
+    "auto"
+  ],
+  "reference_used_in_model": false,
+  "evaluation_scope": "Fixed-clip cross-check only; one clip is not a generalization claim."
+}

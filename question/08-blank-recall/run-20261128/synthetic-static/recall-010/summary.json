@@ -1,0 +1,11 @@
+{
+  "case": "synthetic-static",
+  "profile": "recall-010",
+  "published_gloss": [],
+  "decoded_gloss": [],
+  "model_windows": 28,
+  "raw_blank_top1": 28,
+  "non_eof_model_windows": 28,
+  "blocked_word_events": 0,
+  "recovered_by_soft_blank": 0
+}

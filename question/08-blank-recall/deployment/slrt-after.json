@@ -1,0 +1,17 @@
+{
+  "backend": "slrt_online_csl",
+  "resource_dir": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/emnlp24-online/CSL-Daily",
+  "rtmpose_cache_dir": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/rtmlib-cache",
+  "device": "cuda",
+  "pose_device": "cuda",
+  "pose_backend": "rtmpose-experimental",
+  "precision": "float16",
+  "pose_detect_stride": 5,
+  "window_size": 16,
+  "stride": 4,
+  "vote_size": 3,
+  "soft_blank_threshold": 0.25,
+  "top_k": 3,
+  "open_class_weight": 1.0,
+  "queue_size": 16
+}

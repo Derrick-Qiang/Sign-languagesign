@@ -1,0 +1,253 @@
+{
+  "input_identity": "077cc2485ea7f7a1b458db82edea38014c93d351f82837167a25f1b1abd6e39f:2039ea741bdc0b9c0e0b109176caf784a69042348f8ba742c1ac44a5c31d20c5",
+  "watched_glosses": [
+    "你",
+    "房子",
+    "人",
+    "多少"
+  ],
+  "repeats": [
+    {
+      "repeat": 1,
+      "published_gloss": [
+        "今天",
+        "视频",
+        "一般",
+        "全部",
+        "会",
+        "配合",
+        "字幕"
+      ],
+      "decoded_gloss_before_publication": [
+        "今天",
+        "视频",
+        "一般",
+        "全部",
+        "会",
+        "配合",
+        "字幕"
+      ],
+      "windows": 27,
+      "raw_blank_top1": 10,
+      "probability_sha256": "6cd9a070539a9020a833b8ae63c8f32ba215dd8fe6d9c85e25739af0fb01236f",
+      "blocked_word_events": 0,
+      "watched": {
+        "你": {
+          "peak_probability": 0.05521135777235031,
+          "top1_windows": 0,
+          "best_rank": 3
+        },
+        "房子": {
+          "peak_probability": 0.0012964135967195034,
+          "top1_windows": 0,
+          "best_rank": 13
+        },
+        "人": {
+          "peak_probability": 0.005937357433140278,
+          "top1_windows": 0,
+          "best_rank": 5
+        },
+        "多少": {
+          "peak_probability": 0.01516573503613472,
+          "top1_windows": 0,
+          "best_rank": 7
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "published_gloss": [
+        "今天",
+        "视频",
+        "一般",
+        "全部",
+        "会",
+        "配合",
+        "字幕"
+      ],
+      "decoded_gloss_before_publication": [
+        "今天",
+        "视频",
+        "一般",
+        "全部",
+        "会",
+        "配合",
+        "字幕"
+      ],
+      "windows": 27,
+      "raw_blank_top1": 10,
+      "probability_sha256": "6cd9a070539a9020a833b8ae63c8f32ba215dd8fe6d9c85e25739af0fb01236f",
+      "blocked_word_events": 0,
+      "watched": {
+        "你": {
+          "peak_probability": 0.05521135777235031,
+          "top1_windows": 0,
+          "best_rank": 3
+        },
+        "房子": {
+          "peak_probability": 0.0012964135967195034,
+          "top1_windows": 0,
+          "best_rank": 13
+        },
+        "人": {
+          "peak_probability": 0.005937357433140278,
+          "top1_windows": 0,
+          "best_rank": 5
+        },
+        "多少": {
+          "peak_probability": 0.01516573503613472,
+          "top1_windows": 0,
+          "best_rank": 7
+        }
+      }
+    },
+    {
+      "repeat": 3,
+      "published_gloss": [
+        "今天",
+        "视频",
+        "一般",
+        "全部",
+        "会",
+        "配合",
+        "字幕"
+      ],
+      "decoded_gloss_before_publication": [
+        "今天",
+        "视频",
+        "一般",
+        "全部",
+        "会",
+        "配合",
+        "字幕"
+      ],
+      "windows": 27,
+      "raw_blank_top1": 10,
+      "probability_sha256": "6cd9a070539a9020a833b8ae63c8f32ba215dd8fe6d9c85e25739af0fb01236f",
+      "blocked_word_events": 0,
+      "watched": {
+        "你": {
+          "peak_probability": 0.05521135777235031,
+          "top1_windows": 0,
+          "best_rank": 3
+        },
+        "房子": {
+          "peak_probability": 0.0012964135967195034,
+          "top1_windows": 0,
+          "best_rank": 13
+        },
+        "人": {
+          "peak_probability": 0.005937357433140278,
+          "top1_windows": 0,
+          "best_rank": 5
+        },
+        "多少": {
+          "peak_probability": 0.01516573503613472,
+          "top1_windows": 0,
+          "best_rank": 7
+        }
+      }
+    },
+    {
+      "repeat": 4,
+      "published_gloss": [
+        "今天",
+        "视频",
+        "一般",
+        "全部",
+        "会",
+        "配合",
+        "字幕"
+      ],
+      "decoded_gloss_before_publication": [
+        "今天",
+        "视频",
+        "一般",
+        "全部",
+        "会",
+        "配合",
+        "字幕"
+      ],
+      "windows": 27,
+      "raw_blank_top1": 10,
+      "probability_sha256": "6cd9a070539a9020a833b8ae63c8f32ba215dd8fe6d9c85e25739af0fb01236f",
+      "blocked_word_events": 0,
+      "watched": {
+        "你": {
+          "peak_probability": 0.05521135777235031,
+          "top1_windows": 0,
+          "best_rank": 3
+        },
+        "房子": {
+          "peak_probability": 0.0012964135967195034,
+          "top1_windows": 0,
+          "best_rank": 13
+        },
+        "人": {
+          "peak_probability": 0.005937357433140278,
+          "top1_windows": 0,
+          "best_rank": 5
+        },
+        "多少": {
+          "peak_probability": 0.01516573503613472,
+          "top1_windows": 0,
+          "best_rank": 7
+        }
+      }
+    },
+    {
+      "repeat": 5,
+      "published_gloss": [
+        "今天",
+        "视频",
+        "一般",
+        "全部",
+        "会",
+        "配合",
+        "字幕"
+      ],
+      "decoded_gloss_before_publication": [
+        "今天",
+        "视频",
+        "一般",
+        "全部",
+        "会",
+        "配合",
+        "字幕"
+      ],
+      "windows": 27,
+      "raw_blank_top1": 10,
+      "probability_sha256": "6cd9a070539a9020a833b8ae63c8f32ba215dd8fe6d9c85e25739af0fb01236f",
+      "blocked_word_events": 0,
+      "watched": {
+        "你": {
+          "peak_probability": 0.05521135777235031,
+          "top1_windows": 0,
+          "best_rank": 3
+        },
+        "房子": {
+          "peak_probability": 0.0012964135967195034,
+          "top1_windows": 0,
+          "best_rank": 13
+        },
+        "人": {
+          "peak_probability": 0.005937357433140278,
+          "top1_windows": 0,
+          "best_rank": 5
+        },
+        "多少": {
+          "peak_probability": 0.01516573503613472,
+          "top1_windows": 0,
+          "best_rank": 7
+        }
+      }
+    }
+  ],
+  "all_published_gloss_equal": true,
+  "all_probabilities_bit_identical": true,
+  "max_probability_difference": 0.0,
+  "geometry": "center-square",
+  "fixed_source_frames": 107,
+  "input_scope": "Full-frame ROI. Original browser ROI and sampling are unavailable; this is a fixed-input diagnostic, not a byte-identical replay of the five old sessions.",
+  "no_reference_given_to_model": true
+}

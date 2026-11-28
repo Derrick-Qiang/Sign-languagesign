@@ -1,0 +1,132 @@
+{
+  "captured_at_utc": "2026-11-28T07:31:48.872316+00:00",
+  "endpoint": "http://127.0.0.1:8765/v3/realtime",
+  "response": {
+    "enabled": true,
+    "ready": true,
+    "busy": false,
+    "protocol": "csl-realtime-v1",
+    "reason": null,
+    "pipeline": {
+      "id": "slrt-pause-unisign-v1",
+      "translation_model_id": "uni-sign-csl-daily-pose-only-182913ca",
+      "model_generation": 1,
+      "slrt_model_id": "slrt-emnlp24-csl-daily",
+      "realtime_config_sha256": "9c1af1c2cd8d274793e6ab9d4a4e3dcfe6c563e23f3f1858c0ab9f3cdf89ee22",
+      "slrt_config_sha256": "8532dee542d86fa00df4bbfa871c15721e17b0de5ab15aaf71bc587de00288e8",
+      "slrt_checkpoint_sha256": "e9fdd3a66d9667e7685c2b1437c67b8cbc9e45d2562730f04c0226717b7cbd4d",
+      "precision": "float16",
+      "pose_detect_stride": 5,
+      "stride": 4,
+      "vote_size": 3,
+      "translate_without_words": false
+    },
+    "input": {
+      "image_format": "JPEG",
+      "max_width": 512,
+      "max_height": 512,
+      "capture_fps_range": [
+        10,
+        30
+      ],
+      "pose_protocol": "shared_rtmpose133_square320_ref512_v1"
+    },
+    "features": {
+      "incremental_words": true,
+      "sentence_translation": true,
+      "word_evidence_review": true,
+      "llm_assistance": false,
+      "native_streaming_translation": false
+    },
+    "limits": {
+      "queue_frames": 64,
+      "max_message_bytes": 262144,
+      "max_session_seconds": 1800,
+      "max_utterance_seconds": 20
+    },
+    "performance": {
+      "active": null,
+      "last": {
+        "session_id": "e7b6d8dbf83d47b5816edfe28c091950",
+        "source_epoch": 3,
+        "reason": "client_stop",
+        "running": false,
+        "prepare_ms": 254.64019016362727,
+        "frames_completed": 792,
+        "pending_frames": 0,
+        "input_dropped": 0,
+        "sample_limit": 512,
+        "percentile_scope": "last_512_completed_frames",
+        "queue_ms": {
+          "count": 512,
+          "p50": 38.69428101461381,
+          "p95": 120.47865305794403,
+          "max": 177.96326288953424
+        },
+        "processing_ms": {
+          "count": 512,
+          "p50": 23.30769202671945,
+          "p95": 68.95670183002947,
+          "max": 124.57314506173134
+        },
+        "native": {
+          "frames_processed": 792,
+          "dropped_input_frames": 0,
+          "quality_rejected_frames": 0,
+          "windows_processed": 43,
+          "words_emitted": 0,
+          "window_count": 193,
+          "blank_windows": 192,
+          "mean_top_probability": 0.6409528454659517,
+          "top_window_classes": [
+            [
+              0,
+              192
+            ],
+            [
+              227,
+              1
+            ]
+          ],
+          "translation_deferred": 0,
+          "translation_rejected": 0,
+          "translation_queue_peak": 0,
+          "translation_wait_max_ms": 0.0,
+          "canonical_frames_reused": 792,
+          "current_stride": 4,
+          "max_stride": 4,
+          "stride_changes": [],
+          "review_hints": 0,
+          "sentences": 0,
+          "timings": {
+            "pose_ms": {
+              "total_ms": 18373.176140943542,
+              "count": 792,
+              "mean_ms": 23.198454723413562
+            },
+            "frame_preprocess_ms": {
+              "total_ms": 6.720699369907379,
+              "count": 792,
+              "mean_ms": 0.008485731527660832
+            },
+            "preprocess_ms": {
+              "total_ms": 2097.448863554746,
+              "count": 193,
+              "mean_ms": 10.867610691993502
+            },
+            "inference_ms": {
+              "total_ms": 4765.274512581527,
+              "count": 193,
+              "mean_ms": 24.690541515966462
+            },
+            "window_total_ms": {
+              "total_ms": 6883.780762087554,
+              "count": 193,
+              "mean_ms": 35.667257834650535
+            }
+          }
+        }
+      }
+    }
+  }
+}

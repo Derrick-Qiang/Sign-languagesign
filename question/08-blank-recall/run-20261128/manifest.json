@@ -1,0 +1,77 @@
+{
+  "created_at_utc": "2026-11-28T09:14:15.550628+00:00",
+  "python": "/media/dglguser/datadisk/software/anaconda3/envs/signlanguage-bridge/bin/python",
+  "physical_gpu": "1",
+  "runtime": {
+    "backend": "pytorch_slrt",
+    "device": "cuda:0",
+    "dtype": "float32",
+    "compute_precision": "float16",
+    "torch_version": "2.9.1+cu128",
+    "state_keys": 938,
+    "strict_load": true,
+    "classes": 2001,
+    "blank_id": 0,
+    "load_ms": 2178.231559926644,
+    "checkpoint_sha256": "e9fdd3a66d9667e7685c2b1437c67b8cbc9e45d2562730f04c0226717b7cbd4d",
+    "vocabulary_sha256": "0c4984f0dd3e7897b8c8d9e6e99a848b60814a5d9cf7a49baf7cc9b9cd124c76",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "gpu_peak_allocated_mb": 160.38671875,
+    "gpu_peak_reserved_mb": 180.0
+  },
+  "profiles": {
+    "baseline": {
+      "soft_blank_threshold": 0.3
+    },
+    "recall-025": {
+      "soft_blank_threshold": 0.25
+    },
+    "recall-020": {
+      "soft_blank_threshold": 0.2
+    },
+    "recall-010": {
+      "soft_blank_threshold": 0.1
+    },
+    "recall-001": {
+      "soft_blank_threshold": 0.01
+    },
+    "vote-1": {
+      "soft_blank_threshold": 0.3,
+      "vote_size": 1
+    }
+  },
+  "production_config_sha256_before": {
+    "artifacts/linux-runtime/slrt.json": "8532dee542d86fa00df4bbfa871c15721e17b0de5ab15aaf71bc587de00288e8",
+    "artifacts/linux-runtime/realtime.json": "9c1af1c2cd8d274793e6ab9d4a4e3dcfe6c563e23f3f1858c0ab9f3cdf89ee22"
+  },
+  "live_config": {
+    "schema_version": 1,
+    "slrt_config_file": "slrt.json",
+    "pause_seconds": 0.8,
+    "max_seconds": 20,
+    "max_pose_frames": 512,
+    "queue_size": 64,
+    "adaptive_stride": true,
+    "translate_without_words": false,
+    "event_log_dir": "live-events",
+    "llm": {
+      "enabled": false
+    }
+  },
+  "code_sha256": {
+    "slbridge/slrt/decoder.py": "d6a84ab9bf69cd4e4221b12a6efb88d3d30153f79769273e37c1de7c1c485458",
+    "slbridge/slrt/stream.py": "547e6ea2fef7ea267d358a573f973c5052206b77536bccfa35c22f868f0a78ce",
+    "slbridge/slrt/runtime.py": "4bf88bb95c1de2872fed864073e6d7fd6335a4131eb60dffe69ac68175cf1d19",
+    "slbridge/realtime_engine.py": "f8b5e923f86ffb4ab98c386ac8bdf0bb5b2f97a5d54a92b587e087900d222c2a",
+    "slbridge/realtime_segment.py": "32e725ec6b43d1e36e7a5b10c06f943cc78992d8a8369a258d4e6ec612895b70",
+    "question/08-blank-recall/run_blank_recall.py": "e8925c69568c897c8c0146fa30c235c57ed514d37278ac05c9442d329dff1d81"
+  },
+  "protocol": "Current RealtimeEngine; imported frozen RGB/poses; real checkpoint scores computed once per unique window and reused exactly across profiles; unchanged activity gates; natural EOF; no translator; adaptive stride disabled; no input queue debt.",
+  "scope": "Exploratory comparison on previously inspected inputs; not a held-out webcam acceptance test. The original RTMW extraction is imported, not rerun. No reference is read by inference. Timings include score reuse and are not performance benchmarks.",
+  "profile_selection": "The 0.25 candidate follows an initial exploratory re-decode of saved scores. This is a follow-up verification, not independent calibration or blind validation.",
+  "production_config_sha256_after": {
+    "artifacts/linux-runtime/slrt.json": "8532dee542d86fa00df4bbfa871c15721e17b0de5ab15aaf71bc587de00288e8",
+    "artifacts/linux-runtime/realtime.json": "9c1af1c2cd8d274793e6ab9d4a4e3dcfe6c563e23f3f1858c0ab9f3cdf89ee22"
+  },
+  "status": "completed"
+}

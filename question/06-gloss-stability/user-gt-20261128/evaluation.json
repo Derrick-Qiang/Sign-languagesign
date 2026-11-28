@@ -1,0 +1,187 @@
+{
+  "recorded_at_utc": "2026-11-28T07:51:52.671202+00:00",
+  "mode": "retrospective evaluation of five existing predictions using newly supplied user GT; no inference reruns",
+  "scope": "One user-provided clip/meaning repeated five times, not five independent test samples; no overall product accuracy claim. WER is not accuracy; absent/present tokens are lexical comparisons, not a forced temporal alignment.",
+  "evaluations": [
+    {
+      "replay_index": 1,
+      "session_id": "f94d62fe1dc945d2a6f48106cace7eed",
+      "reference_gloss": [
+        "你",
+        "房子",
+        "人",
+        "多少"
+      ],
+      "prediction_gloss": [
+        "输液",
+        "会"
+      ],
+      "exact_match": false,
+      "gt_tokens_present": [],
+      "gt_tokens_absent": [
+        "你",
+        "房子",
+        "人",
+        "多少"
+      ],
+      "non_gt_tokens_present": [
+        "输液",
+        "会"
+      ],
+      "wer_breakdown": {
+        "reference_tokens": 4,
+        "predicted_tokens": 2,
+        "substitutions": 2,
+        "deletions": 2,
+        "insertions": 0,
+        "edits": 4,
+        "wer": 1.0
+      }
+    },
+    {
+      "replay_index": 2,
+      "session_id": "5ba168e0387444baac1d04272d57927d",
+      "reference_gloss": [
+        "你",
+        "房子",
+        "人",
+        "多少"
+      ],
+      "prediction_gloss": [
+        "输液",
+        "房子"
+      ],
+      "exact_match": false,
+      "gt_tokens_present": [
+        "房子"
+      ],
+      "gt_tokens_absent": [
+        "你",
+        "人",
+        "多少"
+      ],
+      "non_gt_tokens_present": [
+        "输液"
+      ],
+      "wer_breakdown": {
+        "reference_tokens": 4,
+        "predicted_tokens": 2,
+        "substitutions": 1,
+        "deletions": 2,
+        "insertions": 0,
+        "edits": 3,
+        "wer": 0.75
+      }
+    },
+    {
+      "replay_index": 3,
+      "session_id": "200096fab00941b4849300c422579e28",
+      "reference_gloss": [
+        "你",
+        "房子",
+        "人",
+        "多少"
+      ],
+      "prediction_gloss": [
+        "房子"
+      ],
+      "exact_match": false,
+      "gt_tokens_present": [
+        "房子"
+      ],
+      "gt_tokens_absent": [
+        "你",
+        "人",
+        "多少"
+      ],
+      "non_gt_tokens_present": [],
+      "wer_breakdown": {
+        "reference_tokens": 4,
+        "predicted_tokens": 1,
+        "substitutions": 0,
+        "deletions": 3,
+        "insertions": 0,
+        "edits": 3,
+        "wer": 0.75
+      }
+    },
+    {
+      "replay_index": 4,
+      "session_id": "643de2be71f245fb92a1d947dd7ebdc4",
+      "reference_gloss": [
+        "你",
+        "房子",
+        "人",
+        "多少"
+      ],
+      "prediction_gloss": [
+        "那",
+        "房子"
+      ],
+      "exact_match": false,
+      "gt_tokens_present": [
+        "房子"
+      ],
+      "gt_tokens_absent": [
+        "你",
+        "人",
+        "多少"
+      ],
+      "non_gt_tokens_present": [
+        "那"
+      ],
+      "wer_breakdown": {
+        "reference_tokens": 4,
+        "predicted_tokens": 2,
+        "substitutions": 1,
+        "deletions": 2,
+        "insertions": 0,
+        "edits": 3,
+        "wer": 0.75
+      }
+    },
+    {
+      "replay_index": 5,
+      "session_id": "49d6a64c589a4de196ad0035323592f8",
+      "reference_gloss": [
+        "你",
+        "房子",
+        "人",
+        "多少"
+      ],
+      "prediction_gloss": [
+        "输液",
+        "房子"
+      ],
+      "exact_match": false,
+      "gt_tokens_present": [
+        "房子"
+      ],
+      "gt_tokens_absent": [
+        "你",
+        "人",
+        "多少"
+      ],
+      "non_gt_tokens_present": [
+        "输液"
+      ],
+      "wer_breakdown": {
+        "reference_tokens": 4,
+        "predicted_tokens": 2,
+        "substitutions": 1,
+        "deletions": 2,
+        "insertions": 0,
+        "edits": 3,
+        "wer": 0.75
+      }
+    }
+  ],
+  "target_token_occurrences": {
+    "你": 0,
+    "房子": 4,
+    "人": 0,
+    "多少": 0
+  },
+  "exact_sequence_matches": 0,
+  "predictions_count": 5
+}

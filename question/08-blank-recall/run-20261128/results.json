@@ -1,0 +1,591 @@
+[
+  {
+    "case": "target-center",
+    "profile": "baseline",
+    "published_gloss": [],
+    "decoded_gloss": [],
+    "model_windows": 28,
+    "raw_blank_top1": 26,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 0,
+    "baseline_published_matches_previous": true,
+    "baseline_scores_bit_identical_to_previous": true
+  },
+  {
+    "case": "target-center",
+    "profile": "recall-025",
+    "published_gloss": [
+      "房子"
+    ],
+    "decoded_gloss": [
+      "房子"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 28,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 1
+  },
+  {
+    "case": "target-center",
+    "profile": "recall-020",
+    "published_gloss": [
+      "房子"
+    ],
+    "decoded_gloss": [
+      "房子"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 28,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 1
+  },
+  {
+    "case": "target-center",
+    "profile": "recall-010",
+    "published_gloss": [
+      "这",
+      "这",
+      "房子"
+    ],
+    "decoded_gloss": [
+      "这",
+      "这",
+      "房子"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 28,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 2,
+    "recovered_by_soft_blank": 3
+  },
+  {
+    "case": "target-center",
+    "profile": "recall-001",
+    "published_gloss": [
+      "这",
+      "天气",
+      "房子",
+      "开",
+      "热"
+    ],
+    "decoded_gloss": [
+      "这",
+      "天气",
+      "房子",
+      "开",
+      "热"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 28,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 2,
+    "recovered_by_soft_blank": 5
+  },
+  {
+    "case": "target-center",
+    "profile": "vote-1",
+    "published_gloss": [
+      "房子"
+    ],
+    "decoded_gloss": [
+      "这",
+      "房子"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 28,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 2,
+    "recovered_by_soft_blank": 0
+  },
+  {
+    "case": "target-upper",
+    "profile": "baseline",
+    "published_gloss": [
+      "房子",
+      "多少"
+    ],
+    "decoded_gloss": [
+      "房子",
+      "多少"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 18,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 1,
+    "baseline_published_matches_previous": true,
+    "baseline_scores_bit_identical_to_previous": true
+  },
+  {
+    "case": "target-upper",
+    "profile": "recall-025",
+    "published_gloss": [
+      "房子",
+      "多少"
+    ],
+    "decoded_gloss": [
+      "房子",
+      "多少"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 18,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 1
+  },
+  {
+    "case": "target-upper",
+    "profile": "recall-020",
+    "published_gloss": [
+      "房子",
+      "多少"
+    ],
+    "decoded_gloss": [
+      "房子",
+      "多少"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 18,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 1
+  },
+  {
+    "case": "target-upper",
+    "profile": "recall-010",
+    "published_gloss": [
+      "1",
+      "房子",
+      "多少"
+    ],
+    "decoded_gloss": [
+      "1",
+      "房子",
+      "多少"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 18,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 3
+  },
+  {
+    "case": "target-upper",
+    "profile": "recall-001",
+    "published_gloss": [
+      "1",
+      "这",
+      "房子",
+      "开",
+      "几",
+      "多少",
+      "天"
+    ],
+    "decoded_gloss": [
+      "1",
+      "这",
+      "房子",
+      "开",
+      "几",
+      "多少",
+      "天"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 18,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 2,
+    "recovered_by_soft_blank": 7
+  },
+  {
+    "case": "target-upper",
+    "profile": "vote-1",
+    "published_gloss": [
+      "房子",
+      "房子",
+      "多少"
+    ],
+    "decoded_gloss": [
+      "1",
+      "房子",
+      "房子",
+      "多少"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 18,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 2,
+    "recovered_by_soft_blank": 0
+  },
+  {
+    "case": "target-letterbox",
+    "profile": "baseline",
+    "published_gloss": [
+      "1",
+      "房子",
+      "房子",
+      "多少"
+    ],
+    "decoded_gloss": [
+      "1",
+      "房子",
+      "房子",
+      "多少"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 23,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 2,
+    "recovered_by_soft_blank": 2,
+    "baseline_published_matches_previous": true,
+    "baseline_scores_bit_identical_to_previous": true
+  },
+  {
+    "case": "target-letterbox",
+    "profile": "recall-025",
+    "published_gloss": [
+      "1",
+      "房子",
+      "房子",
+      "多少"
+    ],
+    "decoded_gloss": [
+      "1",
+      "房子",
+      "房子",
+      "多少"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 23,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 2,
+    "recovered_by_soft_blank": 3
+  },
+  {
+    "case": "target-letterbox",
+    "profile": "recall-020",
+    "published_gloss": [
+      "1",
+      "房子",
+      "多少"
+    ],
+    "decoded_gloss": [
+      "1",
+      "房子",
+      "多少"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 23,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 2,
+    "recovered_by_soft_blank": 2
+  },
+  {
+    "case": "target-letterbox",
+    "profile": "recall-010",
+    "published_gloss": [
+      "1",
+      "房子",
+      "多少"
+    ],
+    "decoded_gloss": [
+      "1",
+      "房子",
+      "多少"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 23,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 2,
+    "recovered_by_soft_blank": 3
+  },
+  {
+    "case": "target-letterbox",
+    "profile": "recall-001",
+    "published_gloss": [
+      "1",
+      "有",
+      "房子",
+      "用",
+      "多少",
+      "天"
+    ],
+    "decoded_gloss": [
+      "1",
+      "有",
+      "房子",
+      "用",
+      "多少",
+      "天"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 23,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 2,
+    "recovered_by_soft_blank": 6
+  },
+  {
+    "case": "target-letterbox",
+    "profile": "vote-1",
+    "published_gloss": [
+      "房子",
+      "房子",
+      "多少"
+    ],
+    "decoded_gloss": [
+      "1",
+      "房子",
+      "房子",
+      "多少"
+    ],
+    "model_windows": 30,
+    "raw_blank_top1": 23,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 3,
+    "recovered_by_soft_blank": 0
+  },
+  {
+    "case": "dataset-control",
+    "profile": "baseline",
+    "published_gloss": [
+      "今天",
+      "视频",
+      "一般",
+      "全部",
+      "会",
+      "配合",
+      "字幕"
+    ],
+    "decoded_gloss": [
+      "今天",
+      "视频",
+      "一般",
+      "全部",
+      "会",
+      "配合",
+      "字幕"
+    ],
+    "model_windows": 27,
+    "raw_blank_top1": 10,
+    "non_eof_model_windows": 25,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 1,
+    "baseline_published_matches_previous": true,
+    "baseline_scores_bit_identical_to_previous": true
+  },
+  {
+    "case": "dataset-control",
+    "profile": "recall-025",
+    "published_gloss": [
+      "今天",
+      "视频",
+      "一般",
+      "全部",
+      "会",
+      "配合",
+      "字幕"
+    ],
+    "decoded_gloss": [
+      "今天",
+      "视频",
+      "一般",
+      "全部",
+      "会",
+      "配合",
+      "字幕"
+    ],
+    "model_windows": 27,
+    "raw_blank_top1": 10,
+    "non_eof_model_windows": 25,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 4
+  },
+  {
+    "case": "dataset-control",
+    "profile": "recall-020",
+    "published_gloss": [
+      "今天",
+      "文",
+      "视频",
+      "一般",
+      "全部",
+      "会",
+      "配合",
+      "字幕"
+    ],
+    "decoded_gloss": [
+      "今天",
+      "文",
+      "视频",
+      "一般",
+      "全部",
+      "会",
+      "配合",
+      "字幕"
+    ],
+    "model_windows": 27,
+    "raw_blank_top1": 10,
+    "non_eof_model_windows": 25,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 6
+  },
+  {
+    "case": "dataset-control",
+    "profile": "recall-010",
+    "published_gloss": [
+      "今天",
+      "文",
+      "视频",
+      "一般",
+      "全部",
+      "会",
+      "配合",
+      "字幕"
+    ],
+    "decoded_gloss": [
+      "今天",
+      "文",
+      "视频",
+      "一般",
+      "全部",
+      "会",
+      "配合",
+      "字幕"
+    ],
+    "model_windows": 27,
+    "raw_blank_top1": 10,
+    "non_eof_model_windows": 25,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 7
+  },
+  {
+    "case": "dataset-control",
+    "profile": "recall-001",
+    "published_gloss": [
+      "今天",
+      "文",
+      "视频",
+      "一般",
+      "全部",
+      "会",
+      "配合",
+      "字幕",
+      "不行"
+    ],
+    "decoded_gloss": [
+      "今天",
+      "文",
+      "视频",
+      "一般",
+      "全部",
+      "会",
+      "配合",
+      "字幕",
+      "不行"
+    ],
+    "model_windows": 27,
+    "raw_blank_top1": 10,
+    "non_eof_model_windows": 25,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 8
+  },
+  {
+    "case": "dataset-control",
+    "profile": "vote-1",
+    "published_gloss": [
+      "今天",
+      "中",
+      "文",
+      "视频",
+      "一般",
+      "全部",
+      "会",
+      "配合",
+      "字幕"
+    ],
+    "decoded_gloss": [
+      "今天",
+      "中",
+      "文",
+      "视频",
+      "一般",
+      "全部",
+      "会",
+      "配合",
+      "字幕"
+    ],
+    "model_windows": 27,
+    "raw_blank_top1": 10,
+    "non_eof_model_windows": 25,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 0
+  },
+  {
+    "case": "synthetic-static",
+    "profile": "baseline",
+    "published_gloss": [],
+    "decoded_gloss": [],
+    "model_windows": 28,
+    "raw_blank_top1": 28,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 0
+  },
+  {
+    "case": "synthetic-static",
+    "profile": "recall-025",
+    "published_gloss": [],
+    "decoded_gloss": [],
+    "model_windows": 28,
+    "raw_blank_top1": 28,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 0
+  },
+  {
+    "case": "synthetic-static",
+    "profile": "recall-020",
+    "published_gloss": [],
+    "decoded_gloss": [],
+    "model_windows": 28,
+    "raw_blank_top1": 28,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 0
+  },
+  {
+    "case": "synthetic-static",
+    "profile": "recall-010",
+    "published_gloss": [],
+    "decoded_gloss": [],
+    "model_windows": 28,
+    "raw_blank_top1": 28,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 0
+  },
+  {
+    "case": "synthetic-static",
+    "profile": "recall-001",
+    "published_gloss": [],
+    "decoded_gloss": [],
+    "model_windows": 28,
+    "raw_blank_top1": 28,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 0
+  },
+  {
+    "case": "synthetic-static",
+    "profile": "vote-1",
+    "published_gloss": [],
+    "decoded_gloss": [],
+    "model_windows": 28,
+    "raw_blank_top1": 28,
+    "non_eof_model_windows": 28,
+    "blocked_word_events": 0,
+    "recovered_by_soft_blank": 0
+  }
+]

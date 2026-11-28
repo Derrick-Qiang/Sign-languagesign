@@ -1,0 +1,75 @@
+固定输入 Gloss 诊断工具与当前执行状态（2026-11-28）
+
+当前状态：用户已提供 data/ 下完整原片，目标视频的五次固定重放和几何对照已完成。
+最新结论见 实验结果-20261128.txt、target-evaluation.json 和 target-score-curves.png。
+全画面居中裁剪五次均为空；上半身选区五次均为“房子 多少”；各条件内分数逐位一致，完整 GT 仍未识别成功。
+目标视频是 d1d9967ab7539896309f0dd302b9bf2b.mp4，用户 GT 为“你 房子 人 多少”。
+下面的控制样本结果来自另一段视频，不是这条目标视频的识别结果。
+
+1. 已完成的工具
+
+run_fixed_input.py 使用现有 SLRTConfig、SLRTRuntime、RTMW 前端和 RealtimeEngine。
+使用当前模型检查点、window16、stride4、vote3、soft blank 补偿 0.3、检测 stride5。
+使用物理 GPU 1 和现有 Conda 环境，在独立进程运行，不连接或修改生产服务。
+默认对视频固定解码所有帧、固定时间戳、固定 JPEG quality=90。
+原始图像经给定几何方式处理到 512 方形，再按当前 RTMW/SLRT 协议生成 320 方形图像与 512 参考坐标姿态。
+姿态只提取一次，固定图像和姿态写入 frozen-input.npz。
+每次重放创建新的 RealtimeEngine，清空模型预处理缓存，保持窗口和投票配置一致。
+不加载 Uni-Sign/mT5 句子生成模型；本轮只诊断词预测、解码和发布。
+
+记录内容：
+  probabilities.npz：每窗全部 2001 类原始预测分数。
+  windows.json：窗口对应帧、输入哈希、top10、blank，以及指定观察词的分数和排名。
+  word-decisions.json：投票后的词事件、active/flushing 状态、是否真正发布。
+  frames.json：逐帧姿态有效性、动作活动状态和积累帧数。
+  events.json：模拟会话实际接收到的词/重置/汇总事件。
+  manifest.json：输入/代码/配置摘要、设备和协议。
+  summary.json：五次输出是否一致、原始分数是否逐位相同。
+
+观察词仅用于从已有模型分数中选出诊断字段，未输入神经网络，也没有限制模型只能输出这些词。
+原始 GT 在 question/06-gloss-stability/user-gt-20261128/user-reference.json 中独立保存。
+
+2. 已实跑的控制样本（不是目标视频）
+
+输入：question/01-yolox/input/segment.mp4，之前已保存的 CSL-Daily 视频切片。
+冻结 107 帧及对应 RTMW 姿态，重复 5 次，每次 27 个窗口。
+五次最终 Gloss 均为：今天 视频 一般 全部 会 配合 字幕。
+五次全部 27×2001 类预测分数逐位相同，最大绝对差为 0。
+每次概率数组 SHA256：6cd9a070539a9020a833b8ae63c8f32ba215dd8fe6d9c85e25739af0fb01236f。
+在这条控制输入上，固定帧、姿态和状态后的模型/解码/发布是可复现的。
+该结果不代表控制样本词义已经正确，也不能证明用户目标视频或现场摄像头已经稳定。
+原始证据：control-repeat5-20261128/；较早一次工具冒烟运行：control-center-square-20261128/。
+
+3. 准备阶段的外部读取问题（历史记录，后续已由完整 data/ 路径解除）
+
+已在临时目录找到 /tmp/fuse/d1d9967ab7539896309f0dd302b9bf2b.mp4。
+ffprobe 读到的元数据：HEVC、720×1280、30 FPS、118 视频帧、约 3.933 秒、文件大小 266120 字节。
+从临时挂载目录转存时，读取在取得 131072 字节后阻塞；其他读取方式也发生阻塞。
+本地不完整文件已标记为 input/d1d9967ab7539896309f0dd302b9bf2b.mp4.partial，避免误当完整原片。
+对这个前缀，ffprobe 只读出 51 帧；OpenCV 严格解码读出 49 帧，都明显少于声明的 118 帧。
+各解码器对受损末尾帧的处理不同，不据此比较识别质量。
+没有把这个不完整输入送入模型，更没有用缺失后半段的结果判断“人、多少”漏识别。
+
+脚本已增加完整性检查：实际解码帧数与容器声明帧数不一致时，在模型加载和推理前退出。
+incomplete-input-check-20261128/failure.json 记录了预期的拒绝，model_inference_executed=false。
+input/transfer-status.json 保存了临时转存状态。
+
+4. 已取得的画面线索与限制
+
+input/first-frame.jpg 是临时文件前缀中能成功解出的第 0 帧，不是完整视频截图集。
+input/crop-geometry-preview.jpg 展示“全画面选区”被当前居中裁成方形的效果。
+720×1280 全画面会取 y=280..1000；在第 0 帧中，这会裁到头部和抬起的指尖。
+实际浏览器选区并未保存在旧日志中，不能直接认定之前五次就是使用该区域，也不能据此宣布已找到漏词根因。
+工具的 center-square、full-frame-letterbox、full-frame-stretch 是明确记录的几何对照选项。
+固定重放不复刻原浏览器的动态 JPEG 质量、实际采样时间或未知选区；不得称为旧会话的逐字节重放。
+
+5. 完整目标文件可用后的运行方式
+
+在项目根目录使用 Conda：
+/media/dglguser/datadisk/software/anaconda3/envs/signlanguage-bridge/bin/python question/07-fixed-input-gloss/run_fixed_input.py --video /服务器上完整视频的路径/d1d9967ab7539896309f0dd302b9bf2b.mp4 --output question/07-fixed-input-gloss/target-center-square-20261128 --repeats 5
+
+输出目录必须是新的，防止混淆历史证据。
+随后检查“你/人/多少”是否曾进入候选、在哪些窗口出现、是否被投票或发布门控挡下，再决定修复位置。
+用户后续提供 data/d1d9967ab7539896309f0dd302b9bf2b.mp4，118 帧完整解码，输入已备份并核验前缀一致。
+完整输入身份见 input/full-video-source.json；上述临时文件失败记录保留，不与后续成功执行混写。
+本工具现另支持 --roi x,y,width,height，用于明确记录原图选区；具体三组条件与未通过 GT 的范围见最新实验结果。

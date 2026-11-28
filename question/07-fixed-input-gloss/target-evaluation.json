@@ -1,0 +1,365 @@
+{
+  "reference_source": "question/06-gloss-stability/user-gt-20261128/user-reference.json",
+  "reference_source_sha256": "5776f34da72fc9e4f4eb5c646dd312bdb8039bb655bd382281357901a9ea6c7f",
+  "variants": [
+    {
+      "variant": "target-center-square-20261128",
+      "reference_gloss": [
+        "你",
+        "房子",
+        "人",
+        "多少"
+      ],
+      "geometry": "center-square",
+      "roi_original_pixels": null,
+      "video_sha256": "e9d578e9b0343b6e6dd75eec27b019da328f758159c4990f689a2650c6a11e83",
+      "pose_valid_frames": 118,
+      "source_frames": 118,
+      "repeats": 5,
+      "published_gloss": [],
+      "all_published_gloss_equal": true,
+      "all_probabilities_bit_identical": true,
+      "first_active_frame": 17,
+      "active_frames": 101,
+      "performance_first_repeat": {
+        "repeat": 1,
+        "published_gloss": [],
+        "decoded_gloss_before_publication": [],
+        "windows": 28,
+        "raw_blank_top1": 26,
+        "probability_sha256": "da498a42c7cf635a8285729dc5b079fb1fded86be5c3d8420f56735b0e46b773",
+        "blocked_word_events": 0,
+        "watched": {
+          "你": {
+            "peak_probability": 0.01127894502133131,
+            "top1_windows": 0,
+            "best_rank": 3
+          },
+          "房子": {
+            "peak_probability": 0.4242391586303711,
+            "top1_windows": 1,
+            "best_rank": 1
+          },
+          "人": {
+            "peak_probability": 0.008512342348694801,
+            "top1_windows": 0,
+            "best_rank": 3
+          },
+          "多少": {
+            "peak_probability": 0.00846162810921669,
+            "top1_windows": 0,
+            "best_rank": 3
+          }
+        }
+      },
+      "target_decoder_events": {
+        "你": 0,
+        "房子": 0,
+        "人": 0,
+        "多少": 0
+      },
+      "target_blocked_events": {
+        "你": 0,
+        "房子": 0,
+        "人": 0,
+        "多少": 0
+      },
+      "raw_peak_windows": {
+        "你": {
+          "anchor_time": 1.0666666666666667,
+          "anchor_frame": 32,
+          "eos_padding": false,
+          "probability": 0.01127894502133131,
+          "rank_at_peak": 3
+        },
+        "房子": {
+          "anchor_time": 2.0,
+          "anchor_frame": 60,
+          "eos_padding": false,
+          "probability": 0.4242391586303711,
+          "rank_at_peak": 1
+        },
+        "人": {
+          "anchor_time": 2.1333333333333333,
+          "anchor_frame": 64,
+          "eos_padding": false,
+          "probability": 0.008512342348694801,
+          "rank_at_peak": 7
+        },
+        "多少": {
+          "anchor_time": 2.933333333333333,
+          "anchor_frame": 88,
+          "eos_padding": false,
+          "probability": 0.00846162810921669,
+          "rank_at_peak": 3
+        }
+      },
+      "scope": "Saved predictions evaluated retrospectively against user-supplied GT; one known clip, no independent/generalization claim.",
+      "wer": {
+        "reference_tokens": 4,
+        "predicted_tokens": 0,
+        "substitutions": 0,
+        "deletions": 4,
+        "insertions": 0,
+        "edits": 4,
+        "wer": 1.0
+      },
+      "house_vote_at_anchor_2s": {
+        "anchor_frames": [
+          56,
+          60,
+          64
+        ],
+        "top_ids": [
+          0,
+          18,
+          0
+        ],
+        "house_scores": [
+          0.13481366634368896,
+          0.4242391586303711,
+          0.24969618022441864
+        ],
+        "house_mean": 0.26958300173282623,
+        "soft_blank_threshold": 0.3
+      }
+    },
+    {
+      "variant": "target-letterbox-20261128",
+      "reference_gloss": [
+        "你",
+        "房子",
+        "人",
+        "多少"
+      ],
+      "geometry": "full-frame-letterbox",
+      "roi_original_pixels": null,
+      "video_sha256": "e9d578e9b0343b6e6dd75eec27b019da328f758159c4990f689a2650c6a11e83",
+      "pose_valid_frames": 118,
+      "source_frames": 118,
+      "repeats": 1,
+      "published_gloss": [
+        "1",
+        "房子",
+        "房子",
+        "多少"
+      ],
+      "all_published_gloss_equal": true,
+      "all_probabilities_bit_identical": true,
+      "first_active_frame": 17,
+      "active_frames": 101,
+      "performance_first_repeat": {
+        "repeat": 1,
+        "published_gloss": [
+          "1",
+          "房子",
+          "房子",
+          "多少"
+        ],
+        "decoded_gloss_before_publication": [
+          "1",
+          "房子",
+          "房子",
+          "多少"
+        ],
+        "windows": 30,
+        "raw_blank_top1": 23,
+        "probability_sha256": "6820745d44afdbfbd9f3faea18332f1639c1fa34eb1c7217cfc85b6efed0bd55",
+        "blocked_word_events": 2,
+        "watched": {
+          "你": {
+            "peak_probability": 0.014857238158583641,
+            "top1_windows": 0,
+            "best_rank": 4
+          },
+          "房子": {
+            "peak_probability": 0.6559697389602661,
+            "top1_windows": 4,
+            "best_rank": 1
+          },
+          "人": {
+            "peak_probability": 0.008589851669967175,
+            "top1_windows": 0,
+            "best_rank": 4
+          },
+          "多少": {
+            "peak_probability": 0.5615590214729309,
+            "top1_windows": 1,
+            "best_rank": 1
+          }
+        }
+      },
+      "target_decoder_events": {
+        "你": 0,
+        "房子": 7,
+        "人": 0,
+        "多少": 2
+      },
+      "target_blocked_events": {
+        "你": 0,
+        "房子": 0,
+        "人": 0,
+        "多少": 0
+      },
+      "raw_peak_windows": {
+        "你": {
+          "anchor_time": 0.0,
+          "anchor_frame": 0,
+          "eos_padding": false,
+          "probability": 0.014857238158583641,
+          "rank_at_peak": 6
+        },
+        "房子": {
+          "anchor_time": 1.4666666666666666,
+          "anchor_frame": 44,
+          "eos_padding": false,
+          "probability": 0.6559697389602661,
+          "rank_at_peak": 1
+        },
+        "人": {
+          "anchor_time": 2.2666666666666666,
+          "anchor_frame": 68,
+          "eos_padding": false,
+          "probability": 0.008589851669967175,
+          "rank_at_peak": 6
+        },
+        "多少": {
+          "anchor_time": 3.2,
+          "anchor_frame": 96,
+          "eos_padding": false,
+          "probability": 0.5615590214729309,
+          "rank_at_peak": 1
+        }
+      },
+      "scope": "Saved predictions evaluated retrospectively against user-supplied GT; one known clip, no independent/generalization claim.",
+      "wer": {
+        "reference_tokens": 4,
+        "predicted_tokens": 4,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": 2,
+        "wer": 0.5
+      }
+    },
+    {
+      "variant": "target-upper-body-20261128",
+      "reference_gloss": [
+        "你",
+        "房子",
+        "人",
+        "多少"
+      ],
+      "geometry": "center-square",
+      "roi_original_pixels": [
+        0,
+        160,
+        720,
+        720
+      ],
+      "video_sha256": "e9d578e9b0343b6e6dd75eec27b019da328f758159c4990f689a2650c6a11e83",
+      "pose_valid_frames": 118,
+      "source_frames": 118,
+      "repeats": 5,
+      "published_gloss": [
+        "房子",
+        "多少"
+      ],
+      "all_published_gloss_equal": true,
+      "all_probabilities_bit_identical": true,
+      "first_active_frame": 17,
+      "active_frames": 101,
+      "performance_first_repeat": {
+        "repeat": 1,
+        "published_gloss": [
+          "房子",
+          "多少"
+        ],
+        "decoded_gloss_before_publication": [
+          "房子",
+          "多少"
+        ],
+        "windows": 30,
+        "raw_blank_top1": 18,
+        "probability_sha256": "52483eda493f74bcf203c8f6b35b031eca7d8f19c9a87f7cb50ea1d89b10ebf9",
+        "blocked_word_events": 0,
+        "watched": {
+          "你": {
+            "peak_probability": 0.01612013392150402,
+            "top1_windows": 0,
+            "best_rank": 4
+          },
+          "房子": {
+            "peak_probability": 0.7438530921936035,
+            "top1_windows": 7,
+            "best_rank": 1
+          },
+          "人": {
+            "peak_probability": 0.001437694183550775,
+            "top1_windows": 0,
+            "best_rank": 3
+          },
+          "多少": {
+            "peak_probability": 0.4865826964378357,
+            "top1_windows": 4,
+            "best_rank": 1
+          }
+        }
+      },
+      "target_decoder_events": {
+        "你": 0,
+        "房子": 10,
+        "人": 0,
+        "多少": 5
+      },
+      "target_blocked_events": {
+        "你": 0,
+        "房子": 0,
+        "人": 0,
+        "多少": 0
+      },
+      "raw_peak_windows": {
+        "你": {
+          "anchor_time": 0.0,
+          "anchor_frame": 0,
+          "eos_padding": false,
+          "probability": 0.01612013392150402,
+          "rank_at_peak": 5
+        },
+        "房子": {
+          "anchor_time": 1.4666666666666666,
+          "anchor_frame": 44,
+          "eos_padding": false,
+          "probability": 0.7438530921936035,
+          "rank_at_peak": 1
+        },
+        "人": {
+          "anchor_time": 1.3333333333333333,
+          "anchor_frame": 40,
+          "eos_padding": false,
+          "probability": 0.001437694183550775,
+          "rank_at_peak": 12
+        },
+        "多少": {
+          "anchor_time": 3.466666666666667,
+          "anchor_frame": 104,
+          "eos_padding": false,
+          "probability": 0.4865826964378357,
+          "rank_at_peak": 1
+        }
+      },
+      "scope": "Saved predictions evaluated retrospectively against user-supplied GT; one known clip, no independent/generalization claim.",
+      "wer": {
+        "reference_tokens": 4,
+        "predicted_tokens": 2,
+        "substitutions": 0,
+        "deletions": 2,
+        "insertions": 0,
+        "edits": 2,
+        "wer": 0.5
+      }
+    }
+  ],
+  "replay_scope": "Original browser ROI/timing/JPEG bytes were not retained. These are explicit fixed-input geometry diagnostics, not exact reproductions of the old five sessions.",
+  "limitation": "No Uni-Sign/mT5 inference or training, no threshold tuning, no held-out accuracy assessment."
+}

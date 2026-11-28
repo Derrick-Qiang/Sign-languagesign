@@ -1,0 +1,31 @@
+{
+  "case": "dataset-control",
+  "profile": "recall-001",
+  "published_gloss": [
+    "今天",
+    "文",
+    "视频",
+    "一般",
+    "全部",
+    "会",
+    "配合",
+    "字幕",
+    "不行"
+  ],
+  "decoded_gloss": [
+    "今天",
+    "文",
+    "视频",
+    "一般",
+    "全部",
+    "会",
+    "配合",
+    "字幕",
+    "不行"
+  ],
+  "model_windows": 27,
+  "raw_blank_top1": 10,
+  "non_eof_model_windows": 25,
+  "blocked_word_events": 0,
+  "recovered_by_soft_blank": 8
+}

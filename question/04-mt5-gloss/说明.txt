@@ -1,0 +1,55 @@
+mT5 直接输入 Gloss 的独立探针（2026-11-28）
+
+1. 问题与真实输入
+
+用户给出的词及顺序：房子、找、刚才、是、不是、桌子、这。
+实际输入字符串：房子 找 刚才 是 不是 桌子 这
+保留词间空格，没有额外提示词，没有提供视频、姿态或参考句。
+
+2. 真实输出
+
+我把钥匙打开后取不出来了,我们就把它拔掉。
+
+这是一次真实模型运行，未人工改写。此输入没有提供“钥匙”等内容；输出不能视为这组词的可靠译文。
+
+3. 使用的模型与实验条件
+
+从当前 artifacts/linux-runtime/unisign-pose/manifest.json 解析模型。
+先按现有 TorchUniSignRuntime 完整加载 Uni-Sign，再单独调用内部 mt5_model.generate。
+因此使用的是 CSL-Daily 手语翻译检查点内的 mT5 任务权重，而不是仅加载 google/mt5-base 基础权重。
+检查点：models/uni-sign/csl_daily_pose_only_slt.pth
+SHA256：73bea87a9603f719b4f4a481a3a1a5ed24e7e5f7b81afd14ef498c40469c1a6c
+检查点与基础 mT5 资产均通过大小、哈希校验；完整模型加载无缺失或多余参数键。
+Conda：/media/dglguser/datadisk/software/anaconda3/envs/signlanguage-bridge/bin/python
+设备：物理 GPU 1；CUDA / bfloat16。
+生成：num_beams=4，max_new_tokens=100，do_sample=False。
+只运行这一个词串，模型 generate 阶段约 746 ms；不作为性能基准。
+没有训练模型，没有修改产品代码、运行配置或服务。
+
+4. 必须区分的输入协议
+
+当前实时页：
+  视频 → 姿态序列 → Uni-Sign 姿态编码器 → 姿态特征 + 翻译任务提示 → mT5 → 中文。
+  SLRT 的 Gloss 作为显示、句段触发与核对信息，并不是此 mT5 的文字输入。
+
+本次独立探针：
+  用户的 Gloss 字符串 → tokenizer → 内置 mT5 的文字输入接口 → 中文。
+  绕过姿态编码器，没有使用生产的姿态特征与任务前缀输入协议。
+
+底层 mT5 能接收文字 token，不代表这份 Uni-Sign 检查点训练了 Gloss→中文任务。
+本次结果不能当作“实时页遇到这组 Gloss 一定输出这句话”的证据。
+单个词串不用于判断整个模型的翻译准确率，也没有读取数据集 GT 或计算评测指标。
+如果目标是可靠的 Gloss→中文，需要另行适配该任务的模型/权重与输入协议并验证。
+
+5. 文件和复现
+
+run_mt5_gloss.py：独立实验脚本，默认使用物理 GPU 1，强制离线加载。
+runs/20261128-152217/input.json：实际词序和字符串。
+runs/20261128-152217/result.txt：原样输出。
+runs/20261128-152217/result.json：token ID、分词、解码参数、版本、输入和证据边界。
+runs/20261128-152217/asset-checks.json：资源大小、哈希校验。
+
+从项目根目录运行：
+/media/dglguser/datadisk/software/anaconda3/envs/signlanguage-bridge/bin/python question/04-mt5-gloss/run_mt5_gloss.py
+
+每次自动创建新的 runs/<时间> 目录，不覆盖历史结果。

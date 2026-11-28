@@ -1,0 +1,255 @@
+{
+  "run_dir": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/experiments/realtime-diag/runs/A-dense-20261128",
+  "input_protocol": "slrt-rgb320-crop270-hm170-sigma8 window16 stride1 vote1 soft_blank0.25 pose512-ref-rtmpose-detect5 geometry:center-square jpeg:90",
+  "input_identity": "e9d578e9b0343b6e6dd75eec27b019da328f758159c4990f689a2650c6a11e83:682ab84a818da69f182c6c34a35849fe59fc54f95203cf38efe35102a69b8817:415529f6d648d24f2b55b591f610c3f1788ea22b29c608fc4090f2aeba5e117d",
+  "score_key": "constrained",
+  "score_scope": "uncalibrated class probabilities, not P(correct)",
+  "thresholds": {
+    "A_peak_at_or_above": 0.2,
+    "B_peak_below": 0.05
+  },
+  "reference": [
+    "你",
+    "房子",
+    "人",
+    "多少"
+  ],
+  "reference_used_in_model": false,
+  "groups": {
+    "A_decode_failure": [],
+    "B_no_class_support": [
+      {
+        "word": "你",
+        "in_vocabulary": true,
+        "class_index": 3,
+        "peak_score": 0.020500481128692627,
+        "peak_window": 33,
+        "peak_anchor_frame": 33,
+        "peak_anchor_time": 1.1,
+        "peak_left_edge_repeats": 0,
+        "best_rank": 2,
+        "top1_windows": 0,
+        "top5_windows": 10,
+        "published_in_gloss": false,
+        "group": "B_no_class_support",
+        "score_key": "constrained",
+        "head_peaks": {
+          "rgb": 0.010589849203824997,
+          "pose": 0.04033517837524414,
+          "fuse": 0.01794181764125824
+        },
+        "head_top1_windows": {
+          "rgb": 0,
+          "pose": 0,
+          "fuse": 0
+        }
+      },
+      {
+        "word": "人",
+        "in_vocabulary": true,
+        "class_index": 5,
+        "peak_score": 0.008512342348694801,
+        "peak_window": 64,
+        "peak_anchor_frame": 64,
+        "peak_anchor_time": 2.1333333333333333,
+        "peak_left_edge_repeats": 0,
+        "best_rank": 3,
+        "top1_windows": 0,
+        "top5_windows": 9,
+        "published_in_gloss": false,
+        "group": "B_no_class_support",
+        "score_key": "constrained",
+        "head_peaks": {
+          "rgb": 0.023404553532600403,
+          "pose": 0.003827613079920411,
+          "fuse": 0.004930492490530014
+        },
+        "head_top1_windows": {
+          "rgb": 0,
+          "pose": 0,
+          "fuse": 0
+        }
+      },
+      {
+        "word": "多少",
+        "in_vocabulary": true,
+        "class_index": 62,
+        "peak_score": 0.00846162810921669,
+        "peak_window": 88,
+        "peak_anchor_frame": 88,
+        "peak_anchor_time": 2.933333333333333,
+        "peak_left_edge_repeats": 0,
+        "best_rank": 3,
+        "top1_windows": 0,
+        "top5_windows": 3,
+        "published_in_gloss": false,
+        "group": "B_no_class_support",
+        "score_key": "constrained",
+        "head_peaks": {
+          "rgb": 0.004950189962983131,
+          "pose": 0.014077497646212578,
+          "fuse": 0.009716120548546314
+        },
+        "head_top1_windows": {
+          "rgb": 0,
+          "pose": 0,
+          "fuse": 0
+        }
+      }
+    ],
+    "uncertain_band": [
+      {
+        "word": "房子",
+        "in_vocabulary": true,
+        "class_index": 18,
+        "peak_score": 0.4992384612560272,
+        "peak_window": 59,
+        "peak_anchor_frame": 59,
+        "peak_anchor_time": 1.9666666666666666,
+        "peak_left_edge_repeats": 0,
+        "best_rank": 1,
+        "top1_windows": 6,
+        "top5_windows": 40,
+        "published_in_gloss": true,
+        "group": "uncertain_band",
+        "score_key": "constrained",
+        "head_peaks": {
+          "rgb": 0.41503065824508667,
+          "pose": 0.5401602983474731,
+          "fuse": 0.5425243973731995
+        },
+        "head_top1_windows": {
+          "rgb": 8,
+          "pose": 6,
+          "fuse": 5
+        }
+      }
+    ]
+  },
+  "region": {
+    "windows_with_region": 118,
+    "bodies_visible": 2333,
+    "bodies_outside": 1160,
+    "hands_visible": 4956,
+    "hands_outside": 1957,
+    "face_visible": 8024,
+    "face_outside": 3672,
+    "fingertips_visible": 1180,
+    "fingertips_outside": 578,
+    "hands_outside_fraction": 0.39487489911218726,
+    "fingertips_outside_fraction": 0.48983050847457626,
+    "face_outside_fraction": 0.4576271186440678,
+    "windows_with_any_outside": 118,
+    "mean_outside_fraction": 0.4433697913180932,
+    "max_outside_fraction": 0.5968992248062015
+  },
+  "boundary": {
+    "windows_with_left_edge_repeats": 7,
+    "max_left_edge_repeats": 7,
+    "first_final_gloss": "这",
+    "first_final_anchor_time": 0.03333333333333333,
+    "first_final_left_edge_repeats": 6,
+    "edge_padded_top1": {
+      "0": 4,
+      "4": 3
+    }
+  },
+  "windows": 118,
+  "heads_available": true,
+  "final_wer": {
+    "reference_tokens": 4,
+    "predicted_tokens": 4,
+    "substitutions": 4,
+    "deletions": 0,
+    "insertions": 0,
+    "edits": 4,
+    "wer": 1.0
+  },
+  "decoder_replays": [
+    {
+      "spec": {
+        "stride": 1,
+        "vote": 1,
+        "soft_blank": null
+      },
+      "gloss": [
+        "这",
+        "这",
+        "房子",
+        "房子",
+        "房子"
+      ],
+      "wer": {
+        "reference_tokens": 4,
+        "predicted_tokens": 5,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 1,
+        "edits": 4,
+        "wer": 1.0
+      },
+      "scope": "Anchor subsampling replay over cached scores; not re-inference."
+    },
+    {
+      "spec": {
+        "stride": 1,
+        "vote": 3,
+        "soft_blank": 0.25
+      },
+      "gloss": [
+        "这",
+        "房子"
+      ],
+      "wer": {
+        "reference_tokens": 4,
+        "predicted_tokens": 2,
+        "substitutions": 1,
+        "deletions": 2,
+        "insertions": 0,
+        "edits": 3,
+        "wer": 0.75
+      },
+      "scope": "Anchor subsampling replay over cached scores; not re-inference."
+    },
+    {
+      "spec": {
+        "stride": 2,
+        "vote": 3,
+        "soft_blank": 0.25
+      },
+      "gloss": [
+        "房子"
+      ],
+      "wer": {
+        "reference_tokens": 4,
+        "predicted_tokens": 1,
+        "substitutions": 0,
+        "deletions": 3,
+        "insertions": 0,
+        "edits": 3,
+        "wer": 0.75
+      },
+      "scope": "Anchor subsampling replay over cached scores; not re-inference."
+    },
+    {
+      "spec": {
+        "stride": 4,
+        "vote": 3,
+        "soft_blank": 0.25
+      },
+      "gloss": [
+        "房子"
+      ],
+      "wer": {
+        "reference_tokens": 4,
+        "predicted_tokens": 1,
+        "substitutions": 0,
+        "deletions": 3,
+        "insertions": 0,
+        "edits": 3,
+        "wer": 0.75
+      },
+      "scope": "Anchor subsampling replay over cached scores; not re-inference."
+    }
+  ]
+}

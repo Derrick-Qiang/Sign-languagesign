@@ -1,0 +1,9 @@
+{
+  "source_frozen_path": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/question/07-fixed-input-gloss/target-upper-body-20261128/frozen-input.npz",
+  "source_frozen_sha256": "b5737f45a9cd31f9e35d412e0cfed1ee6cb0c783b3ef55976643defcb497978e",
+  "source_manifest_sha256": "d53d7947d01c48964a654094b45b0baea77309154345f76f9f76ae7f443143e8",
+  "source_video_sha256": "e9d578e9b0343b6e6dd75eec27b019da328f758159c4990f689a2650c6a11e83",
+  "frames": 118,
+  "fps": 30.0,
+  "transformation": "None"
+}

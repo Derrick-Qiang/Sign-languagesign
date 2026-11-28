@@ -1,0 +1,18 @@
+{
+  "source": "User supplied GT after the five predictions had already been produced",
+  "reference_gloss": [
+    "你",
+    "房子",
+    "人",
+    "多少"
+  ],
+  "reference_gloss_ids": {
+    "你": 3,
+    "房子": 18,
+    "人": 5,
+    "多少": 62
+  },
+  "interpretation_not_official_gt_text": "你家有多少人？",
+  "inference_input": false,
+  "source_video_sha256_available": false
+}

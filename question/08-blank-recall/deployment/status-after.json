@@ -1,0 +1,48 @@
+{
+  "enabled": true,
+  "ready": true,
+  "busy": false,
+  "protocol": "csl-realtime-v1",
+  "reason": null,
+  "pipeline": {
+    "id": "slrt-pause-unisign-v1",
+    "translation_model_id": "uni-sign-csl-daily-pose-only-182913ca",
+    "model_generation": 1,
+    "slrt_model_id": "slrt-emnlp24-csl-daily",
+    "realtime_config_sha256": "9c1af1c2cd8d274793e6ab9d4a4e3dcfe6c563e23f3f1858c0ab9f3cdf89ee22",
+    "slrt_config_sha256": "247291b37876c047042fc297ac60192ccf369bfb1de6c05ccfb65188a675f6ab",
+    "slrt_checkpoint_sha256": "e9fdd3a66d9667e7685c2b1437c67b8cbc9e45d2562730f04c0226717b7cbd4d",
+    "precision": "float16",
+    "pose_detect_stride": 5,
+    "stride": 4,
+    "vote_size": 3,
+    "translate_without_words": false
+  },
+  "input": {
+    "image_format": "JPEG",
+    "max_width": 512,
+    "max_height": 512,
+    "capture_fps_range": [
+      10,
+      30
+    ],
+    "pose_protocol": "shared_rtmpose133_square320_ref512_v1"
+  },
+  "features": {
+    "incremental_words": true,
+    "sentence_translation": true,
+    "word_evidence_review": true,
+    "llm_assistance": false,
+    "native_streaming_translation": false
+  },
+  "limits": {
+    "queue_frames": 64,
+    "max_message_bytes": 262144,
+    "max_session_seconds": 1800,
+    "max_utterance_seconds": 20
+  },
+  "performance": {
+    "active": null,
+    "last": null
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "source_frozen_path": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/question/07-fixed-input-gloss/target-letterbox-20261128/frozen-input.npz",
+  "source_frozen_sha256": "ae3a06eacf36406fa131e1c0dfe2e87576a66c6bb10572236e4d5202766f1378",
+  "source_manifest_sha256": "67b988df37a42f01bcb790e444c8c681eecd67074ab2ccdbff2b77c0fa2e7905",
+  "source_video_sha256": "e9d578e9b0343b6e6dd75eec27b019da328f758159c4990f689a2650c6a11e83",
+  "frames": 118,
+  "fps": 30.0,
+  "transformation": "None"
+}

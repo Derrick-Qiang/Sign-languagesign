@@ -1,0 +1,23 @@
+{
+  "case": "target-letterbox",
+  "profile": "baseline",
+  "published_gloss": [
+    "1",
+    "房子",
+    "房子",
+    "多少"
+  ],
+  "decoded_gloss": [
+    "1",
+    "房子",
+    "房子",
+    "多少"
+  ],
+  "model_windows": 30,
+  "raw_blank_top1": 23,
+  "non_eof_model_windows": 28,
+  "blocked_word_events": 2,
+  "recovered_by_soft_blank": 2,
+  "baseline_published_matches_previous": true,
+  "baseline_scores_bit_identical_to_previous": true
+}

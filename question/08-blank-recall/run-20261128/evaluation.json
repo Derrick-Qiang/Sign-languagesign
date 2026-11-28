@@ -1,0 +1,608 @@
+{
+  "reference_source": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/question/06-gloss-stability/user-gt-20261128/user-reference.json",
+  "reference_gloss": [
+    "你",
+    "房子",
+    "人",
+    "多少"
+  ],
+  "target_results": [
+    {
+      "case": "target-center",
+      "profile": "baseline",
+      "prediction": [],
+      "reference_tokens": 4,
+      "predicted_tokens": 0,
+      "substitutions": 0,
+      "deletions": 4,
+      "insertions": 0,
+      "edits": 4,
+      "wer": 1.0,
+      "missing_reference_labels": [
+        "你",
+        "房子",
+        "人",
+        "多少"
+      ],
+      "labels_absent_from_reference": []
+    },
+    {
+      "case": "target-center",
+      "profile": "recall-025",
+      "prediction": [
+        "房子"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 1,
+      "substitutions": 0,
+      "deletions": 3,
+      "insertions": 0,
+      "edits": 3,
+      "wer": 0.75,
+      "missing_reference_labels": [
+        "你",
+        "人",
+        "多少"
+      ],
+      "labels_absent_from_reference": []
+    },
+    {
+      "case": "target-center",
+      "profile": "recall-020",
+      "prediction": [
+        "房子"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 1,
+      "substitutions": 0,
+      "deletions": 3,
+      "insertions": 0,
+      "edits": 3,
+      "wer": 0.75,
+      "missing_reference_labels": [
+        "你",
+        "人",
+        "多少"
+      ],
+      "labels_absent_from_reference": []
+    },
+    {
+      "case": "target-center",
+      "profile": "recall-010",
+      "prediction": [
+        "这",
+        "这",
+        "房子"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 3,
+      "substitutions": 3,
+      "deletions": 1,
+      "insertions": 0,
+      "edits": 4,
+      "wer": 1.0,
+      "missing_reference_labels": [
+        "你",
+        "人",
+        "多少"
+      ],
+      "labels_absent_from_reference": [
+        "这",
+        "这"
+      ]
+    },
+    {
+      "case": "target-center",
+      "profile": "recall-001",
+      "prediction": [
+        "这",
+        "天气",
+        "房子",
+        "开",
+        "热"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 5,
+      "substitutions": 3,
+      "deletions": 0,
+      "insertions": 1,
+      "edits": 4,
+      "wer": 1.0,
+      "missing_reference_labels": [
+        "你",
+        "人",
+        "多少"
+      ],
+      "labels_absent_from_reference": [
+        "这",
+        "天气",
+        "开",
+        "热"
+      ]
+    },
+    {
+      "case": "target-center",
+      "profile": "vote-1",
+      "prediction": [
+        "房子"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 1,
+      "substitutions": 0,
+      "deletions": 3,
+      "insertions": 0,
+      "edits": 3,
+      "wer": 0.75,
+      "missing_reference_labels": [
+        "你",
+        "人",
+        "多少"
+      ],
+      "labels_absent_from_reference": []
+    },
+    {
+      "case": "target-upper",
+      "profile": "baseline",
+      "prediction": [
+        "房子",
+        "多少"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "edits": 2,
+      "wer": 0.5,
+      "missing_reference_labels": [
+        "你",
+        "人"
+      ],
+      "labels_absent_from_reference": []
+    },
+    {
+      "case": "target-upper",
+      "profile": "recall-025",
+      "prediction": [
+        "房子",
+        "多少"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "edits": 2,
+      "wer": 0.5,
+      "missing_reference_labels": [
+        "你",
+        "人"
+      ],
+      "labels_absent_from_reference": []
+    },
+    {
+      "case": "target-upper",
+      "profile": "recall-020",
+      "prediction": [
+        "房子",
+        "多少"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 2,
+      "substitutions": 0,
+      "deletions": 2,
+      "insertions": 0,
+      "edits": 2,
+      "wer": 0.5,
+      "missing_reference_labels": [
+        "你",
+        "人"
+      ],
+      "labels_absent_from_reference": []
+    },
+    {
+      "case": "target-upper",
+      "profile": "recall-010",
+      "prediction": [
+        "1",
+        "房子",
+        "多少"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 3,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "edits": 2,
+      "wer": 0.5,
+      "missing_reference_labels": [
+        "你",
+        "人"
+      ],
+      "labels_absent_from_reference": [
+        "1"
+      ]
+    },
+    {
+      "case": "target-upper",
+      "profile": "recall-001",
+      "prediction": [
+        "1",
+        "这",
+        "房子",
+        "开",
+        "几",
+        "多少",
+        "天"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 7,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 3,
+      "edits": 5,
+      "wer": 1.25,
+      "missing_reference_labels": [
+        "你",
+        "人"
+      ],
+      "labels_absent_from_reference": [
+        "1",
+        "这",
+        "开",
+        "几",
+        "天"
+      ]
+    },
+    {
+      "case": "target-upper",
+      "profile": "vote-1",
+      "prediction": [
+        "房子",
+        "房子",
+        "多少"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 3,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "edits": 2,
+      "wer": 0.5,
+      "missing_reference_labels": [
+        "你",
+        "人"
+      ],
+      "labels_absent_from_reference": []
+    },
+    {
+      "case": "target-letterbox",
+      "profile": "baseline",
+      "prediction": [
+        "1",
+        "房子",
+        "房子",
+        "多少"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 4,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 0,
+      "edits": 2,
+      "wer": 0.5,
+      "missing_reference_labels": [
+        "你",
+        "人"
+      ],
+      "labels_absent_from_reference": [
+        "1"
+      ]
+    },
+    {
+      "case": "target-letterbox",
+      "profile": "recall-025",
+      "prediction": [
+        "1",
+        "房子",
+        "房子",
+        "多少"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 4,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 0,
+      "edits": 2,
+      "wer": 0.5,
+      "missing_reference_labels": [
+        "你",
+        "人"
+      ],
+      "labels_absent_from_reference": [
+        "1"
+      ]
+    },
+    {
+      "case": "target-letterbox",
+      "profile": "recall-020",
+      "prediction": [
+        "1",
+        "房子",
+        "多少"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 3,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "edits": 2,
+      "wer": 0.5,
+      "missing_reference_labels": [
+        "你",
+        "人"
+      ],
+      "labels_absent_from_reference": [
+        "1"
+      ]
+    },
+    {
+      "case": "target-letterbox",
+      "profile": "recall-010",
+      "prediction": [
+        "1",
+        "房子",
+        "多少"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 3,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "edits": 2,
+      "wer": 0.5,
+      "missing_reference_labels": [
+        "你",
+        "人"
+      ],
+      "labels_absent_from_reference": [
+        "1"
+      ]
+    },
+    {
+      "case": "target-letterbox",
+      "profile": "recall-001",
+      "prediction": [
+        "1",
+        "有",
+        "房子",
+        "用",
+        "多少",
+        "天"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 6,
+      "substitutions": 2,
+      "deletions": 0,
+      "insertions": 2,
+      "edits": 4,
+      "wer": 1.0,
+      "missing_reference_labels": [
+        "你",
+        "人"
+      ],
+      "labels_absent_from_reference": [
+        "1",
+        "有",
+        "用",
+        "天"
+      ]
+    },
+    {
+      "case": "target-letterbox",
+      "profile": "vote-1",
+      "prediction": [
+        "房子",
+        "房子",
+        "多少"
+      ],
+      "reference_tokens": 4,
+      "predicted_tokens": 3,
+      "substitutions": 1,
+      "deletions": 1,
+      "insertions": 0,
+      "edits": 2,
+      "wer": 0.5,
+      "missing_reference_labels": [
+        "你",
+        "人"
+      ],
+      "labels_absent_from_reference": []
+    }
+  ],
+  "common_window_checks": [
+    {
+      "case": "dataset-control",
+      "profile": "baseline",
+      "non_eof_windows": 25,
+      "non_eof_raw_blank_top1": 8
+    },
+    {
+      "case": "dataset-control",
+      "profile": "recall-025",
+      "non_eof_windows": 25,
+      "non_eof_raw_blank_top1": 8
+    },
+    {
+      "case": "dataset-control",
+      "profile": "recall-020",
+      "non_eof_windows": 25,
+      "non_eof_raw_blank_top1": 8
+    },
+    {
+      "case": "dataset-control",
+      "profile": "recall-010",
+      "non_eof_windows": 25,
+      "non_eof_raw_blank_top1": 8
+    },
+    {
+      "case": "dataset-control",
+      "profile": "recall-001",
+      "non_eof_windows": 25,
+      "non_eof_raw_blank_top1": 8
+    },
+    {
+      "case": "dataset-control",
+      "profile": "vote-1",
+      "non_eof_windows": 25,
+      "non_eof_raw_blank_top1": 8
+    },
+    {
+      "case": "synthetic-static",
+      "profile": "baseline",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 28
+    },
+    {
+      "case": "synthetic-static",
+      "profile": "recall-025",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 28
+    },
+    {
+      "case": "synthetic-static",
+      "profile": "recall-020",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 28
+    },
+    {
+      "case": "synthetic-static",
+      "profile": "recall-010",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 28
+    },
+    {
+      "case": "synthetic-static",
+      "profile": "recall-001",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 28
+    },
+    {
+      "case": "synthetic-static",
+      "profile": "vote-1",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 28
+    },
+    {
+      "case": "target-center",
+      "profile": "baseline",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 26
+    },
+    {
+      "case": "target-center",
+      "profile": "recall-025",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 26
+    },
+    {
+      "case": "target-center",
+      "profile": "recall-020",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 26
+    },
+    {
+      "case": "target-center",
+      "profile": "recall-010",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 26
+    },
+    {
+      "case": "target-center",
+      "profile": "recall-001",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 26
+    },
+    {
+      "case": "target-center",
+      "profile": "vote-1",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 26
+    },
+    {
+      "case": "target-letterbox",
+      "profile": "baseline",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 21
+    },
+    {
+      "case": "target-letterbox",
+      "profile": "recall-025",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 21
+    },
+    {
+      "case": "target-letterbox",
+      "profile": "recall-020",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 21
+    },
+    {
+      "case": "target-letterbox",
+      "profile": "recall-010",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 21
+    },
+    {
+      "case": "target-letterbox",
+      "profile": "recall-001",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 21
+    },
+    {
+      "case": "target-letterbox",
+      "profile": "vote-1",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 21
+    },
+    {
+      "case": "target-upper",
+      "profile": "baseline",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 16
+    },
+    {
+      "case": "target-upper",
+      "profile": "recall-025",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 16
+    },
+    {
+      "case": "target-upper",
+      "profile": "recall-020",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 16
+    },
+    {
+      "case": "target-upper",
+      "profile": "recall-010",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 16
+    },
+    {
+      "case": "target-upper",
+      "profile": "recall-001",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 16
+    },
+    {
+      "case": "target-upper",
+      "profile": "vote-1",
+      "non_eof_windows": 28,
+      "non_eof_raw_blank_top1": 16
+    }
+  ],
+  "shared_model_scores_bit_identical": true,
+  "scope": "Three geometries of one previously seen target video; not three independent samples. No dataset-control reference was evaluated. Synthetic static is not real-camera negative validation. WER is not accuracy.",
+  "count_note": "Inference field recovered_by_soft_blank counts final runs that ever used the compensation branch; it does not count newly recovered correct words relative to baseline."
+}

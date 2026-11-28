@@ -1,0 +1,14 @@
+{
+  "created_at_utc": "2026-11-28T09:16:30.693044+00:00",
+  "change": {
+    "soft_blank_threshold": {
+      "before": 0.3,
+      "after": 0.25
+    }
+  },
+  "before_sha256": "8532dee542d86fa00df4bbfa871c15721e17b0de5ab15aaf71bc587de00288e8",
+  "after_sha256": "247291b37876c047042fc297ac60192ccf369bfb1de6c05ccfb65188a675f6ab",
+  "status": "active_and_ready",
+  "quality_scope": "Exploratory single-video comparison; complete target phrase and real-camera quality acceptance have not passed.",
+  "service_pid": 3642385
+}

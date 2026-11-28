@@ -1,0 +1,25 @@
+{
+  "case": "target-letterbox",
+  "profile": "recall-001",
+  "published_gloss": [
+    "1",
+    "有",
+    "房子",
+    "用",
+    "多少",
+    "天"
+  ],
+  "decoded_gloss": [
+    "1",
+    "有",
+    "房子",
+    "用",
+    "多少",
+    "天"
+  ],
+  "model_windows": 30,
+  "raw_blank_top1": 23,
+  "non_eof_model_windows": 28,
+  "blocked_word_events": 2,
+  "recovered_by_soft_blank": 6
+}

@@ -53,3 +53,9 @@ external/
 .codeartsdoer/
 .arts/
 
+# ---- 2026-11-28 diagnostics: large, reproducible per-run tensors ----
+**/frozen-input.npz
+**/scores.npz
+question/**/probabilities.npz
+question/07-fixed-input-gloss/input/*.mp4*
+

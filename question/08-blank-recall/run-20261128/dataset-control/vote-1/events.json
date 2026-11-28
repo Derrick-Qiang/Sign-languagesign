@@ -1,0 +1,1073 @@
+[
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 8,
+    "client_capture_ms": 461.9813084112149,
+    "event_id": "0:0",
+    "token_id": 25,
+    "gloss": "今天",
+    "time_range": [
+      0.0,
+      0.0
+    ],
+    "evidence_time_range": [
+      0.0,
+      0.46198130841121493
+    ],
+    "status": "partial",
+    "available_time": 0.46198130841121493,
+    "score": 0.4208201766014099,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "今天",
+        "probability": 0.4208201766014099
+      },
+      {
+        "gloss": "他",
+        "probability": 0.007553208619356155
+      },
+      {
+        "gloss": "有",
+        "probability": 0.004623704589903355
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 12,
+    "client_capture_ms": 692.9719626168225,
+    "event_id": "0:0",
+    "token_id": 25,
+    "gloss": "今天",
+    "time_range": [
+      0.0,
+      0.23099065420560747
+    ],
+    "evidence_time_range": [
+      0.0,
+      0.6929719626168225
+    ],
+    "status": "partial",
+    "available_time": 0.6929719626168225,
+    "score": 0.4180156886577606,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "今天",
+        "probability": 0.41521120071411133
+      },
+      {
+        "gloss": "他",
+        "probability": 0.015173066407442093
+      },
+      {
+        "gloss": "有",
+        "probability": 0.008023674599826336
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 16,
+    "client_capture_ms": 923.9626168224298,
+    "event_id": "0:0",
+    "token_id": 25,
+    "gloss": "今天",
+    "time_range": [
+      0.0,
+      0.23099065420560747
+    ],
+    "evidence_time_range": [
+      0.0,
+      0.6929719626168225
+    ],
+    "status": "final",
+    "available_time": 0.9239626168224299,
+    "score": 0.4180156886577606,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "run_ended",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 20,
+    "client_capture_ms": 1154.9532710280375,
+    "event_id": "0:1",
+    "token_id": 215,
+    "gloss": "中",
+    "time_range": [
+      0.6929719626168225,
+      0.6929719626168225
+    ],
+    "evidence_time_range": [
+      0.28873831775700937,
+      1.1549532710280375
+    ],
+    "status": "partial",
+    "available_time": 1.1549532710280375,
+    "score": 0.13372902572155,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "中",
+        "probability": 0.13372902572155
+      },
+      {
+        "gloss": "中文",
+        "probability": 0.04751773178577423
+      },
+      {
+        "gloss": "认为",
+        "probability": 0.04384678229689598
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 24,
+    "client_capture_ms": 1385.943925233645,
+    "event_id": "0:1",
+    "token_id": 215,
+    "gloss": "中",
+    "time_range": [
+      0.6929719626168225,
+      0.6929719626168225
+    ],
+    "evidence_time_range": [
+      0.28873831775700937,
+      1.1549532710280375
+    ],
+    "status": "final",
+    "available_time": 1.385943925233645,
+    "score": 0.13372902572155,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "run_ended",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 24,
+    "client_capture_ms": 1385.943925233645,
+    "event_id": "0:2",
+    "token_id": 719,
+    "gloss": "文",
+    "time_range": [
+      0.9239626168224299,
+      0.9239626168224299
+    ],
+    "evidence_time_range": [
+      0.5197289719626168,
+      1.385943925233645
+    ],
+    "status": "partial",
+    "available_time": 1.385943925233645,
+    "score": 0.5805113315582275,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "文",
+        "probability": 0.5805113315582275
+      },
+      {
+        "gloss": "论文",
+        "probability": 0.02185777947306633
+      },
+      {
+        "gloss": "像",
+        "probability": 0.014311048202216625
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 28,
+    "client_capture_ms": 1616.9345794392523,
+    "event_id": "0:2",
+    "token_id": 719,
+    "gloss": "文",
+    "time_range": [
+      0.9239626168224299,
+      0.9239626168224299
+    ],
+    "evidence_time_range": [
+      0.5197289719626168,
+      1.385943925233645
+    ],
+    "status": "final",
+    "available_time": 1.6169345794392522,
+    "score": 0.5805113315582275,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "run_ended",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 32,
+    "client_capture_ms": 1847.9252336448596,
+    "event_id": "0:3",
+    "token_id": 995,
+    "gloss": "视频",
+    "time_range": [
+      1.385943925233645,
+      1.385943925233645
+    ],
+    "evidence_time_range": [
+      0.9817102803738318,
+      1.8479252336448597
+    ],
+    "status": "partial",
+    "available_time": 1.8479252336448597,
+    "score": 0.7243983149528503,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "视频",
+        "probability": 0.7243983149528503
+      },
+      {
+        "gloss": "金融",
+        "probability": 0.014079783111810684
+      },
+      {
+        "gloss": "8",
+        "probability": 0.008543165400624275
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 36,
+    "client_capture_ms": 2078.9158878504672,
+    "event_id": "0:3",
+    "token_id": 995,
+    "gloss": "视频",
+    "time_range": [
+      1.385943925233645,
+      1.6169345794392522
+    ],
+    "evidence_time_range": [
+      0.9817102803738318,
+      2.078915887850467
+    ],
+    "status": "partial",
+    "available_time": 2.078915887850467,
+    "score": 0.7955190241336823,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "视频",
+        "probability": 0.8666397333145142
+      },
+      {
+        "gloss": "金融",
+        "probability": 0.005986897274851799
+      },
+      {
+        "gloss": "社会",
+        "probability": 0.0036106787156313658
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 40,
+    "client_capture_ms": 2309.906542056075,
+    "event_id": "0:3",
+    "token_id": 995,
+    "gloss": "视频",
+    "time_range": [
+      1.385943925233645,
+      1.6169345794392522
+    ],
+    "evidence_time_range": [
+      0.9817102803738318,
+      2.078915887850467
+    ],
+    "status": "final",
+    "available_time": 2.309906542056075,
+    "score": 0.7955190241336823,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "run_ended",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 48,
+    "client_capture_ms": 2771.88785046729,
+    "event_id": "0:4",
+    "token_id": 200,
+    "gloss": "一般",
+    "time_range": [
+      2.309906542056075,
+      2.309906542056075
+    ],
+    "evidence_time_range": [
+      1.9056728971962618,
+      2.77188785046729
+    ],
+    "status": "partial",
+    "available_time": 2.77188785046729,
+    "score": 0.7503256797790527,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "一般",
+        "probability": 0.7503256797790527
+      },
+      {
+        "gloss": "平时",
+        "probability": 0.0180010125041008
+      },
+      {
+        "gloss": "平静",
+        "probability": 0.013828055933117867
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 52,
+    "client_capture_ms": 3002.878504672897,
+    "event_id": "0:4",
+    "token_id": 200,
+    "gloss": "一般",
+    "time_range": [
+      2.309906542056075,
+      2.540897196261682
+    ],
+    "evidence_time_range": [
+      1.9056728971962618,
+      3.002878504672897
+    ],
+    "status": "partial",
+    "available_time": 3.002878504672897,
+    "score": 0.7502903640270233,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "一般",
+        "probability": 0.7502550482749939
+      },
+      {
+        "gloss": "平静",
+        "probability": 0.008911922574043274
+      },
+      {
+        "gloss": "平时",
+        "probability": 0.008358283899724483
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 56,
+    "client_capture_ms": 3233.8691588785045,
+    "event_id": "0:4",
+    "token_id": 200,
+    "gloss": "一般",
+    "time_range": [
+      2.309906542056075,
+      2.540897196261682
+    ],
+    "evidence_time_range": [
+      1.9056728971962618,
+      3.002878504672897
+    ],
+    "status": "final",
+    "available_time": 3.2338691588785045,
+    "score": 0.7502903640270233,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "run_ended",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 64,
+    "client_capture_ms": 3695.8504672897193,
+    "event_id": "0:5",
+    "token_id": 34,
+    "gloss": "全部",
+    "time_range": [
+      3.2338691588785045,
+      3.2338691588785045
+    ],
+    "evidence_time_range": [
+      2.8296355140186917,
+      3.6958504672897194
+    ],
+    "status": "partial",
+    "available_time": 3.6958504672897194,
+    "score": 0.6739689707756042,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "全部",
+        "probability": 0.6739689707756042
+      },
+      {
+        "gloss": "一起",
+        "probability": 0.007316266652196646
+      },
+      {
+        "gloss": "全国",
+        "probability": 0.0021540445741266012
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 68,
+    "client_capture_ms": 3926.841121495327,
+    "event_id": "0:5",
+    "token_id": 34,
+    "gloss": "全部",
+    "time_range": [
+      3.2338691588785045,
+      3.464859813084112
+    ],
+    "evidence_time_range": [
+      2.8296355140186917,
+      3.926841121495327
+    ],
+    "status": "partial",
+    "available_time": 3.926841121495327,
+    "score": 0.727385938167572,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "全部",
+        "probability": 0.7808029055595398
+      },
+      {
+        "gloss": "一起",
+        "probability": 0.005396869033575058
+      },
+      {
+        "gloss": "全国",
+        "probability": 0.005003835074603558
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 72,
+    "client_capture_ms": 4157.8317757009345,
+    "event_id": "0:5",
+    "token_id": 34,
+    "gloss": "全部",
+    "time_range": [
+      3.2338691588785045,
+      3.6958504672897194
+    ],
+    "evidence_time_range": [
+      2.8296355140186917,
+      4.157831775700934
+    ],
+    "status": "partial",
+    "available_time": 4.157831775700934,
+    "score": 0.640786349773407,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "全部",
+        "probability": 0.4675871729850769
+      },
+      {
+        "gloss": "全国",
+        "probability": 0.009322588331997395
+      },
+      {
+        "gloss": "我",
+        "probability": 0.004482072312384844
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 76,
+    "client_capture_ms": 4388.822429906541,
+    "event_id": "0:5",
+    "token_id": 34,
+    "gloss": "全部",
+    "time_range": [
+      3.2338691588785045,
+      3.6958504672897194
+    ],
+    "evidence_time_range": [
+      2.8296355140186917,
+      4.157831775700934
+    ],
+    "status": "final",
+    "available_time": 4.388822429906542,
+    "score": 0.640786349773407,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "run_ended",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 80,
+    "client_capture_ms": 4619.81308411215,
+    "event_id": "0:6",
+    "token_id": 30,
+    "gloss": "会",
+    "time_range": [
+      4.157831775700934,
+      4.157831775700934
+    ],
+    "evidence_time_range": [
+      3.7535981308411213,
+      4.61981308411215
+    ],
+    "status": "partial",
+    "available_time": 4.61981308411215,
+    "score": 0.8172370195388794,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "会",
+        "probability": 0.8172370195388794
+      },
+      {
+        "gloss": "不知道",
+        "probability": 0.01168080698698759
+      },
+      {
+        "gloss": "好了",
+        "probability": 0.005518276244401932
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 84,
+    "client_capture_ms": 4850.803738317757,
+    "event_id": "0:6",
+    "token_id": 30,
+    "gloss": "会",
+    "time_range": [
+      4.157831775700934,
+      4.388822429906542
+    ],
+    "evidence_time_range": [
+      3.7535981308411213,
+      4.850803738317757
+    ],
+    "status": "partial",
+    "available_time": 4.850803738317757,
+    "score": 0.6803160309791565,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "会",
+        "probability": 0.5433950424194336
+      },
+      {
+        "gloss": "电视",
+        "probability": 0.005824035964906216
+      },
+      {
+        "gloss": "全部",
+        "probability": 0.0034200444351881742
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 88,
+    "client_capture_ms": 5081.794392523364,
+    "event_id": "0:6",
+    "token_id": 30,
+    "gloss": "会",
+    "time_range": [
+      4.157831775700934,
+      4.388822429906542
+    ],
+    "evidence_time_range": [
+      3.7535981308411213,
+      4.850803738317757
+    ],
+    "status": "final",
+    "available_time": 5.081794392523364,
+    "score": 0.6803160309791565,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "run_ended",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 88,
+    "client_capture_ms": 5081.794392523364,
+    "event_id": "0:7",
+    "token_id": 567,
+    "gloss": "配合",
+    "time_range": [
+      4.61981308411215,
+      4.61981308411215
+    ],
+    "evidence_time_range": [
+      4.215579439252337,
+      5.081794392523364
+    ],
+    "status": "partial",
+    "available_time": 5.081794392523364,
+    "score": 0.11299502849578857,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "配合",
+        "probability": 0.11299502849578857
+      },
+      {
+        "gloss": "收",
+        "probability": 0.027715053409337997
+      },
+      {
+        "gloss": "配",
+        "probability": 0.020869269967079163
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 92,
+    "client_capture_ms": 5312.785046728972,
+    "event_id": "0:7",
+    "token_id": 567,
+    "gloss": "配合",
+    "time_range": [
+      4.61981308411215,
+      4.850803738317757
+    ],
+    "evidence_time_range": [
+      4.215579439252337,
+      5.312785046728972
+    ],
+    "status": "partial",
+    "available_time": 5.312785046728972,
+    "score": 0.1256762072443962,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "配合",
+        "probability": 0.13835738599300385
+      },
+      {
+        "gloss": "配",
+        "probability": 0.0718575119972229
+      },
+      {
+        "gloss": "默契",
+        "probability": 0.04827573895454407
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 96,
+    "client_capture_ms": 5543.77570093458,
+    "event_id": "0:7",
+    "token_id": 567,
+    "gloss": "配合",
+    "time_range": [
+      4.61981308411215,
+      4.850803738317757
+    ],
+    "evidence_time_range": [
+      4.215579439252337,
+      5.312785046728972
+    ],
+    "status": "final",
+    "available_time": 5.54377570093458,
+    "score": 0.1256762072443962,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "run_ended",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 100,
+    "client_capture_ms": 5774.766355140187,
+    "event_id": "0:8",
+    "token_id": 544,
+    "gloss": "字幕",
+    "time_range": [
+      5.312785046728972,
+      5.312785046728972
+    ],
+    "evidence_time_range": [
+      4.9085514018691585,
+      5.774766355140187
+    ],
+    "status": "partial",
+    "available_time": 5.774766355140187,
+    "score": 0.8684079051017761,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "字幕",
+        "probability": 0.8684079051017761
+      },
+      {
+        "gloss": "大",
+        "probability": 0.009182650595903397
+      },
+      {
+        "gloss": "字",
+        "probability": 0.006189109291881323
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 104,
+    "client_capture_ms": 6005.757009345794,
+    "event_id": "0:8",
+    "token_id": 544,
+    "gloss": "字幕",
+    "time_range": [
+      5.312785046728972,
+      5.54377570093458
+    ],
+    "evidence_time_range": [
+      4.9085514018691585,
+      6.005757009345794
+    ],
+    "status": "partial",
+    "available_time": 6.005757009345794,
+    "score": 0.7234404385089874,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "字幕",
+        "probability": 0.5784729719161987
+      },
+      {
+        "gloss": "无",
+        "probability": 0.005786883644759655
+      },
+      {
+        "gloss": "字",
+        "probability": 0.005531539209187031
+      }
+    ],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "vote",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 106,
+    "client_capture_ms": 6121.252336448598,
+    "event_id": "0:8",
+    "token_id": 544,
+    "gloss": "字幕",
+    "time_range": [
+      5.312785046728972,
+      5.54377570093458
+    ],
+    "evidence_time_range": [
+      4.9085514018691585,
+      6.005757009345794
+    ],
+    "status": "final",
+    "available_time": 6.121252336448598,
+    "score": 0.7234404385089874,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [],
+    "soft_blank": false,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "run_ended",
+    "session_id": "26c41eea05df408797a9f0229a71815d",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "summary",
+    "frames_processed": 107,
+    "dropped_input_frames": 0,
+    "quality_rejected_frames": 0,
+    "windows_processed": 0,
+    "words_emitted": 9,
+    "window_count": 27,
+    "blank_windows": 10,
+    "mean_top_probability": 0.5597724837285502,
+    "top_window_classes": [
+      [
+        0,
+        10
+      ],
+      [
+        34,
+        3
+      ],
+      [
+        25,
+        2
+      ],
+      [
+        995,
+        2
+      ],
+      [
+        200,
+        2
+      ]
+    ],
+    "translation_deferred": 0,
+    "translation_rejected": 0,
+    "translation_queue_peak": 0,
+    "translation_wait_max_ms": 0.0,
+    "canonical_frames_reused": 107,
+    "current_stride": 4,
+    "max_stride": 4,
+    "stride_changes": [],
+    "review_hints": 0,
+    "sentences": 0,
+    "timings": {
+      "pose_ms": {
+        "total_ms": 0.34656678326427937,
+        "count": 107,
+        "mean_ms": 0.0032389418996661623
+      },
+      "frame_preprocess_ms": {
+        "total_ms": 0.2650134265422821,
+        "count": 107,
+        "mean_ms": 0.0024767609957222626
+      },
+      "preprocess_ms": {
+        "total_ms": 0.0,
+        "count": 27,
+        "mean_ms": 0.0
+      },
+      "inference_ms": {
+        "total_ms": 0.0,
+        "count": 27,
+        "mean_ms": 0.0
+      },
+      "window_total_ms": {
+        "total_ms": 0.0,
+        "count": 27,
+        "mean_ms": 0.0
+      }
+    }
+  }
+]

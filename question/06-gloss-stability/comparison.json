@@ -1,0 +1,129 @@
+{
+  "date": "2026-11-28",
+  "mode": "read-only comparison of existing sessions matching user screenshot; no model reruns",
+  "records": [
+    {
+      "session_id": "f94d62fe1dc945d2a6f48106cace7eed",
+      "event_log_sha256": "a35fe46f24936ee4c7de5ee00492a4facf6a0f979aec9c21c450ca3f473ab727",
+      "sentence": {
+        "text": "上课铃响了,在教室里敲响了第一声。",
+        "predicted_gloss": [
+          "输液",
+          "会"
+        ],
+        "reason": "natural_eof",
+        "start_seconds": 0.0,
+        "end_seconds": 3.9573000000119207,
+        "frame_start": 0,
+        "frame_end": 118
+      },
+      "pose_quality": {
+        "source_frames": 119,
+        "sampled_frames": 119,
+        "body_scale": 0.7850745059549809,
+        "valid_body_fraction": 1.0,
+        "left_hand_presence": 1.0,
+        "right_hand_presence": 1.0,
+        "pose_orientation": "preserve"
+      },
+      "performance": {
+        "frames_processed": 119,
+        "dropped_input_frames": 0,
+        "quality_rejected_frames": 0,
+        "window_count": 30,
+        "blank_windows": 27,
+        "stride_changes": []
+      },
+      "words": [
+        {
+          "gloss": "输液",
+          "score": 0.06904090568423271,
+          "time_range": [
+            0.0,
+            0.14060000000894068
+          ],
+          "evidence_time_range": [
+            0.0,
+            0.5406000000089407
+          ],
+          "input_frame_index": 20
+        },
+        {
+          "gloss": "会",
+          "score": 0.1638009399175644,
+          "time_range": [
+            3.89070000000298,
+            3.89070000000298
+          ],
+          "evidence_time_range": [
+            3.507300000011921,
+            3.9573000000119207
+          ],
+          "input_frame_index": 118
+        }
+      ]
+    },
+    {
+      "session_id": "5ba168e0387444baac1d04272d57927d",
+      "event_log_sha256": "0eea674db6de7a41eef4bc171753be2116f493af5aaeb43345a8860d7acaa529",
+      "sentence": {
+        "text": "上课铃响了,他把教室打扫得焕然一新。",
+        "predicted_gloss": [
+          "输液",
+          "房子"
+        ],
+        "reason": "natural_eof",
+        "start_seconds": 0.0,
+        "end_seconds": 3.973199999988079,
+        "frame_start": 0,
+        "frame_end": 119
+      },
+      "pose_quality": {
+        "source_frames": 120,
+        "sampled_frames": 120,
+        "body_scale": 0.7850745059549809,
+        "valid_body_fraction": 1.0,
+        "left_hand_presence": 1.0,
+        "right_hand_presence": 1.0,
+        "pose_orientation": "preserve"
+      },
+      "performance": {
+        "frames_processed": 120,
+        "dropped_input_frames": 0,
+        "quality_rejected_frames": 0,
+        "window_count": 30,
+        "blank_windows": 26,
+        "stride_changes": []
+      },
+      "words": [
+        {
+          "gloss": "输液",
+          "score": 0.06308963894844055,
+          "time_range": [
+            0.0,
+            0.13979999999701978
+          ],
+          "evidence_time_range": [
+            0.0,
+            0.539699999988079
+          ],
+          "input_frame_index": 20
+        },
+        {
+          "gloss": "房子",
+          "score": 0.42538584768772125,
+          "time_range": [
+            2.0065,
+            2.1396999999880792
+          ],
+          "evidence_time_range": [
+            1.639699999988079,
+            2.5397999999970198
+          ],
+          "input_frame_index": 80
+        }
+      ]
+    }
+  ],
+  "scope": "No source video bytes, per-frame images or pose hashes available; cannot establish the sole cause of prediction changes or accuracy."
+}

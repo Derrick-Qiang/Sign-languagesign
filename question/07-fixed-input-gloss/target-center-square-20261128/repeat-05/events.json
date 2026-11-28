@@ -1,0 +1,64 @@
+[
+  {
+    "type": "summary",
+    "frames_processed": 118,
+    "dropped_input_frames": 0,
+    "quality_rejected_frames": 0,
+    "windows_processed": 28,
+    "words_emitted": 0,
+    "window_count": 28,
+    "blank_windows": 26,
+    "mean_top_probability": 0.5027082764676639,
+    "top_window_classes": [
+      [
+        0,
+        26
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        18,
+        1
+      ]
+    ],
+    "translation_deferred": 0,
+    "translation_rejected": 0,
+    "translation_queue_peak": 0,
+    "translation_wait_max_ms": 0.0,
+    "canonical_frames_reused": 118,
+    "current_stride": 4,
+    "max_stride": 4,
+    "stride_changes": [],
+    "review_hints": 0,
+    "sentences": 0,
+    "timings": {
+      "pose_ms": {
+        "total_ms": 0.5224291235208511,
+        "count": 118,
+        "mean_ms": 0.004427365453566535
+      },
+      "frame_preprocess_ms": {
+        "total_ms": 0.3212038427591324,
+        "count": 118,
+        "mean_ms": 0.002722066464060444
+      },
+      "preprocess_ms": {
+        "total_ms": 284.4475372694433,
+        "count": 28,
+        "mean_ms": 10.158840616765831
+      },
+      "inference_ms": {
+        "total_ms": 476.1543448548764,
+        "count": 28,
+        "mean_ms": 17.005512316245586
+      },
+      "window_total_ms": {
+        "total_ms": 762.7889679279178,
+        "count": 28,
+        "mean_ms": 27.24246314028278
+      }
+    }
+  }
+]

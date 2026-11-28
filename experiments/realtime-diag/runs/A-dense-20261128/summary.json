@@ -1,0 +1,57 @@
+{
+  "protocol": "slrt-realtime-diag-v1",
+  "experiment_id": "A-dense-windows",
+  "input_identity": "e9d578e9b0343b6e6dd75eec27b019da328f758159c4990f689a2650c6a11e83:682ab84a818da69f182c6c34a35849fe59fc54f95203cf38efe35102a69b8817:415529f6d648d24f2b55b591f610c3f1788ea22b29c608fc4090f2aeba5e117d",
+  "input_protocol": "slrt-rgb320-crop270-hm170-sigma8 window16 stride1 vote1 soft_blank0.25 pose512-ref-rtmpose-detect5 geometry:center-square jpeg:90",
+  "windows": 118,
+  "repeats": [
+    {
+      "repeat": 1,
+      "windows": 118,
+      "events": 14,
+      "gloss_sequence": [
+        "这",
+        "这",
+        "房子",
+        "房子"
+      ],
+      "quality_rejected_frames": 0,
+      "raw_blank_windows": 109,
+      "mean_raw_top_probability": 0.519662618637085,
+      "scores_sha256": "0ad321c007e242787855937896e4ad3c103a0fdbde02b96028911c18d6f09cd1",
+      "heads_present": true,
+      "created_at_utc": "2026-11-28T09:25:47+00:00"
+    },
+    {
+      "repeat": 2,
+      "windows": 118,
+      "events": 14,
+      "gloss_sequence": [
+        "这",
+        "这",
+        "房子",
+        "房子"
+      ],
+      "quality_rejected_frames": 0,
+      "raw_blank_windows": 109,
+      "mean_raw_top_probability": 0.519662618637085,
+      "scores_sha256": "0ad321c007e242787855937896e4ad3c103a0fdbde02b96028911c18d6f09cd1",
+      "heads_present": true,
+      "created_at_utc": "2026-11-28T09:25:50+00:00"
+    }
+  ],
+  "all_scores_bit_identical": true,
+  "max_score_difference": 0.0,
+  "effective_region": {
+    "reference_size": 512,
+    "rgb_margin_512": 40.0,
+    "heatmap_margin_512": 40.65882352941176,
+    "rgb_region_512": [
+      40.0,
+      472.0
+    ],
+    "side_512": 432.0
+  },
+  "score_scope": "Raw scores are uncalibrated class probabilities, not P(correct).",
+  "reference_used_in_model": false
+}

@@ -1,0 +1,1072 @@
+[
+  {
+    "index": 0,
+    "timestamp": 0.0,
+    "valid_pose": true,
+    "active": false,
+    "moving_run": 0,
+    "accumulated_frames": 0,
+    "utterance_id": 0,
+    "published_words": 0
+  },
+  {
+    "index": 1,
+    "timestamp": 0.057747663551401866,
+    "valid_pose": true,
+    "active": false,
+    "moving_run": 0,
+    "accumulated_frames": 0,
+    "utterance_id": 0,
+    "published_words": 0
+  },
+  {
+    "index": 2,
+    "timestamp": 0.11549532710280373,
+    "valid_pose": true,
+    "active": false,
+    "moving_run": 1,
+    "accumulated_frames": 0,
+    "utterance_id": 0,
+    "published_words": 0
+  },
+  {
+    "index": 3,
+    "timestamp": 0.17324299065420562,
+    "valid_pose": true,
+    "active": false,
+    "moving_run": 0,
+    "accumulated_frames": 0,
+    "utterance_id": 0,
+    "published_words": 0
+  },
+  {
+    "index": 4,
+    "timestamp": 0.23099065420560747,
+    "valid_pose": true,
+    "active": false,
+    "moving_run": 1,
+    "accumulated_frames": 0,
+    "utterance_id": 0,
+    "published_words": 0
+  },
+  {
+    "index": 5,
+    "timestamp": 0.28873831775700937,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 3,
+    "utterance_id": 0,
+    "published_words": 0
+  },
+  {
+    "index": 6,
+    "timestamp": 0.34648598130841124,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 4,
+    "utterance_id": 0,
+    "published_words": 0
+  },
+  {
+    "index": 7,
+    "timestamp": 0.40423364485981306,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 5,
+    "utterance_id": 0,
+    "published_words": 0
+  },
+  {
+    "index": 8,
+    "timestamp": 0.46198130841121493,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 6,
+    "utterance_id": 0,
+    "published_words": 0
+  },
+  {
+    "index": 9,
+    "timestamp": 0.5197289719626168,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 7,
+    "utterance_id": 0,
+    "published_words": 0
+  },
+  {
+    "index": 10,
+    "timestamp": 0.5774766355140187,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 8,
+    "utterance_id": 0,
+    "published_words": 0
+  },
+  {
+    "index": 11,
+    "timestamp": 0.6352242990654206,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 9,
+    "utterance_id": 0,
+    "published_words": 0
+  },
+  {
+    "index": 12,
+    "timestamp": 0.6929719626168225,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 10,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 13,
+    "timestamp": 0.7507196261682243,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 11,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 14,
+    "timestamp": 0.8084672897196261,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 12,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 15,
+    "timestamp": 0.866214953271028,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 13,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 16,
+    "timestamp": 0.9239626168224299,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 14,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 17,
+    "timestamp": 0.9817102803738318,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 15,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 18,
+    "timestamp": 1.0394579439252336,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 16,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 19,
+    "timestamp": 1.0972056074766354,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 17,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 20,
+    "timestamp": 1.1549532710280375,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 18,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 21,
+    "timestamp": 1.2127009345794393,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 19,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 22,
+    "timestamp": 1.270448598130841,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 20,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 23,
+    "timestamp": 1.328196261682243,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 21,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 24,
+    "timestamp": 1.385943925233645,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 22,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 25,
+    "timestamp": 1.4436915887850468,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 23,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 26,
+    "timestamp": 1.5014392523364486,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 24,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 27,
+    "timestamp": 1.5591869158878504,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 25,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 28,
+    "timestamp": 1.6169345794392522,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 26,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 29,
+    "timestamp": 1.6746822429906543,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 27,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 30,
+    "timestamp": 1.732429906542056,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 28,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 31,
+    "timestamp": 1.790177570093458,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 29,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 32,
+    "timestamp": 1.8479252336448597,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 30,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 33,
+    "timestamp": 1.9056728971962618,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 31,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 34,
+    "timestamp": 1.9634205607476636,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 32,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 35,
+    "timestamp": 2.0211682242990654,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 33,
+    "utterance_id": 0,
+    "published_words": 1
+  },
+  {
+    "index": 36,
+    "timestamp": 2.078915887850467,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 34,
+    "utterance_id": 0,
+    "published_words": 2
+  },
+  {
+    "index": 37,
+    "timestamp": 2.136663551401869,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 35,
+    "utterance_id": 0,
+    "published_words": 2
+  },
+  {
+    "index": 38,
+    "timestamp": 2.194411214953271,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 36,
+    "utterance_id": 0,
+    "published_words": 2
+  },
+  {
+    "index": 39,
+    "timestamp": 2.2521588785046727,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 37,
+    "utterance_id": 0,
+    "published_words": 2
+  },
+  {
+    "index": 40,
+    "timestamp": 2.309906542056075,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 38,
+    "utterance_id": 0,
+    "published_words": 2
+  },
+  {
+    "index": 41,
+    "timestamp": 2.3676542056074767,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 39,
+    "utterance_id": 0,
+    "published_words": 2
+  },
+  {
+    "index": 42,
+    "timestamp": 2.4254018691588786,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 40,
+    "utterance_id": 0,
+    "published_words": 2
+  },
+  {
+    "index": 43,
+    "timestamp": 2.4831495327102804,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 41,
+    "utterance_id": 0,
+    "published_words": 2
+  },
+  {
+    "index": 44,
+    "timestamp": 2.540897196261682,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 42,
+    "utterance_id": 0,
+    "published_words": 2
+  },
+  {
+    "index": 45,
+    "timestamp": 2.598644859813084,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 43,
+    "utterance_id": 0,
+    "published_words": 2
+  },
+  {
+    "index": 46,
+    "timestamp": 2.656392523364486,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 44,
+    "utterance_id": 0,
+    "published_words": 2
+  },
+  {
+    "index": 47,
+    "timestamp": 2.7141401869158877,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 45,
+    "utterance_id": 0,
+    "published_words": 2
+  },
+  {
+    "index": 48,
+    "timestamp": 2.77188785046729,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 46,
+    "utterance_id": 0,
+    "published_words": 2
+  },
+  {
+    "index": 49,
+    "timestamp": 2.8296355140186917,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 47,
+    "utterance_id": 0,
+    "published_words": 2
+  },
+  {
+    "index": 50,
+    "timestamp": 2.8873831775700936,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 48,
+    "utterance_id": 0,
+    "published_words": 2
+  },
+  {
+    "index": 51,
+    "timestamp": 2.9451308411214954,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 49,
+    "utterance_id": 0,
+    "published_words": 2
+  },
+  {
+    "index": 52,
+    "timestamp": 3.002878504672897,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 50,
+    "utterance_id": 0,
+    "published_words": 3
+  },
+  {
+    "index": 53,
+    "timestamp": 3.060626168224299,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 51,
+    "utterance_id": 0,
+    "published_words": 3
+  },
+  {
+    "index": 54,
+    "timestamp": 3.118373831775701,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 52,
+    "utterance_id": 0,
+    "published_words": 3
+  },
+  {
+    "index": 55,
+    "timestamp": 3.1761214953271026,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 53,
+    "utterance_id": 0,
+    "published_words": 3
+  },
+  {
+    "index": 56,
+    "timestamp": 3.2338691588785045,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 54,
+    "utterance_id": 0,
+    "published_words": 3
+  },
+  {
+    "index": 57,
+    "timestamp": 3.2916168224299067,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 55,
+    "utterance_id": 0,
+    "published_words": 3
+  },
+  {
+    "index": 58,
+    "timestamp": 3.3493644859813085,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 56,
+    "utterance_id": 0,
+    "published_words": 3
+  },
+  {
+    "index": 59,
+    "timestamp": 3.4071121495327104,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 57,
+    "utterance_id": 0,
+    "published_words": 3
+  },
+  {
+    "index": 60,
+    "timestamp": 3.464859813084112,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 58,
+    "utterance_id": 0,
+    "published_words": 3
+  },
+  {
+    "index": 61,
+    "timestamp": 3.522607476635514,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 59,
+    "utterance_id": 0,
+    "published_words": 3
+  },
+  {
+    "index": 62,
+    "timestamp": 3.580355140186916,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 60,
+    "utterance_id": 0,
+    "published_words": 3
+  },
+  {
+    "index": 63,
+    "timestamp": 3.6381028037383176,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 61,
+    "utterance_id": 0,
+    "published_words": 3
+  },
+  {
+    "index": 64,
+    "timestamp": 3.6958504672897194,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 62,
+    "utterance_id": 0,
+    "published_words": 3
+  },
+  {
+    "index": 65,
+    "timestamp": 3.7535981308411213,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 63,
+    "utterance_id": 0,
+    "published_words": 3
+  },
+  {
+    "index": 66,
+    "timestamp": 3.8113457943925235,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 64,
+    "utterance_id": 0,
+    "published_words": 3
+  },
+  {
+    "index": 67,
+    "timestamp": 3.8690934579439253,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 65,
+    "utterance_id": 0,
+    "published_words": 3
+  },
+  {
+    "index": 68,
+    "timestamp": 3.926841121495327,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 66,
+    "utterance_id": 0,
+    "published_words": 4
+  },
+  {
+    "index": 69,
+    "timestamp": 3.984588785046729,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 67,
+    "utterance_id": 0,
+    "published_words": 4
+  },
+  {
+    "index": 70,
+    "timestamp": 4.042336448598131,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 68,
+    "utterance_id": 0,
+    "published_words": 4
+  },
+  {
+    "index": 71,
+    "timestamp": 4.100084112149533,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 69,
+    "utterance_id": 0,
+    "published_words": 4
+  },
+  {
+    "index": 72,
+    "timestamp": 4.157831775700934,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 70,
+    "utterance_id": 0,
+    "published_words": 4
+  },
+  {
+    "index": 73,
+    "timestamp": 4.215579439252337,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 71,
+    "utterance_id": 0,
+    "published_words": 4
+  },
+  {
+    "index": 74,
+    "timestamp": 4.273327102803738,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 72,
+    "utterance_id": 0,
+    "published_words": 4
+  },
+  {
+    "index": 75,
+    "timestamp": 4.33107476635514,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 73,
+    "utterance_id": 0,
+    "published_words": 4
+  },
+  {
+    "index": 76,
+    "timestamp": 4.388822429906542,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 74,
+    "utterance_id": 0,
+    "published_words": 4
+  },
+  {
+    "index": 77,
+    "timestamp": 4.446570093457944,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 75,
+    "utterance_id": 0,
+    "published_words": 4
+  },
+  {
+    "index": 78,
+    "timestamp": 4.504317757009345,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 76,
+    "utterance_id": 0,
+    "published_words": 4
+  },
+  {
+    "index": 79,
+    "timestamp": 4.562065420560748,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 77,
+    "utterance_id": 0,
+    "published_words": 4
+  },
+  {
+    "index": 80,
+    "timestamp": 4.61981308411215,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 78,
+    "utterance_id": 0,
+    "published_words": 4
+  },
+  {
+    "index": 81,
+    "timestamp": 4.677560747663551,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 79,
+    "utterance_id": 0,
+    "published_words": 4
+  },
+  {
+    "index": 82,
+    "timestamp": 4.7353084112149535,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 80,
+    "utterance_id": 0,
+    "published_words": 4
+  },
+  {
+    "index": 83,
+    "timestamp": 4.793056074766355,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 81,
+    "utterance_id": 0,
+    "published_words": 4
+  },
+  {
+    "index": 84,
+    "timestamp": 4.850803738317757,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 82,
+    "utterance_id": 0,
+    "published_words": 5
+  },
+  {
+    "index": 85,
+    "timestamp": 4.9085514018691585,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 83,
+    "utterance_id": 0,
+    "published_words": 5
+  },
+  {
+    "index": 86,
+    "timestamp": 4.966299065420561,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 84,
+    "utterance_id": 0,
+    "published_words": 5
+  },
+  {
+    "index": 87,
+    "timestamp": 5.024046728971963,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 85,
+    "utterance_id": 0,
+    "published_words": 5
+  },
+  {
+    "index": 88,
+    "timestamp": 5.081794392523364,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 86,
+    "utterance_id": 0,
+    "published_words": 5
+  },
+  {
+    "index": 89,
+    "timestamp": 5.139542056074767,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 87,
+    "utterance_id": 0,
+    "published_words": 5
+  },
+  {
+    "index": 90,
+    "timestamp": 5.197289719626168,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 88,
+    "utterance_id": 0,
+    "published_words": 5
+  },
+  {
+    "index": 91,
+    "timestamp": 5.25503738317757,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 89,
+    "utterance_id": 0,
+    "published_words": 5
+  },
+  {
+    "index": 92,
+    "timestamp": 5.312785046728972,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 90,
+    "utterance_id": 0,
+    "published_words": 6
+  },
+  {
+    "index": 93,
+    "timestamp": 5.370532710280374,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 91,
+    "utterance_id": 0,
+    "published_words": 6
+  },
+  {
+    "index": 94,
+    "timestamp": 5.428280373831775,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 92,
+    "utterance_id": 0,
+    "published_words": 6
+  },
+  {
+    "index": 95,
+    "timestamp": 5.486028037383178,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 93,
+    "utterance_id": 0,
+    "published_words": 6
+  },
+  {
+    "index": 96,
+    "timestamp": 5.54377570093458,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 94,
+    "utterance_id": 0,
+    "published_words": 6
+  },
+  {
+    "index": 97,
+    "timestamp": 5.601523364485981,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 95,
+    "utterance_id": 0,
+    "published_words": 6
+  },
+  {
+    "index": 98,
+    "timestamp": 5.6592710280373835,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 96,
+    "utterance_id": 0,
+    "published_words": 6
+  },
+  {
+    "index": 99,
+    "timestamp": 5.717018691588785,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 97,
+    "utterance_id": 0,
+    "published_words": 6
+  },
+  {
+    "index": 100,
+    "timestamp": 5.774766355140187,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 98,
+    "utterance_id": 0,
+    "published_words": 6
+  },
+  {
+    "index": 101,
+    "timestamp": 5.8325140186915885,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 99,
+    "utterance_id": 0,
+    "published_words": 6
+  },
+  {
+    "index": 102,
+    "timestamp": 5.890261682242991,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 100,
+    "utterance_id": 0,
+    "published_words": 6
+  },
+  {
+    "index": 103,
+    "timestamp": 5.948009345794392,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 101,
+    "utterance_id": 0,
+    "published_words": 6
+  },
+  {
+    "index": 104,
+    "timestamp": 6.005757009345794,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 102,
+    "utterance_id": 0,
+    "published_words": 7
+  },
+  {
+    "index": 105,
+    "timestamp": 6.063504672897197,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 103,
+    "utterance_id": 0,
+    "published_words": 7
+  },
+  {
+    "index": 106,
+    "timestamp": 6.121252336448598,
+    "valid_pose": true,
+    "active": true,
+    "moving_run": 2,
+    "accumulated_frames": 104,
+    "utterance_id": 0,
+    "published_words": 7
+  }
+]

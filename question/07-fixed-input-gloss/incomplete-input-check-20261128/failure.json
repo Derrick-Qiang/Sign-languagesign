@@ -1,0 +1,7 @@
+{
+  "status": "incomplete_video_decode",
+  "video": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/question/07-fixed-input-gloss/input/d1d9967ab7539896309f0dd302b9bf2b.mp4.partial",
+  "declared_frames": 118,
+  "decoded_frames": 49,
+  "model_inference_executed": false
+}

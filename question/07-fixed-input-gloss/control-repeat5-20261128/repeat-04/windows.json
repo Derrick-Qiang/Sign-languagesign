@@ -1,0 +1,2675 @@
+[
+  {
+    "segment_id": 0,
+    "anchor_frame": 0,
+    "anchor_time": 0.0,
+    "available_time": 0.46198130841121493,
+    "source_frame_indices": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "left_edge_repeats": 7,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 25,
+    "top_probability": 0.4208201766014099,
+    "preprocess_ms": 17.08930591121316,
+    "inference_ms": 17.801787005737424,
+    "window_total_ms": 34.97547097504139,
+    "input_hashes": {
+      "frames": "247064f84203f9dde704bbca06afbd79e73345d7a515e4fbf6896925397f36d6",
+      "poses": "598aac648fe04486a606fc8f611dde66960e8aeae62a1c22ac2f8d1c73eecc24"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "今天",
+        "probability": 0.4208201766014099
+      },
+      {
+        "gloss": "<blank>",
+        "probability": 0.11971648782491684
+      },
+      {
+        "gloss": "他",
+        "probability": 0.007553208619356155
+      },
+      {
+        "gloss": "有",
+        "probability": 0.004623704589903355
+      },
+      {
+        "gloss": "这",
+        "probability": 0.003241352504119277
+      },
+      {
+        "gloss": "今",
+        "probability": 0.0031625048723071814
+      },
+      {
+        "gloss": "什么",
+        "probability": 0.0028030178509652615
+      },
+      {
+        "gloss": "让",
+        "probability": 0.0025916104204952717
+      },
+      {
+        "gloss": "可以",
+        "probability": 0.002269818214699626
+      },
+      {
+        "gloss": "请",
+        "probability": 0.002202360425144434
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.0016034501604735851,
+        "rank": 12
+      },
+      "房子": {
+        "probability": 0.0001332215324509889,
+        "rank": 1891
+      },
+      "人": {
+        "probability": 0.0008510230109095573,
+        "rank": 19
+      },
+      "多少": {
+        "probability": 0.0005955802625976503,
+        "rank": 37
+      }
+    },
+    "blank_probability": 0.11971648782491684
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 4,
+    "anchor_time": 0.23099065420560747,
+    "available_time": 0.6929719626168225,
+    "source_frame_indices": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "left_edge_repeats": 3,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 25,
+    "top_probability": 0.41521120071411133,
+    "preprocess_ms": 9.07790008932352,
+    "inference_ms": 17.271193908527493,
+    "window_total_ms": 26.426080148667097,
+    "input_hashes": {
+      "frames": "f45dda1f71536ba10fd4b75cafa0ceaa3e0c1d1a5cc710a89021e8de205463c8",
+      "poses": "db467bbea488b7ef89eb46b6ff92ee2926e4c012eb6e4f343d3e2ca20f4d307b"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "今天",
+        "probability": 0.41521120071411133
+      },
+      {
+        "gloss": "<blank>",
+        "probability": 0.13765272498130798
+      },
+      {
+        "gloss": "他",
+        "probability": 0.015173066407442093
+      },
+      {
+        "gloss": "有",
+        "probability": 0.008023674599826336
+      },
+      {
+        "gloss": "你",
+        "probability": 0.0077338432893157005
+      },
+      {
+        "gloss": "让",
+        "probability": 0.005822060164064169
+      },
+      {
+        "gloss": "这",
+        "probability": 0.0046058399602770805
+      },
+      {
+        "gloss": "开始",
+        "probability": 0.004090359900146723
+      },
+      {
+        "gloss": "什么",
+        "probability": 0.0034554689191281796
+      },
+      {
+        "gloss": "我",
+        "probability": 0.003166432958096266
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.0077338432893157005,
+        "rank": 5
+      },
+      "房子": {
+        "probability": 0.00022249852190725505,
+        "rank": 385
+      },
+      "人": {
+        "probability": 0.0022933022119104862,
+        "rank": 18
+      },
+      "多少": {
+        "probability": 0.0004266331670805812,
+        "rank": 102
+      }
+    },
+    "blank_probability": 0.13765272498130798
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 8,
+    "anchor_time": 0.46198130841121493,
+    "available_time": 0.9239626168224299,
+    "source_frame_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 0,
+    "top_probability": 0.2566940188407898,
+    "preprocess_ms": 8.925928035750985,
+    "inference_ms": 16.828775173053145,
+    "window_total_ms": 25.828871177509427,
+    "input_hashes": {
+      "frames": "c08138f14809a56f63d6409a79d71b1576b38bc5838410797342cbdea588dae9",
+      "poses": "715ca34f01623d1c5f3e5898e6a0480fc88ab1997c840cea1f414ddc6ef76b65"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "<blank>",
+        "probability": 0.2566940188407898
+      },
+      {
+        "gloss": "中",
+        "probability": 0.10764648765325546
+      },
+      {
+        "gloss": "你",
+        "probability": 0.05521135777235031
+      },
+      {
+        "gloss": "我",
+        "probability": 0.046188853681087494
+      },
+      {
+        "gloss": "他",
+        "probability": 0.026945888996124268
+      },
+      {
+        "gloss": "有",
+        "probability": 0.010138995945453644
+      },
+      {
+        "gloss": "看",
+        "probability": 0.00907704047858715
+      },
+      {
+        "gloss": "我们",
+        "probability": 0.007766753435134888
+      },
+      {
+        "gloss": "上",
+        "probability": 0.007654145359992981
+      },
+      {
+        "gloss": "说",
+        "probability": 0.006873288657516241
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.05521135777235031,
+        "rank": 3
+      },
+      "房子": {
+        "probability": 0.00036167955840937793,
+        "rank": 207
+      },
+      "人": {
+        "probability": 0.0031317451503127813,
+        "rank": 17
+      },
+      "多少": {
+        "probability": 0.00017685772036202252,
+        "rank": 873
+      }
+    },
+    "blank_probability": 0.2566940188407898
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 12,
+    "anchor_time": 0.6929719626168225,
+    "available_time": 1.1549532710280375,
+    "source_frame_indices": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 215,
+    "top_probability": 0.13372902572155,
+    "preprocess_ms": 9.046739200130105,
+    "inference_ms": 16.63101790472865,
+    "window_total_ms": 25.75094997882843,
+    "input_hashes": {
+      "frames": "ab23d64fc4f0e03c8208ade286b4887c5d88ddbd7ea56ce469dce2bf0dc252c6",
+      "poses": "19990c71eaa25c59b705490cb397e97a525701a0e4675906eb17eeb14c058767"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "中",
+        "probability": 0.13372902572155
+      },
+      {
+        "gloss": "中文",
+        "probability": 0.04751773178577423
+      },
+      {
+        "gloss": "认为",
+        "probability": 0.04384678229689598
+      },
+      {
+        "gloss": "妈妈",
+        "probability": 0.037435419857501984
+      },
+      {
+        "gloss": "中午",
+        "probability": 0.03129925951361656
+      },
+      {
+        "gloss": "保密",
+        "probability": 0.02419566921889782
+      },
+      {
+        "gloss": "秘密",
+        "probability": 0.02011524885892868
+      },
+      {
+        "gloss": "下午",
+        "probability": 0.020021487027406693
+      },
+      {
+        "gloss": "如果",
+        "probability": 0.01952965557575226
+      },
+      {
+        "gloss": "<blank>",
+        "probability": 0.016421250998973846
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.004372748546302319,
+        "rank": 22
+      },
+      "房子": {
+        "probability": 0.00018335110507905483,
+        "rank": 1143
+      },
+      "人": {
+        "probability": 0.0005610546795651317,
+        "rank": 137
+      },
+      "多少": {
+        "probability": 0.00015602339408360422,
+        "rank": 1360
+      }
+    },
+    "blank_probability": 0.016421250998973846
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 16,
+    "anchor_time": 0.9239626168224299,
+    "available_time": 1.385943925233645,
+    "source_frame_indices": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 719,
+    "top_probability": 0.5805113315582275,
+    "preprocess_ms": 9.087097132578492,
+    "inference_ms": 16.871213912963867,
+    "window_total_ms": 26.030977023765445,
+    "input_hashes": {
+      "frames": "26bfce72ace2fa5486866217b11a4cf0c268030527f5ea90a95172da3ea5a4d9",
+      "poses": "f79e7459dbfe858c3bafb7187a400212a72eedaa22eb3d99ad4a37b559f33048"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "文",
+        "probability": 0.5805113315582275
+      },
+      {
+        "gloss": "论文",
+        "probability": 0.02185777947306633
+      },
+      {
+        "gloss": "像",
+        "probability": 0.014311048202216625
+      },
+      {
+        "gloss": "<blank>",
+        "probability": 0.007833531126379967
+      },
+      {
+        "gloss": "文化",
+        "probability": 0.00698090111836791
+      },
+      {
+        "gloss": "是",
+        "probability": 0.006716549396514893
+      },
+      {
+        "gloss": "文件",
+        "probability": 0.00404133927077055
+      },
+      {
+        "gloss": "错",
+        "probability": 0.0038659973070025444
+      },
+      {
+        "gloss": "中文",
+        "probability": 0.0036196685396134853
+      },
+      {
+        "gloss": "认为",
+        "probability": 0.0033080526627600193
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.00019367451022844762,
+        "rank": 465
+      },
+      "房子": {
+        "probability": 0.00021557931904681027,
+        "rank": 372
+      },
+      "人": {
+        "probability": 0.0007466312381438911,
+        "rank": 45
+      },
+      "多少": {
+        "probability": 4.2836079956032336e-05,
+        "rank": 1931
+      }
+    },
+    "blank_probability": 0.007833531126379967
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 20,
+    "anchor_time": 1.1549532710280375,
+    "available_time": 1.6169345794392522,
+    "source_frame_indices": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 0,
+    "top_probability": 0.4169641137123108,
+    "preprocess_ms": 8.900068001821637,
+    "inference_ms": 16.702478053048253,
+    "window_total_ms": 25.675735902041197,
+    "input_hashes": {
+      "frames": "5bded1e116f187dbe27b77cb6b31858811c5a8115ec90b9ab045b61f55143cf7",
+      "poses": "117236e26360a8354e4afc53c855c5a936a663a97878d9346858efb5781017d2"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "<blank>",
+        "probability": 0.4169641137123108
+      },
+      {
+        "gloss": "是",
+        "probability": 0.08154498040676117
+      },
+      {
+        "gloss": "文",
+        "probability": 0.07785427570343018
+      },
+      {
+        "gloss": "论文",
+        "probability": 0.025062579661607742
+      },
+      {
+        "gloss": "他",
+        "probability": 0.010335613042116165
+      },
+      {
+        "gloss": "领导",
+        "probability": 0.003850738052278757
+      },
+      {
+        "gloss": "错误",
+        "probability": 0.0031471659895032644
+      },
+      {
+        "gloss": "文化",
+        "probability": 0.0030562281608581543
+      },
+      {
+        "gloss": "1",
+        "probability": 0.002596501959487796
+      },
+      {
+        "gloss": "发现",
+        "probability": 0.002367573557421565
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.0015792347257956862,
+        "rank": 17
+      },
+      "房子": {
+        "probability": 0.0005546368192881346,
+        "rank": 68
+      },
+      "人": {
+        "probability": 0.002007120056077838,
+        "rank": 14
+      },
+      "多少": {
+        "probability": 0.00014113834185991436,
+        "rank": 1101
+      }
+    },
+    "blank_probability": 0.4169641137123108
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 24,
+    "anchor_time": 1.385943925233645,
+    "available_time": 1.8479252336448597,
+    "source_frame_indices": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 995,
+    "top_probability": 0.7243983149528503,
+    "preprocess_ms": 8.95671802572906,
+    "inference_ms": 16.581623116508126,
+    "window_total_ms": 25.610611075535417,
+    "input_hashes": {
+      "frames": "de3bb57833e0670e4c755d5b5d6aec74c485368f9d29887e2e5c6754b3273db7",
+      "poses": "0853bd0dfd893a832de98d8d0ce768338e98e74509e3afaab4d1d7c940f78999"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "视频",
+        "probability": 0.7243983149528503
+      },
+      {
+        "gloss": "<blank>",
+        "probability": 0.04665724188089371
+      },
+      {
+        "gloss": "金融",
+        "probability": 0.014079783111810684
+      },
+      {
+        "gloss": "8",
+        "probability": 0.008543165400624275
+      },
+      {
+        "gloss": "临时",
+        "probability": 0.006977404933422804
+      },
+      {
+        "gloss": "发",
+        "probability": 0.005490005016326904
+      },
+      {
+        "gloss": "设计",
+        "probability": 0.005379488226026297
+      },
+      {
+        "gloss": "表",
+        "probability": 0.005093156360089779
+      },
+      {
+        "gloss": "点",
+        "probability": 0.004481325391680002
+      },
+      {
+        "gloss": "舍不得",
+        "probability": 0.0034842658787965775
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 8.782905933912843e-05,
+        "rank": 465
+      },
+      "房子": {
+        "probability": 1.0205915259575704e-06,
+        "rank": 1999
+      },
+      "人": {
+        "probability": 4.933252739647287e-07,
+        "rank": 2001
+      },
+      "多少": {
+        "probability": 0.0005948168691247702,
+        "rank": 43
+      }
+    },
+    "blank_probability": 0.04665724188089371
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 28,
+    "anchor_time": 1.6169345794392522,
+    "available_time": 2.078915887850467,
+    "source_frame_indices": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 995,
+    "top_probability": 0.8666397333145142,
+    "preprocess_ms": 8.873743005096912,
+    "inference_ms": 16.527209896594286,
+    "window_total_ms": 25.472164852544665,
+    "input_hashes": {
+      "frames": "dd7f2c9c1894d0ffd43951c2c27787e7c1f4a4f64e5719b56ac7da758feab973",
+      "poses": "3269a29bb7d531d4a022b4df20c8d8f9ec07c7fad4e6ebf09c1e6597abfc570f"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "视频",
+        "probability": 0.8666397333145142
+      },
+      {
+        "gloss": "<blank>",
+        "probability": 0.01874709129333496
+      },
+      {
+        "gloss": "金融",
+        "probability": 0.005986897274851799
+      },
+      {
+        "gloss": "社会",
+        "probability": 0.0036106787156313658
+      },
+      {
+        "gloss": "临时",
+        "probability": 0.003355561289936304
+      },
+      {
+        "gloss": "设计",
+        "probability": 0.0027009218465536833
+      },
+      {
+        "gloss": "表",
+        "probability": 0.0025479865726083517
+      },
+      {
+        "gloss": "舍不得",
+        "probability": 0.00226413831114769
+      },
+      {
+        "gloss": "导航",
+        "probability": 0.0021520715672522783
+      },
+      {
+        "gloss": "发",
+        "probability": 0.0017136757960543036
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 1.0472716894582845e-05,
+        "rank": 1742
+      },
+      "房子": {
+        "probability": 4.641474333766382e-07,
+        "rank": 1996
+      },
+      "人": {
+        "probability": 2.5320678886942005e-08,
+        "rank": 2001
+      },
+      "多少": {
+        "probability": 0.00010207340528722852,
+        "rank": 146
+      }
+    },
+    "blank_probability": 0.01874709129333496
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 32,
+    "anchor_time": 1.8479252336448597,
+    "available_time": 2.309906542056075,
+    "source_frame_indices": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 0,
+    "top_probability": 0.7362338900566101,
+    "preprocess_ms": 8.8727418333292,
+    "inference_ms": 16.59240503795445,
+    "window_total_ms": 25.54434002377093,
+    "input_hashes": {
+      "frames": "867db9d7e8ed1e31f858e45488d858eaf5790046a95dd07b312fb80079ff4f61",
+      "poses": "0232728c639701ec2fbaff11df47dd53a49c4c2a75cd4202fd033a06451d2cd0"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "<blank>",
+        "probability": 0.7362338900566101
+      },
+      {
+        "gloss": "视频",
+        "probability": 0.04463280364871025
+      },
+      {
+        "gloss": "临时",
+        "probability": 0.0031355079263448715
+      },
+      {
+        "gloss": "表",
+        "probability": 0.002738802693784237
+      },
+      {
+        "gloss": "社会",
+        "probability": 0.002650524489581585
+      },
+      {
+        "gloss": "金融",
+        "probability": 0.0021691233851015568
+      },
+      {
+        "gloss": "点",
+        "probability": 0.002082373946905136
+      },
+      {
+        "gloss": "车站",
+        "probability": 0.001595559879206121
+      },
+      {
+        "gloss": "导航",
+        "probability": 0.0015043886378407478
+      },
+      {
+        "gloss": "设计",
+        "probability": 0.0013853805139660835
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.00031547402613796294,
+        "rank": 61
+      },
+      "房子": {
+        "probability": 7.589073902636301e-06,
+        "rank": 1997
+      },
+      "人": {
+        "probability": 2.4405597287113778e-05,
+        "rank": 1952
+      },
+      "多少": {
+        "probability": 0.0004956315970048308,
+        "rank": 28
+      }
+    },
+    "blank_probability": 0.7362338900566101
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 36,
+    "anchor_time": 2.078915887850467,
+    "available_time": 2.540897196261682,
+    "source_frame_indices": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 0,
+    "top_probability": 0.5603533387184143,
+    "preprocess_ms": 8.95923306234181,
+    "inference_ms": 16.52212394401431,
+    "window_total_ms": 25.553475134074688,
+    "input_hashes": {
+      "frames": "25e18151f40be88435fd78e7077cc75047fe368432272adb4564e310cf5db6fb",
+      "poses": "89b24c197d23ceaabeab61892495d147521dbefe737f5277de4d7bd1bc73c82e"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "<blank>",
+        "probability": 0.5603533387184143
+      },
+      {
+        "gloss": "一般",
+        "probability": 0.0652381032705307
+      },
+      {
+        "gloss": "你",
+        "probability": 0.025471864268183708
+      },
+      {
+        "gloss": "说",
+        "probability": 0.007935548201203346
+      },
+      {
+        "gloss": "准备",
+        "probability": 0.004590881988406181
+      },
+      {
+        "gloss": "合肥",
+        "probability": 0.0037435395643115044
+      },
+      {
+        "gloss": "天气",
+        "probability": 0.003091620048508048
+      },
+      {
+        "gloss": "平时",
+        "probability": 0.0028746426105499268
+      },
+      {
+        "gloss": "外",
+        "probability": 0.002748859580606222
+      },
+      {
+        "gloss": "人",
+        "probability": 0.0023252691607922316
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.025471864268183708,
+        "rank": 3
+      },
+      "房子": {
+        "probability": 9.510845848126337e-05,
+        "rank": 1561
+      },
+      "人": {
+        "probability": 0.0023252691607922316,
+        "rank": 10
+      },
+      "多少": {
+        "probability": 0.0003754979697987437,
+        "rank": 102
+      }
+    },
+    "blank_probability": 0.5603533387184143
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 40,
+    "anchor_time": 2.309906542056075,
+    "available_time": 2.77188785046729,
+    "source_frame_indices": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 200,
+    "top_probability": 0.7503256797790527,
+    "preprocess_ms": 8.966778870671988,
+    "inference_ms": 16.855108086019754,
+    "window_total_ms": 25.897213025018573,
+    "input_hashes": {
+      "frames": "ea64d6f32e7e7688eeee439da0262801851a7d85ecbb009612538dca7bcbe017",
+      "poses": "7c68fe4db02bd6270184b2a72c5da70e91907bd4bd58132278c64680c20f74de"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "一般",
+        "probability": 0.7503256797790527
+      },
+      {
+        "gloss": "平时",
+        "probability": 0.0180010125041008
+      },
+      {
+        "gloss": "平静",
+        "probability": 0.013828055933117867
+      },
+      {
+        "gloss": "平",
+        "probability": 0.008946667425334454
+      },
+      {
+        "gloss": "公平",
+        "probability": 0.008064962923526764
+      },
+      {
+        "gloss": "和平",
+        "probability": 0.0065719857811927795
+      },
+      {
+        "gloss": "地方",
+        "probability": 0.0037818008568137884
+      },
+      {
+        "gloss": "市场",
+        "probability": 0.0031509180553257465
+      },
+      {
+        "gloss": "带",
+        "probability": 0.0029168035835027695
+      },
+      {
+        "gloss": "资格",
+        "probability": 0.0024551465176045895
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 6.788594328099862e-05,
+        "rank": 831
+      },
+      "房子": {
+        "probability": 7.089922291925177e-06,
+        "rank": 1976
+      },
+      "人": {
+        "probability": 0.00013709490303881466,
+        "rank": 241
+      },
+      "多少": {
+        "probability": 0.00014690532407257706,
+        "rank": 211
+      }
+    },
+    "blank_probability": 0.0015634794253855944
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 44,
+    "anchor_time": 2.540897196261682,
+    "available_time": 3.002878504672897,
+    "source_frame_indices": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 200,
+    "top_probability": 0.7502550482749939,
+    "preprocess_ms": 9.107994846999645,
+    "inference_ms": 16.702037071809173,
+    "window_total_ms": 25.884290924295783,
+    "input_hashes": {
+      "frames": "b117505fdabf5771c99559a6da4014336de1c09e5f7b87a11c02a5429bc97b5c",
+      "poses": "2cbf213b15a75553f6d60d10c67c5718a2fe61612b3036513ac0b60c7f9e40f1"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "一般",
+        "probability": 0.7502550482749939
+      },
+      {
+        "gloss": "<blank>",
+        "probability": 0.030981585383415222
+      },
+      {
+        "gloss": "平静",
+        "probability": 0.008911922574043274
+      },
+      {
+        "gloss": "平时",
+        "probability": 0.008358283899724483
+      },
+      {
+        "gloss": "平",
+        "probability": 0.0065306201577186584
+      },
+      {
+        "gloss": "处理",
+        "probability": 0.005812165793031454
+      },
+      {
+        "gloss": "公平",
+        "probability": 0.00422038696706295
+      },
+      {
+        "gloss": "和平",
+        "probability": 0.004037739709019661
+      },
+      {
+        "gloss": "地方",
+        "probability": 0.0031749666668474674
+      },
+      {
+        "gloss": "孩子",
+        "probability": 0.0031575430184602737
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 1.869141669885721e-05,
+        "rank": 1897
+      },
+      "房子": {
+        "probability": 1.9997272829641588e-05,
+        "rank": 1877
+      },
+      "人": {
+        "probability": 0.00047380346222780645,
+        "rank": 40
+      },
+      "多少": {
+        "probability": 6.873381789773703e-05,
+        "rank": 833
+      }
+    },
+    "blank_probability": 0.030981585383415222
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 48,
+    "anchor_time": 2.77188785046729,
+    "available_time": 3.2338691588785045,
+    "source_frame_indices": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 0,
+    "top_probability": 0.6139081716537476,
+    "preprocess_ms": 8.915090933442116,
+    "inference_ms": 16.68456895276904,
+    "window_total_ms": 25.675036944448948,
+    "input_hashes": {
+      "frames": "e98fd6b51e3845ad97768931544032bbc87855983e1ffbf76a809399902f238d",
+      "poses": "499251030af83af9e72a240dca8a70c90216ef79910f8f8e82f791d19d9e6a94"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "<blank>",
+        "probability": 0.6139081716537476
+      },
+      {
+        "gloss": "一般",
+        "probability": 0.11521193385124207
+      },
+      {
+        "gloss": "平时",
+        "probability": 0.006418121047317982
+      },
+      {
+        "gloss": "准备",
+        "probability": 0.006371499504894018
+      },
+      {
+        "gloss": "人",
+        "probability": 0.005937357433140278
+      },
+      {
+        "gloss": "处理",
+        "probability": 0.00392431765794754
+      },
+      {
+        "gloss": "平静",
+        "probability": 0.0037846704944968224
+      },
+      {
+        "gloss": "孩子",
+        "probability": 0.0028369310311973095
+      },
+      {
+        "gloss": "地方",
+        "probability": 0.002719121752306819
+      },
+      {
+        "gloss": "平",
+        "probability": 0.002542001660913229
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.0001753529504640028,
+        "rank": 232
+      },
+      "房子": {
+        "probability": 0.0001510906731709838,
+        "rank": 313
+      },
+      "人": {
+        "probability": 0.005937357433140278,
+        "rank": 5
+      },
+      "多少": {
+        "probability": 0.00015107594663277268,
+        "rank": 314
+      }
+    },
+    "blank_probability": 0.6139081716537476
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 52,
+    "anchor_time": 3.002878504672897,
+    "available_time": 3.464859813084112,
+    "source_frame_indices": [
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 0,
+    "top_probability": 0.7155622839927673,
+    "preprocess_ms": 8.935112971812487,
+    "inference_ms": 17.063858918845654,
+    "window_total_ms": 26.070205960422754,
+    "input_hashes": {
+      "frames": "c1372789be1776ea718a1708e75f85f1112ceb883bc5d520323d00e500ee7833",
+      "poses": "818481b9389686bf4d46bfbfa6d5569bd3415d430c5be7d51cb2ed4190bdd8d5"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "<blank>",
+        "probability": 0.7155622839927673
+      },
+      {
+        "gloss": "全部",
+        "probability": 0.013478483073413372
+      },
+      {
+        "gloss": "通宵",
+        "probability": 0.0035810868721455336
+      },
+      {
+        "gloss": "等",
+        "probability": 0.0027629081159830093
+      },
+      {
+        "gloss": "我",
+        "probability": 0.0023578726686537266
+      },
+      {
+        "gloss": "同学",
+        "probability": 0.001525527099147439
+      },
+      {
+        "gloss": "天气",
+        "probability": 0.0014124958543106914
+      },
+      {
+        "gloss": "绷带",
+        "probability": 0.0011398021597415209
+      },
+      {
+        "gloss": "人",
+        "probability": 0.001065392978489399
+      },
+      {
+        "gloss": "说",
+        "probability": 0.0008526527672074735
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.0002590083749964833,
+        "rank": 108
+      },
+      "房子": {
+        "probability": 0.0006823501316830516,
+        "rank": 13
+      },
+      "人": {
+        "probability": 0.001065392978489399,
+        "rank": 9
+      },
+      "多少": {
+        "probability": 3.0585484637413174e-05,
+        "rank": 1996
+      }
+    },
+    "blank_probability": 0.7155622839927673
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 56,
+    "anchor_time": 3.2338691588785045,
+    "available_time": 3.6958504672897194,
+    "source_frame_indices": [
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 34,
+    "top_probability": 0.6739689707756042,
+    "preprocess_ms": 8.940936997532845,
+    "inference_ms": 16.67728996835649,
+    "window_total_ms": 25.690135080367327,
+    "input_hashes": {
+      "frames": "098cd96dc94b157a73e3148896091bba8fbd38efd046176e33fed1485cf18bbf",
+      "poses": "cdddac681d731d1c9719550815797c8e955d597f51c10a5a6f19a815035ac4ad"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "全部",
+        "probability": 0.6739689707756042
+      },
+      {
+        "gloss": "<blank>",
+        "probability": 0.073687344789505
+      },
+      {
+        "gloss": "一起",
+        "probability": 0.007316266652196646
+      },
+      {
+        "gloss": "全国",
+        "probability": 0.0021540445741266012
+      },
+      {
+        "gloss": "人",
+        "probability": 0.001636362518183887
+      },
+      {
+        "gloss": "桌子",
+        "probability": 0.001585297635756433
+      },
+      {
+        "gloss": "有",
+        "probability": 0.001395238796249032
+      },
+      {
+        "gloss": "我",
+        "probability": 0.0011914358474314213
+      },
+      {
+        "gloss": "人们",
+        "probability": 0.0011421641102060676
+      },
+      {
+        "gloss": "去",
+        "probability": 0.0010914497543126345
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.0002268592215841636,
+        "rank": 137
+      },
+      "房子": {
+        "probability": 8.766227256273851e-05,
+        "rank": 1268
+      },
+      "人": {
+        "probability": 0.001636362518183887,
+        "rank": 5
+      },
+      "多少": {
+        "probability": 5.403217801358551e-05,
+        "rank": 1863
+      }
+    },
+    "blank_probability": 0.073687344789505
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 60,
+    "anchor_time": 3.464859813084112,
+    "available_time": 3.926841121495327,
+    "source_frame_indices": [
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 34,
+    "top_probability": 0.7808029055595398,
+    "preprocess_ms": 8.99838306941092,
+    "inference_ms": 18.919951980933547,
+    "window_total_ms": 28.017275035381317,
+    "input_hashes": {
+      "frames": "9ee3a1b37fddb3702614d759a66c40db899e655892ca95e3ec241eb48869b067",
+      "poses": "e10a8f5fd45e6580764473e04ccb451d5650078a3fffb90173a0d0a2c9424718"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "全部",
+        "probability": 0.7808029055595398
+      },
+      {
+        "gloss": "一起",
+        "probability": 0.005396869033575058
+      },
+      {
+        "gloss": "全国",
+        "probability": 0.005003835074603558
+      },
+      {
+        "gloss": "崇拜",
+        "probability": 0.0016809157095849514
+      },
+      {
+        "gloss": "我",
+        "probability": 0.0012652832083404064
+      },
+      {
+        "gloss": "<blank>",
+        "probability": 0.0011912684421986341
+      },
+      {
+        "gloss": "明",
+        "probability": 0.0010972737800329924
+      },
+      {
+        "gloss": "一切",
+        "probability": 0.000972501584328711
+      },
+      {
+        "gloss": "各种",
+        "probability": 0.0009589175460860133
+      },
+      {
+        "gloss": "桌子",
+        "probability": 0.0009556826553307474
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 5.807846173411235e-05,
+        "rank": 1665
+      },
+      "房子": {
+        "probability": 2.2405827621696517e-05,
+        "rank": 1990
+      },
+      "人": {
+        "probability": 0.0006336805527098477,
+        "rank": 19
+      },
+      "多少": {
+        "probability": 4.405639992910437e-05,
+        "rank": 1880
+      }
+    },
+    "blank_probability": 0.0011912684421986341
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 64,
+    "anchor_time": 3.6958504672897194,
+    "available_time": 4.157831775700934,
+    "source_frame_indices": [
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 34,
+    "top_probability": 0.4675871729850769,
+    "preprocess_ms": 9.885638020932674,
+    "inference_ms": 17.25876098498702,
+    "window_total_ms": 27.23084087483585,
+    "input_hashes": {
+      "frames": "fd9cb522f2136cd4b8f06a92473c045eff0cbb68db69504ff3d809965100189b",
+      "poses": "3248d87516c0503d487ff8ce0cdc46f75115fc91e9acd05bc7c3d26b6d92c6c8"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "全部",
+        "probability": 0.4675871729850769
+      },
+      {
+        "gloss": "<blank>",
+        "probability": 0.23501698672771454
+      },
+      {
+        "gloss": "全国",
+        "probability": 0.009322588331997395
+      },
+      {
+        "gloss": "我",
+        "probability": 0.004482072312384844
+      },
+      {
+        "gloss": "崇拜",
+        "probability": 0.0033764697145670652
+      },
+      {
+        "gloss": "各种",
+        "probability": 0.003004288300871849
+      },
+      {
+        "gloss": "一起",
+        "probability": 0.0019525699317455292
+      },
+      {
+        "gloss": "我们",
+        "probability": 0.0018188534304499626
+      },
+      {
+        "gloss": "过程",
+        "probability": 0.0017404817044734955
+      },
+      {
+        "gloss": "一直",
+        "probability": 0.001718161627650261
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.0001864483201643452,
+        "rank": 287
+      },
+      "房子": {
+        "probability": 0.00011434559564804658,
+        "rank": 995
+      },
+      "人": {
+        "probability": 0.0016363752074539661,
+        "rank": 11
+      },
+      "多少": {
+        "probability": 4.265562165528536e-05,
+        "rank": 1973
+      }
+    },
+    "blank_probability": 0.23501698672771454
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 68,
+    "anchor_time": 3.926841121495327,
+    "available_time": 4.388822429906542,
+    "source_frame_indices": [
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 0,
+    "top_probability": 0.6776713132858276,
+    "preprocess_ms": 9.668400045484304,
+    "inference_ms": 17.389066983014345,
+    "window_total_ms": 27.14927401393652,
+    "input_hashes": {
+      "frames": "043efe9fc56e484d7106105251402de7181bcd185bd9d27903111ab0cec9579d",
+      "poses": "7bcf1233de0b4ab8edef305d8b4a895e45e1efd0c553ab003a087ccf8b4e564e"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "<blank>",
+        "probability": 0.6776713132858276
+      },
+      {
+        "gloss": "全部",
+        "probability": 0.0706944614648819
+      },
+      {
+        "gloss": "各种",
+        "probability": 0.004719634540379047
+      },
+      {
+        "gloss": "会",
+        "probability": 0.0042531355284154415
+      },
+      {
+        "gloss": "全国",
+        "probability": 0.0017388154519721866
+      },
+      {
+        "gloss": "崇拜",
+        "probability": 0.001383315771818161
+      },
+      {
+        "gloss": "今天",
+        "probability": 0.0013663070276379585
+      },
+      {
+        "gloss": "头",
+        "probability": 0.0013075232272967696
+      },
+      {
+        "gloss": "好了",
+        "probability": 0.0012600587215274572
+      },
+      {
+        "gloss": "后",
+        "probability": 0.0011800745269283652
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.00015350586909335107,
+        "rank": 343
+      },
+      "房子": {
+        "probability": 7.798567094141617e-05,
+        "rank": 1467
+      },
+      "人": {
+        "probability": 0.00026573752984404564,
+        "rank": 100
+      },
+      "多少": {
+        "probability": 4.008217001683079e-05,
+        "rank": 1949
+      }
+    },
+    "blank_probability": 0.6776713132858276
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 72,
+    "anchor_time": 4.157831775700934,
+    "available_time": 4.61981308411215,
+    "source_frame_indices": [
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 30,
+    "top_probability": 0.8172370195388794,
+    "preprocess_ms": 9.791538119316101,
+    "inference_ms": 17.602958949282765,
+    "window_total_ms": 27.481952914968133,
+    "input_hashes": {
+      "frames": "d8d07c3770f05c1e8b4f1424995be19ea347eb6206869a4d326d19ee47dccffd",
+      "poses": "5a849817ea4552b6c72a4ef4dab682438147f77a9310d70792cddc5beb1d0171"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "会",
+        "probability": 0.8172370195388794
+      },
+      {
+        "gloss": "<blank>",
+        "probability": 0.017689881846308708
+      },
+      {
+        "gloss": "不知道",
+        "probability": 0.01168080698698759
+      },
+      {
+        "gloss": "好了",
+        "probability": 0.005518276244401932
+      },
+      {
+        "gloss": "幸好",
+        "probability": 0.0041997539810836315
+      },
+      {
+        "gloss": "电视",
+        "probability": 0.0024316387716680765
+      },
+      {
+        "gloss": "幸运",
+        "probability": 0.0022139903157949448
+      },
+      {
+        "gloss": "镜子",
+        "probability": 0.0021070698276162148
+      },
+      {
+        "gloss": "过",
+        "probability": 0.0019519857596606016
+      },
+      {
+        "gloss": "指",
+        "probability": 0.001736396225169301
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.0006971535040065646,
+        "rank": 17
+      },
+      "房子": {
+        "probability": 4.937197672916227e-07,
+        "rank": 2001
+      },
+      "人": {
+        "probability": 1.45654701100284e-06,
+        "rank": 2000
+      },
+      "多少": {
+        "probability": 3.361664494150318e-05,
+        "rank": 1562
+      }
+    },
+    "blank_probability": 0.017689881846308708
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 76,
+    "anchor_time": 4.388822429906542,
+    "available_time": 4.850803738317757,
+    "source_frame_indices": [
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 30,
+    "top_probability": 0.5433950424194336,
+    "preprocess_ms": 9.824736975133419,
+    "inference_ms": 17.340515041723847,
+    "window_total_ms": 27.24686893634498,
+    "input_hashes": {
+      "frames": "e47483e2aac24484e6fcf6dbad23799b7f8165a5a6767e415647964d05dbd8ed",
+      "poses": "ca45b268f65fd486bb0bf224bf7d6f5cc412993397c352eed2ea56a1c8282f76"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "会",
+        "probability": 0.5433950424194336
+      },
+      {
+        "gloss": "<blank>",
+        "probability": 0.18728065490722656
+      },
+      {
+        "gloss": "电视",
+        "probability": 0.005824035964906216
+      },
+      {
+        "gloss": "全部",
+        "probability": 0.0034200444351881742
+      },
+      {
+        "gloss": "想",
+        "probability": 0.002989615313708782
+      },
+      {
+        "gloss": "镜子",
+        "probability": 0.002944458043202758
+      },
+      {
+        "gloss": "风景",
+        "probability": 0.002863382687792182
+      },
+      {
+        "gloss": "不知道",
+        "probability": 0.00247024605050683
+      },
+      {
+        "gloss": "指",
+        "probability": 0.0024133026599884033
+      },
+      {
+        "gloss": "弹幕",
+        "probability": 0.0023455952759832144
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.0006098404992371798,
+        "rank": 44
+      },
+      "房子": {
+        "probability": 5.261530532152392e-06,
+        "rank": 2001
+      },
+      "人": {
+        "probability": 7.125413503672462e-06,
+        "rank": 2000
+      },
+      "多少": {
+        "probability": 3.372666469658725e-05,
+        "rank": 1876
+      }
+    },
+    "blank_probability": 0.18728065490722656
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 80,
+    "anchor_time": 4.61981308411215,
+    "available_time": 5.081794392523364,
+    "source_frame_indices": [
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 567,
+    "top_probability": 0.11299502849578857,
+    "preprocess_ms": 9.459346067160368,
+    "inference_ms": 17.35176402144134,
+    "window_total_ms": 26.90684306435287,
+    "input_hashes": {
+      "frames": "bbe0dda048e2f62a6e25c31b7700ec41a5aaa8bd229b28667fdf5baf38fc187d",
+      "poses": "ab5329af91c0dcc6493f2db8402eaffd14b256bdfb9a2f352697ef0cd6315f00"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "配合",
+        "probability": 0.11299502849578857
+      },
+      {
+        "gloss": "<blank>",
+        "probability": 0.04487541317939758
+      },
+      {
+        "gloss": "收",
+        "probability": 0.027715053409337997
+      },
+      {
+        "gloss": "配",
+        "probability": 0.020869269967079163
+      },
+      {
+        "gloss": "传染",
+        "probability": 0.018741898238658905
+      },
+      {
+        "gloss": "碰",
+        "probability": 0.01618747040629387
+      },
+      {
+        "gloss": "故障",
+        "probability": 0.014293916523456573
+      },
+      {
+        "gloss": "影响",
+        "probability": 0.012647686526179314
+      },
+      {
+        "gloss": "出",
+        "probability": 0.012238487601280212
+      },
+      {
+        "gloss": "插",
+        "probability": 0.011678564362227917
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 8.625685040897224e-06,
+        "rank": 2000
+      },
+      "房子": {
+        "probability": 0.0002809894795063883,
+        "rank": 702
+      },
+      "人": {
+        "probability": 0.0001769099326338619,
+        "rank": 1370
+      },
+      "多少": {
+        "probability": 5.23143753525801e-05,
+        "rank": 1956
+      }
+    },
+    "blank_probability": 0.04487541317939758
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 84,
+    "anchor_time": 4.850803738317757,
+    "available_time": 5.312785046728972,
+    "source_frame_indices": [
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 567,
+    "top_probability": 0.13835738599300385,
+    "preprocess_ms": 9.341723984107375,
+    "inference_ms": 17.374777933582664,
+    "window_total_ms": 26.81154804304242,
+    "input_hashes": {
+      "frames": "95ca1a2f231073b67aba85b5893ea6daf4a933f114227dd37ac172586ca4dc83",
+      "poses": "97c5b256eaf40f7309fbcaed03b45daced09bdd09d5e45710e3b8e97743e2c36"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "配合",
+        "probability": 0.13835738599300385
+      },
+      {
+        "gloss": "配",
+        "probability": 0.0718575119972229
+      },
+      {
+        "gloss": "默契",
+        "probability": 0.04827573895454407
+      },
+      {
+        "gloss": "收",
+        "probability": 0.04623470827937126
+      },
+      {
+        "gloss": "故障",
+        "probability": 0.027436867356300354
+      },
+      {
+        "gloss": "车",
+        "probability": 0.024844486266374588
+      },
+      {
+        "gloss": "出",
+        "probability": 0.021001756191253662
+      },
+      {
+        "gloss": "传染",
+        "probability": 0.016734356060624123
+      },
+      {
+        "gloss": "打",
+        "probability": 0.011695250868797302
+      },
+      {
+        "gloss": "插",
+        "probability": 0.00945574976503849
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 2.578094608907122e-06,
+        "rank": 2000
+      },
+      "房子": {
+        "probability": 0.0001082530288840644,
+        "rank": 1489
+      },
+      "人": {
+        "probability": 9.279759069613647e-06,
+        "rank": 1993
+      },
+      "多少": {
+        "probability": 3.157460014335811e-05,
+        "rank": 1954
+      }
+    },
+    "blank_probability": 0.004485610406845808
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 88,
+    "anchor_time": 5.081794392523364,
+    "available_time": 5.54377570093458,
+    "source_frame_indices": [
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 0,
+    "top_probability": 0.36494624614715576,
+    "preprocess_ms": 9.271946968510747,
+    "inference_ms": 17.338654957711697,
+    "window_total_ms": 26.706002885475755,
+    "input_hashes": {
+      "frames": "198ac3da2cfad272e2bb0bad0df6e1a5ddcfc429d963c7071803a6efcd361da2",
+      "poses": "d5f4f232629338e9ee85c686dab7517915ac29608100818f18816af6b6c22727"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "<blank>",
+        "probability": 0.36494624614715576
+      },
+      {
+        "gloss": "还",
+        "probability": 0.07825559377670288
+      },
+      {
+        "gloss": "大",
+        "probability": 0.06724242866039276
+      },
+      {
+        "gloss": "好",
+        "probability": 0.018610980361700058
+      },
+      {
+        "gloss": "2",
+        "probability": 0.017963532358407974
+      },
+      {
+        "gloss": "有",
+        "probability": 0.0161275751888752
+      },
+      {
+        "gloss": "多少",
+        "probability": 0.01516573503613472
+      },
+      {
+        "gloss": "1",
+        "probability": 0.008387325331568718
+      },
+      {
+        "gloss": "又",
+        "probability": 0.004585884511470795
+      },
+      {
+        "gloss": "字幕",
+        "probability": 0.004514796193689108
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.0004499192291405052,
+        "rank": 150
+      },
+      "房子": {
+        "probability": 0.0001514907635282725,
+        "rank": 742
+      },
+      "人": {
+        "probability": 0.0009078101720660925,
+        "rank": 65
+      },
+      "多少": {
+        "probability": 0.01516573503613472,
+        "rank": 7
+      }
+    },
+    "blank_probability": 0.36494624614715576
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 92,
+    "anchor_time": 5.312785046728972,
+    "available_time": 5.774766355140187,
+    "source_frame_indices": [
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 544,
+    "top_probability": 0.8684079051017761,
+    "preprocess_ms": 9.417456109076738,
+    "inference_ms": 17.61759608052671,
+    "window_total_ms": 27.118164114654064,
+    "input_hashes": {
+      "frames": "48e48d291b1cb28a9a1236a963d138d0addc0180fd85bc3f1c2df369612804fd",
+      "poses": "6fc99704e5445d6d746db5c3b1d9d20e4acf73cb47beea33038cf8b649d143a5"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "字幕",
+        "probability": 0.8684079051017761
+      },
+      {
+        "gloss": "大",
+        "probability": 0.009182650595903397
+      },
+      {
+        "gloss": "字",
+        "probability": 0.006189109291881323
+      },
+      {
+        "gloss": "无",
+        "probability": 0.005024738144129515
+      },
+      {
+        "gloss": "多",
+        "probability": 0.003920326940715313
+      },
+      {
+        "gloss": "对",
+        "probability": 0.0038568261079490185
+      },
+      {
+        "gloss": "2",
+        "probability": 0.0037285503931343555
+      },
+      {
+        "gloss": "多少",
+        "probability": 0.003087729914113879
+      },
+      {
+        "gloss": "乏味",
+        "probability": 0.0020360671915113926
+      },
+      {
+        "gloss": "等于",
+        "probability": 0.0017036342760547996
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 3.943314823118271e-06,
+        "rank": 1974
+      },
+      "房子": {
+        "probability": 0.00035176239907741547,
+        "rank": 32
+      },
+      "人": {
+        "probability": 0.00034724053693935275,
+        "rank": 33
+      },
+      "多少": {
+        "probability": 0.003087729914113879,
+        "rank": 8
+      }
+    },
+    "blank_probability": 0.00044092463213019073
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 96,
+    "anchor_time": 5.54377570093458,
+    "available_time": 6.005757009345794,
+    "source_frame_indices": [
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 0,
+    "eos_padding": false,
+    "top_id": 544,
+    "top_probability": 0.5784729719161987,
+    "preprocess_ms": 9.49055701494217,
+    "inference_ms": 17.27819093503058,
+    "window_total_ms": 26.8545791041106,
+    "input_hashes": {
+      "frames": "8e2013c5724f2d15ffc72d3d74c9ecf9b8f844044aa7c8602d5d0d8a843c783f",
+      "poses": "4fa0456c9fd4442815e2a27853b787297a7099c2038842083f67c06fbf98a6e4"
+    },
+    "active_before": true,
+    "flushing": false,
+    "top10": [
+      {
+        "gloss": "字幕",
+        "probability": 0.5784729719161987
+      },
+      {
+        "gloss": "<blank>",
+        "probability": 0.14177502691745758
+      },
+      {
+        "gloss": "无",
+        "probability": 0.005786883644759655
+      },
+      {
+        "gloss": "字",
+        "probability": 0.005531539209187031
+      },
+      {
+        "gloss": "次",
+        "probability": 0.0047771441750228405
+      },
+      {
+        "gloss": "大",
+        "probability": 0.004470791667699814
+      },
+      {
+        "gloss": "斑马线",
+        "probability": 0.003994622267782688
+      },
+      {
+        "gloss": "对",
+        "probability": 0.003829756285995245
+      },
+      {
+        "gloss": "多",
+        "probability": 0.002737922128289938
+      },
+      {
+        "gloss": "要求",
+        "probability": 0.0026339516043663025
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 1.421156048309058e-05,
+        "rank": 1988
+      },
+      "房子": {
+        "probability": 0.000463521049823612,
+        "rank": 55
+      },
+      "人": {
+        "probability": 0.001117998850531876,
+        "rank": 21
+      },
+      "多少": {
+        "probability": 0.0011943746358156204,
+        "rank": 20
+      }
+    },
+    "blank_probability": 0.14177502691745758
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 100,
+    "anchor_time": 5.774766355140187,
+    "available_time": 6.121252336448598,
+    "source_frame_indices": [
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      106,
+      106
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 2,
+    "eos_padding": true,
+    "top_id": 0,
+    "top_probability": 0.5777494311332703,
+    "preprocess_ms": 6.546888966113329,
+    "inference_ms": 17.444209894165397,
+    "window_total_ms": 24.090279825031757,
+    "input_hashes": {
+      "frames": "8a5b8d063b5e452028d158e8a6a69f2b11a01a360722b5a9f0130f511132f0d1",
+      "poses": "047e0eac49b015ac9234a6e248b99fe2db9de6d4b6fb7fc3d6b1f282cc26b11e"
+    },
+    "active_before": false,
+    "flushing": true,
+    "top10": [
+      {
+        "gloss": "<blank>",
+        "probability": 0.5777494311332703
+      },
+      {
+        "gloss": "字幕",
+        "probability": 0.05025142431259155
+      },
+      {
+        "gloss": "对",
+        "probability": 0.010116083547472954
+      },
+      {
+        "gloss": "多",
+        "probability": 0.006410894449800253
+      },
+      {
+        "gloss": "次",
+        "probability": 0.004870462231338024
+      },
+      {
+        "gloss": "2",
+        "probability": 0.004437231458723545
+      },
+      {
+        "gloss": "斑马线",
+        "probability": 0.003979992121458054
+      },
+      {
+        "gloss": "无",
+        "probability": 0.0038400106132030487
+      },
+      {
+        "gloss": "1",
+        "probability": 0.003661932423710823
+      },
+      {
+        "gloss": "大",
+        "probability": 0.0030706599354743958
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.0005508672911673784,
+        "rank": 67
+      },
+      "房子": {
+        "probability": 0.0012964135967195034,
+        "rank": 29
+      },
+      "人": {
+        "probability": 0.0011725312797352672,
+        "rank": 30
+      },
+      "多少": {
+        "probability": 0.000517871871124953,
+        "rank": 74
+      }
+    },
+    "blank_probability": 0.5777494311332703
+  },
+  {
+    "segment_id": 0,
+    "anchor_frame": 104,
+    "anchor_time": 6.005757009345794,
+    "available_time": 6.121252336448598,
+    "source_frame_indices": [
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      106,
+      106,
+      106,
+      106,
+      106,
+      106
+    ],
+    "left_edge_repeats": 0,
+    "right_edge_repeats": 6,
+    "eos_padding": true,
+    "top_id": 0,
+    "top_probability": 0.570659339427948,
+    "preprocess_ms": 3.162770066410303,
+    "inference_ms": 17.444067867472768,
+    "window_total_ms": 20.702417939901352,
+    "input_hashes": {
+      "frames": "56af0a2e3ce9405f9e2cd36089d7a358fe0977522b9ffa1250cbae40088f1e6a",
+      "poses": "92442d14b809affe2829c0fa1fa752cdc91b98b30fe61653a8c0b3b960569d4f"
+    },
+    "active_before": false,
+    "flushing": true,
+    "top10": [
+      {
+        "gloss": "<blank>",
+        "probability": 0.570659339427948
+      },
+      {
+        "gloss": "不行",
+        "probability": 0.040660738945007324
+      },
+      {
+        "gloss": "不",
+        "probability": 0.010274287313222885
+      },
+      {
+        "gloss": "自己",
+        "probability": 0.010042501613497734
+      },
+      {
+        "gloss": "多",
+        "probability": 0.009153569117188454
+      },
+      {
+        "gloss": "他",
+        "probability": 0.008199339732527733
+      },
+      {
+        "gloss": "倒",
+        "probability": 0.0067865559831261635
+      },
+      {
+        "gloss": "去",
+        "probability": 0.005429545417428017
+      },
+      {
+        "gloss": "孩子",
+        "probability": 0.0035790165420621634
+      },
+      {
+        "gloss": "走",
+        "probability": 0.003541290294378996
+      }
+    ],
+    "watched": {
+      "你": {
+        "probability": 0.0028658928349614143,
+        "rank": 14
+      },
+      "房子": {
+        "probability": 0.0003041682648472488,
+        "rank": 150
+      },
+      "人": {
+        "probability": 0.00014328757242765278,
+        "rank": 690
+      },
+      "多少": {
+        "probability": 0.0005786316469311714,
+        "rank": 52
+      }
+    },
+    "blank_probability": 0.570659339427948
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "profiles_deserialize": 6,
+  "inference_conditions": 30,
+  "baseline_reproductions_bit_identical": 4,
+  "only_live_config_change": "soft_blank_threshold: 0.30 -> 0.25",
+  "ready_and_config_sha_match": true,
+  "recognition_pid": 3642385,
+  "product_pid_unchanged": true,
+  "house_recovered_before_eof_available_seconds": 2.4,
+  "regression_command": "python -m pytest -q tests/test_slrt_protocol.py tests/test_slrt_stream.py tests/test_realtime_engine.py tests/test_realtime_segment.py",
+  "regression_result": "48 passed in 5.38s",
+  "quality_scope": "Exploratory adjustment; complete GT still fails, live-camera validation pending"
+}

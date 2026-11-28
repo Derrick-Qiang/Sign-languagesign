@@ -1,0 +1,16 @@
+{
+  "case": "target-center",
+  "profile": "vote-1",
+  "published_gloss": [
+    "房子"
+  ],
+  "decoded_gloss": [
+    "这",
+    "房子"
+  ],
+  "model_windows": 30,
+  "raw_blank_top1": 28,
+  "non_eof_model_windows": 28,
+  "blocked_word_events": 2,
+  "recovered_by_soft_blank": 0
+}

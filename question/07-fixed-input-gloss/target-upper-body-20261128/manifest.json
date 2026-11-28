@@ -1,0 +1,139 @@
+{
+  "created_at_utc": "2026-11-28T08:27:16.278783+00:00",
+  "video": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/data/d1d9967ab7539896309f0dd302b9bf2b.mp4",
+  "video_sha256": "e9d578e9b0343b6e6dd75eec27b019da328f758159c4990f689a2650c6a11e83",
+  "geometry": "center-square",
+  "jpeg_quality": 90,
+  "roi_original_pixels": [
+    0,
+    160,
+    720,
+    720
+  ],
+  "geometry_scope": "Explicit original-pixel ROI.",
+  "replay_scope": "Original browser ROI and sampling are unavailable; this is a fixed-input diagnostic, not a byte-identical replay of the five old sessions.",
+  "config": {
+    "resource_dir": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/emnlp24-online/CSL-Daily",
+    "checkpoint": null,
+    "vocabulary": null,
+    "checkpoint_sha256": "e9fdd3a66d9667e7685c2b1437c67b8cbc9e45d2562730f04c0226717b7cbd4d",
+    "vocabulary_sha256": "0c4984f0dd3e7897b8c8d9e6e99a848b60814a5d9cf7a49baf7cc9b9cd124c76",
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "device": "cuda",
+    "device_id": 0,
+    "cpu_threads": 4,
+    "window_size": 16,
+    "stride": 4,
+    "vote_size": 3,
+    "pose_backend": "rtmpose-experimental",
+    "pose_device": "cuda",
+    "pose_detect_stride": 5,
+    "precision": "float16",
+    "detector_config": null,
+    "detector_checkpoint": null,
+    "hrnet_config": null,
+    "hrnet_checkpoint": null,
+    "rtmpose_cache_dir": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/rtmlib-cache",
+    "max_gap_seconds": 0.5,
+    "queue_size": 16,
+    "max_gloss_history": 512,
+    "allowed_glosses": null,
+    "open_class_weight": 1.0,
+    "soft_blank_threshold": 0.3,
+    "top_k": 3
+  },
+  "config_file_sha256": "8532dee542d86fa00df4bbfa871c15721e17b0de5ab15aaf71bc587de00288e8",
+  "live_config": {
+    "schema_version": 1,
+    "slrt_config_file": "slrt.json",
+    "pause_seconds": 0.8,
+    "max_seconds": 20,
+    "max_pose_frames": 512,
+    "queue_size": 64,
+    "adaptive_stride": true,
+    "translate_without_words": false,
+    "event_log_dir": "live-events",
+    "llm": {
+      "enabled": false
+    }
+  },
+  "live_config_file_sha256": "9c1af1c2cd8d274793e6ab9d4a4e3dcfe6c563e23f3f1858c0ab9f3cdf89ee22",
+  "code_sha256": {
+    "slbridge/slrt/runtime.py": "4bf88bb95c1de2872fed864073e6d7fd6335a4131eb60dffe69ac68175cf1d19",
+    "slbridge/slrt/stream.py": "547e6ea2fef7ea267d358a573f973c5052206b77536bccfa35c22f868f0a78ce",
+    "slbridge/slrt/decoder.py": "d6a84ab9bf69cd4e4221b12a6efb88d3d30153f79769273e37c1de7c1c485458",
+    "slbridge/slrt/pose.py": "4005f1110178fe38edc00dd47ef3f48d8d919124ab75501100e45f88ff99b222",
+    "slbridge/slrt/preprocess.py": "85d1b9a5c3cdc9e46d3831fe12b2eeda8d0cbd6c79bc23f49dcfcbc2f643661f",
+    "slbridge/realtime_engine.py": "f8b5e923f86ffb4ab98c386ac8bdf0bb5b2f97a5d54a92b587e087900d222c2a",
+    "slbridge/realtime_segment.py": "32e725ec6b43d1e36e7a5b10c06f943cc78992d8a8369a258d4e6ec612895b70"
+  },
+  "script_sha256": "ffeaadd77f02edbb5de75ce9ee3b12eb78409ffc352ea120d67cd3413daaadaa",
+  "physical_gpu": "1",
+  "python": "/media/dglguser/datadisk/software/anaconda3/envs/signlanguage-bridge/bin/python",
+  "runtime": {
+    "backend": "pytorch_slrt",
+    "device": "cuda:0",
+    "dtype": "float32",
+    "compute_precision": "float16",
+    "torch_version": "2.9.1+cu128",
+    "state_keys": 938,
+    "strict_load": true,
+    "classes": 2001,
+    "blank_id": 0,
+    "load_ms": 2097.864112118259,
+    "checkpoint_sha256": "e9fdd3a66d9667e7685c2b1437c67b8cbc9e45d2562730f04c0226717b7cbd4d",
+    "vocabulary_sha256": "0c4984f0dd3e7897b8c8d9e6e99a848b60814a5d9cf7a49baf7cc9b9cd124c76",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "gpu_peak_allocated_mb": 160.38671875,
+    "gpu_peak_reserved_mb": 180.0
+  },
+  "frontend": {
+    "frontend": "rtmpose-experimental",
+    "experimental": true,
+    "coordinate_system": "coco_wholebody_133_xyc_512_v1",
+    "assets": [
+      {
+        "path": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/rtmlib-cache/hub/checkpoints/yolox_tiny_8xb8-300e_humanart-6f3252f9.onnx",
+        "sha256": "ceb11c07298f95c50d7c5abeb906d03340c85f23aa79e3e66966e7fb6c307250"
+      },
+      {
+        "path": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/rtmlib-cache/hub/checkpoints/rtmw-dw-l-m_simcc-cocktail14_270e-256x192_20231122.onnx",
+        "sha256": "68db326c5c6f3273456f803eae0faf5440478369f2c3ee67258d2f36512e8d76"
+      }
+    ],
+    "pose_mode": "lightweight",
+    "pose_backend": "onnxruntime",
+    "pose_detect_stride": 5,
+    "pose_requested_device": "cuda",
+    "pose_device": "cuda",
+    "pose_detection_providers": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "pose_estimation_providers": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "pose_fallback_reason": null,
+    "pose_preload_failures": [],
+    "pose_warmup_error": null,
+    "pose_cache_dir": "/media/dglguser/datadisk/workspace/whh/SignLanguage-Bridge/models/uni-sign/rtmlib-cache",
+    "pose_warmup_image": null
+  },
+  "torch_cudnn_deterministic": false,
+  "torch_cudnn_benchmark": false,
+  "protocol": "direct dense frame decode; fixed timestamps; RTMW once; frozen RGB/poses; fresh live engine and cleared frame cache for each replay",
+  "translator": null,
+  "scope": "SLRT probabilities, decoder and publication only; no Uni-Sign/mT5 sentence inference; no production changes.",
+  "decoded_frames": 118,
+  "fps": 30.0,
+  "source_shape": [
+    720,
+    1280
+  ],
+  "valid_pose_frames": 118,
+  "frames_sha256": "cc326363c5ef77f3491d320918b8ea9a74d380f32b9811c068e716afadef2a5c",
+  "poses_sha256": "9b86f1619231b3ed2ba118c2275224f6c8a595c4a56c595b60baa0ea29a1fb8b",
+  "frozen_file_sha256": "b5737f45a9cd31f9e35d412e0cfed1ee6cb0c783b3ef55976643defcb497978e"
+}

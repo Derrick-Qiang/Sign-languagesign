@@ -1,0 +1,455 @@
+[
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 20,
+    "client_capture_ms": 666.6666666666666,
+    "event_id": "0:0",
+    "token_id": 4,
+    "gloss": "这",
+    "time_range": [
+      0.0,
+      0.26666666666666666
+    ],
+    "evidence_time_range": [
+      0.0,
+      0.6666666666666666
+    ],
+    "status": "partial",
+    "available_time": 0.6666666666666666,
+    "score": 0.15385489165782928,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "这",
+        "probability": 0.14577868580818176
+      },
+      {
+        "gloss": "指",
+        "probability": 0.02192271687090397
+      },
+      {
+        "gloss": "那",
+        "probability": 0.009457568638026714
+      }
+    ],
+    "soft_blank": true,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "soft_blank",
+    "session_id": "7c06137f2efe4e38b341afde8480b5d4",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 24,
+    "client_capture_ms": 800.0,
+    "event_id": "0:0",
+    "token_id": 4,
+    "gloss": "这",
+    "time_range": [
+      0.0,
+      0.26666666666666666
+    ],
+    "evidence_time_range": [
+      0.0,
+      0.6666666666666666
+    ],
+    "status": "final",
+    "available_time": 0.8,
+    "score": 0.15385489165782928,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [],
+    "soft_blank": true,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "run_ended",
+    "session_id": "7c06137f2efe4e38b341afde8480b5d4",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 36,
+    "client_capture_ms": 1200.0,
+    "event_id": "0:1",
+    "token_id": 4,
+    "gloss": "这",
+    "time_range": [
+      0.8,
+      0.8
+    ],
+    "evidence_time_range": [
+      0.43333333333333335,
+      1.2
+    ],
+    "status": "partial",
+    "available_time": 1.2,
+    "score": 0.12351248413324356,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "这",
+        "probability": 0.12351248413324356
+      },
+      {
+        "gloss": "1",
+        "probability": 0.03925294056534767
+      },
+      {
+        "gloss": "那",
+        "probability": 0.007514007855206728
+      }
+    ],
+    "soft_blank": true,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "soft_blank",
+    "session_id": "7c06137f2efe4e38b341afde8480b5d4",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 40,
+    "client_capture_ms": 1333.3333333333333,
+    "event_id": "0:1",
+    "token_id": 4,
+    "gloss": "这",
+    "time_range": [
+      0.8,
+      0.9333333333333333
+    ],
+    "evidence_time_range": [
+      0.43333333333333335,
+      1.3333333333333333
+    ],
+    "status": "partial",
+    "available_time": 1.3333333333333333,
+    "score": 0.12481824681162834,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "这",
+        "probability": 0.12612400949001312
+      },
+      {
+        "gloss": "1",
+        "probability": 0.03631794825196266
+      },
+      {
+        "gloss": "你",
+        "probability": 0.008280960842967033
+      }
+    ],
+    "soft_blank": true,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "soft_blank",
+    "session_id": "7c06137f2efe4e38b341afde8480b5d4",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 44,
+    "client_capture_ms": 1466.6666666666665,
+    "event_id": "0:1",
+    "token_id": 4,
+    "gloss": "这",
+    "time_range": [
+      0.8,
+      0.9333333333333333
+    ],
+    "evidence_time_range": [
+      0.43333333333333335,
+      1.3333333333333333
+    ],
+    "status": "final",
+    "available_time": 1.4666666666666666,
+    "score": 0.12481824681162834,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [],
+    "soft_blank": true,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "run_ended",
+    "session_id": "7c06137f2efe4e38b341afde8480b5d4",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 68,
+    "client_capture_ms": 2266.6666666666665,
+    "event_id": "0:2",
+    "token_id": 18,
+    "gloss": "房子",
+    "time_range": [
+      1.8666666666666667,
+      1.8666666666666667
+    ],
+    "evidence_time_range": [
+      1.5,
+      2.2666666666666666
+    ],
+    "status": "partial",
+    "available_time": 2.2666666666666666,
+    "score": 0.18803799152374268,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "房子",
+        "probability": 0.18803799152374268
+      },
+      {
+        "gloss": "厅",
+        "probability": 0.010794070549309254
+      },
+      {
+        "gloss": "医院",
+        "probability": 0.0062829130329191685
+      }
+    ],
+    "soft_blank": true,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "soft_blank",
+    "session_id": "7c06137f2efe4e38b341afde8480b5d4",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 72,
+    "client_capture_ms": 2400.0,
+    "event_id": "0:2",
+    "token_id": 18,
+    "gloss": "房子",
+    "time_range": [
+      1.8666666666666667,
+      2.0
+    ],
+    "evidence_time_range": [
+      1.5,
+      2.4
+    ],
+    "status": "partial",
+    "available_time": 2.4,
+    "score": 0.22881050407886505,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "房子",
+        "probability": 0.2695830166339874
+      },
+      {
+        "gloss": "厅",
+        "probability": 0.010736738331615925
+      },
+      {
+        "gloss": "医院",
+        "probability": 0.009161930531263351
+      }
+    ],
+    "soft_blank": true,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "soft_blank",
+    "session_id": "7c06137f2efe4e38b341afde8480b5d4",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 76,
+    "client_capture_ms": 2533.333333333333,
+    "event_id": "0:2",
+    "token_id": 18,
+    "gloss": "房子",
+    "time_range": [
+      1.8666666666666667,
+      2.1333333333333333
+    ],
+    "evidence_time_range": [
+      1.5,
+      2.533333333333333
+    ],
+    "status": "partial",
+    "available_time": 2.533333333333333,
+    "score": 0.23756378889083862,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "房子",
+        "probability": 0.25507035851478577
+      },
+      {
+        "gloss": "医院",
+        "probability": 0.012980404309928417
+      },
+      {
+        "gloss": "厅",
+        "probability": 0.011119517497718334
+      }
+    ],
+    "soft_blank": true,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "soft_blank",
+    "session_id": "7c06137f2efe4e38b341afde8480b5d4",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 80,
+    "client_capture_ms": 2666.6666666666665,
+    "event_id": "0:2",
+    "token_id": 18,
+    "gloss": "房子",
+    "time_range": [
+      1.8666666666666667,
+      2.2666666666666666
+    ],
+    "evidence_time_range": [
+      1.5,
+      2.6666666666666665
+    ],
+    "status": "partial",
+    "available_time": 2.6666666666666665,
+    "score": 0.20783600397408009,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [
+      {
+        "gloss": "房子",
+        "probability": 0.11865264922380447
+      },
+      {
+        "gloss": "这",
+        "probability": 0.013982624746859074
+      },
+      {
+        "gloss": "厅",
+        "probability": 0.012530419044196606
+      }
+    ],
+    "soft_blank": true,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "soft_blank",
+    "session_id": "7c06137f2efe4e38b341afde8480b5d4",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "word",
+    "utterance_id": 0,
+    "input_frame_index": 84,
+    "client_capture_ms": 2800.0,
+    "event_id": "0:2",
+    "token_id": 18,
+    "gloss": "房子",
+    "time_range": [
+      1.8666666666666667,
+      2.2666666666666666
+    ],
+    "evidence_time_range": [
+      1.5,
+      2.6666666666666665
+    ],
+    "status": "final",
+    "available_time": 2.8,
+    "score": 0.20783600397408009,
+    "score_type": "uncalibrated_mean_ensemble_probability",
+    "candidates": [],
+    "soft_blank": true,
+    "boundary_source": "sliding_window_anchor_estimate",
+    "reason": "run_ended",
+    "session_id": "7c06137f2efe4e38b341afde8480b5d4",
+    "segment_id": 0,
+    "model_id": "slrt-emnlp24-csl-daily",
+    "sign_language": "csl",
+    "available_time_source": "latest_required_input_timestamp_not_wall_delivery"
+  },
+  {
+    "type": "summary",
+    "frames_processed": 118,
+    "dropped_input_frames": 0,
+    "quality_rejected_frames": 0,
+    "windows_processed": 0,
+    "words_emitted": 3,
+    "window_count": 30,
+    "blank_windows": 28,
+    "mean_top_probability": 0.517447762688001,
+    "top_window_classes": [
+      [
+        0,
+        28
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        18,
+        1
+      ]
+    ],
+    "translation_deferred": 0,
+    "translation_rejected": 0,
+    "translation_queue_peak": 0,
+    "translation_wait_max_ms": 0.0,
+    "canonical_frames_reused": 118,
+    "current_stride": 4,
+    "max_stride": 4,
+    "stride_changes": [],
+    "review_hints": 0,
+    "sentences": 0,
+    "timings": {
+      "pose_ms": {
+        "total_ms": 0.3954344429075718,
+        "count": 118,
+        "mean_ms": 0.003351139346674337
+      },
+      "frame_preprocess_ms": {
+        "total_ms": 0.3054533153772354,
+        "count": 118,
+        "mean_ms": 0.0025885874184511477
+      },
+      "preprocess_ms": {
+        "total_ms": 0.0,
+        "count": 30,
+        "mean_ms": 0.0
+      },
+      "inference_ms": {
+        "total_ms": 0.0,
+        "count": 30,
+        "mean_ms": 0.0
+      },
+      "window_total_ms": {
+        "total_ms": 0.0,
+        "count": 30,
+        "mean_ms": 0.0
+      }
+    }
+  }
+]

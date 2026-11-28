@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "slrt_config_file": "slrt.json",
+  "pause_seconds": 0.8,
+  "max_seconds": 20,
+  "max_pose_frames": 512,
+  "queue_size": 64,
+  "adaptive_stride": true,
+  "translate_without_words": false,
+  "event_log_dir": "live-events",
+  "llm": {
+    "enabled": false
+  }
+}

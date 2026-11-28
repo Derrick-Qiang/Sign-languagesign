@@ -1,0 +1,59 @@
+{
+  "input_identity": "21b69bf8a682185977bc36b8127a4d7ed0fd8a23ac0e6191a166eced6b072184:805fa18072d06d30fd7456658dff9b955a91ce92ae9370544fb1cf8aabe1ea19",
+  "watched_glosses": [
+    "你",
+    "房子",
+    "人",
+    "多少"
+  ],
+  "repeats": [
+    {
+      "repeat": 1,
+      "published_gloss": [
+        "1",
+        "房子",
+        "房子",
+        "多少"
+      ],
+      "decoded_gloss_before_publication": [
+        "1",
+        "房子",
+        "房子",
+        "多少"
+      ],
+      "windows": 30,
+      "raw_blank_top1": 23,
+      "probability_sha256": "6820745d44afdbfbd9f3faea18332f1639c1fa34eb1c7217cfc85b6efed0bd55",
+      "blocked_word_events": 2,
+      "watched": {
+        "你": {
+          "peak_probability": 0.014857238158583641,
+          "top1_windows": 0,
+          "best_rank": 4
+        },
+        "房子": {
+          "peak_probability": 0.6559697389602661,
+          "top1_windows": 4,
+          "best_rank": 1
+        },
+        "人": {
+          "peak_probability": 0.008589851669967175,
+          "top1_windows": 0,
+          "best_rank": 4
+        },
+        "多少": {
+          "peak_probability": 0.5615590214729309,
+          "top1_windows": 1,
+          "best_rank": 1
+        }
+      }
+    }
+  ],
+  "all_published_gloss_equal": true,
+  "all_probabilities_bit_identical": true,
+  "max_probability_difference": 0.0,
+  "geometry": "full-frame-letterbox",
+  "fixed_source_frames": 118,
+  "input_scope": "Full-frame ROI. Original browser ROI and sampling are unavailable; this is a fixed-input diagnostic, not a byte-identical replay of the five old sessions.",
+  "no_reference_given_to_model": true
+}

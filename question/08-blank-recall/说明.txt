@@ -1,0 +1,101 @@
+SLRT blank 补偿门槛对照与运行调整（2026-11-28）
+
+结论
+可以通过解码策略恢复一部分弱候选，但输出更多词不等于识别更多正确词。
+在用户目标视频的居中裁剪条件下，soft_blank_threshold 从 0.30 改为 0.25，
+完整实时引擎的最终发布从空变成“房子”；上半身条件仍是“房子 多少”。
+所有测试策略都没有正确补齐“你、人”。更低门槛会增加不在用户 GT 中的词。
+
+一、当前已经应用的变更
+
+artifacts/linux-runtime/slrt.json 中 soft_blank_threshold：0.30 → 0.25。
+其他运行参数、模型权重、完整 2001 类词表、活动门控和 Uni-Sign 翻译方式不变。
+仅在识别服务空闲时重启 recognition；product 服务未重启。
+识别服务 ready=true，返回的配置 SHA 与新文件一致；产品 communicate 页面 HTTP 200。
+这是有限对照支持的温和实验调整，现场质量待验证，不是完整词义验收通过。
+
+注意：0.25 是“多数投票为 blank 时，最佳非 blank 类的多窗均值达到多少才补偿”的门槛。
+它不是所有词的统一最低分，也不是 25% 正确概率。
+此次没有改变模型原始 softmax，没有压低 blank 原始分数，没有强制选非 blank 类。
+
+二、输入与实验协议
+
+目标原片：data/d1d9967ab7539896309f0dd302b9bf2b.mp4。
+SHA256：e9d578e9b0343b6e6dd75eec27b019da328f758159c4990f689a2650c6a11e83。
+同一片段的三种既有取景输入：居中裁剪、上半身 ROI、全图补边；均为 118 帧。
+另用 question/01-yolox/input/segment.mp4 的既有 107 帧姿态作为数据集控制。
+再将上半身输入的最后一帧及其姿态重复 118 次，作为合成零运动控制。
+合成静止不是实际摄像头负样本，不覆盖抖动、遮挡或过渡动作导致的误识别。
+
+使用 question/07-fixed-input-gloss 已核验 SHA 的 frozen-input.npz，未重新提取 RTMW。
+当前真实 CSL-Daily cslr_best.ckpt、CUDA FP16、16 帧窗口、stride4、vote3、完整 2001 类。
+采用当前 RealtimeEngine，保留活动门控、句段条件、自然 EOF 行为；不运行中文翻译。
+在既有 Conda signlanguage-bridge 环境、物理 GPU 1 的独立进程运行。
+每个不同窗口实际计算一次模型分数，相同窗口按图像和姿态 SHA 复用同一分数比较解码。
+四个非合成输入的 baseline 均与 question/07 中的原始概率逐位一致，发布词序列一致。
+
+本轮先做了缓存分数的探索性门槛观察，再以完整引擎复核。
+0.25 是该观察后的候选，不宣称独立校准或盲测。
+模型推理不读取 GT；evaluate_results.py 在推理完成后单独读取用户参考“你 房子 人 多少”。
+这三个取景来自同一原片，不是三个独立样本；控制视频未在本轮评价 GT。
+
+三、最终发布的目标视频 Gloss
+
+策略             居中裁剪                 上半身                    全图补边
+0.30（原配置）   空                       房子 多少                 1 房子 房子 多少
+0.25（现配置）   房子                     房子 多少                 1 房子 房子 多少
+0.20             房子                     房子 多少                 1 房子 多少
+0.10             这 这 房子               1 房子 多少               1 房子 多少
+0.01             这 天气 房子 开 热       1 这 房子 开 几 多少 天   1 有 房子 用 多少 天
+vote1，门槛0.30  房子                     房子 房子 多少            房子 房子 多少
+
+居中裁剪的“房子”原三窗首选为 blank/房子/blank，均值 0.269583：
+未达到 0.30，达到 0.25，因此这次是恢复已有弱候选，不是学到了新动作。
+居中裁剪按项目词级 WER 从 1.00 变为 0.75；上半身仍为 0.50。
+WER 不是准确率。0.10 在上半身增加错误“1”但 WER 仍为 0.50，
+说明不能只看总 WER 或输出长度，也必须核对漏词、错词、重复词及语义。
+
+数据集控制中 0.25 与原配置的最终词序列相同；0.20 额外出现“文”，
+该控制本轮没有 GT 对照，不能仅凭输出变化将其判断为正确恢复或误词。
+所有策略在合成静止控制均无发布词，仅能验证这个零运动条件。
+
+四、blank 数量和 EOF 范围
+
+对相同窗口，全部 2001 类分数逐位相同，非 EOF 原始 blank 首选数也相同。
+居中裁剪 baseline 没有词，当前引擎 finish 不 flush，仅计算 28 窗；
+0.25 已有词后自然 EOF flush，共 30 窗；新增两窗原始首选都是 blank。
+因此当前配置在这条输入上原始 blank 总数甚至是 28，而 baseline 是 26，
+不能将不同窗口总数的 blank 数直接当作策略好坏，也不能把未计算窗口算 blank。
+“房子”的恢复在共同的非 EOF 范围内已经发生，不是额外尾部窗口制造的词。
+
+五、验证及产物
+
+相关回归：tests/test_slrt_protocol.py、test_slrt_stream.py、
+test_realtime_engine.py、test_realtime_segment.py，48 passed（5.38 s）。
+run-20261128/manifest.json：运行、权重、源码、输入与参数身份。
+run-20261128/script-source.txt：实际运行时脚本快照。
+run-20261128/results.json：全部 30 组推理记录，不包含 GT。
+run-20261128/evaluation.json：单独事后评价及相同窗口概率一致性核验。
+run-20261128/<输入>/<策略>/：probabilities、windows、word-decisions、events、summary。
+run-20261128/profiles/：各实验完整配置，仅 0.25 被应用到运行服务。
+deployment/：配置前后备份、配置 SHA、服务就绪证据和进程记录。
+
+运行目录中 manifest 的 production_config_sha256_before/after 记录的是“实验期间未修改服务”。
+之后的 0.25 部署是另一个阶段，以 deployment/change.json 和 status-after.json 为准。
+推理字段 recovered_by_soft_blank 只统计曾用补偿分支的 final run，
+不是“相对 baseline 新增的正确词数”，也不是模型召回率。
+
+复现实验（项目根目录，输出目录必须新建；不修改运行服务）：
+/media/dglguser/datadisk/software/anaconda3/envs/signlanguage-bridge/bin/python question/08-blank-recall/run_blank_recall.py --config question/08-blank-recall/deployment/slrt-before.json --output question/08-blank-recall/run-new
+
+事后评价：
+/media/dglguser/datadisk/software/anaconda3/envs/signlanguage-bridge/bin/python question/08-blank-recall/evaluate_results.py --run question/08-blank-recall/run-new
+
+入口脚本在首轮完成后增加了 --config 选项，以便服务已改为 0.25 后仍可从原 0.30 备份复现；
+首轮当时的源码由 script-source.txt 单独保留，不能用后来入口的 SHA 否定首轮快照。
+
+回退方式：把 deployment/slrt-before.json 恢复到 artifacts/linux-runtime/slrt.json，
+在识别会话结束后，使用现有 Conda Python 运行 artifacts/linux-runtime/manage.py restart --service recognition。
+
+验收范围：0.25 的局部恢复已经核验；整句“你 房子 人 多少”仍未通过；
+现场摄像头、新签者、真实静止与过渡动作误词率均待验证。

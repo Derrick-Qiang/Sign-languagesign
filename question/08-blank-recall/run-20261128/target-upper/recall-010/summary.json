@@ -1,0 +1,19 @@
+{
+  "case": "target-upper",
+  "profile": "recall-010",
+  "published_gloss": [
+    "1",
+    "房子",
+    "多少"
+  ],
+  "decoded_gloss": [
+    "1",
+    "房子",
+    "多少"
+  ],
+  "model_windows": 30,
+  "raw_blank_top1": 18,
+  "non_eof_model_windows": 28,
+  "blocked_word_events": 0,
+  "recovered_by_soft_blank": 3
+}

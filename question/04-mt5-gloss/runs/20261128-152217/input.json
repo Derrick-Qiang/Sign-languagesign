@@ -1,0 +1,15 @@
+{
+  "glosses": [
+    "房子",
+    "找",
+    "刚才",
+    "是",
+    "不是",
+    "桌子",
+    "这"
+  ],
+  "exact_text": "房子 找 刚才 是 不是 桌子 这",
+  "prompt": null,
+  "pose_or_video_supplied": false,
+  "mode": "out_of_protocol_text_input_probe"
+}
