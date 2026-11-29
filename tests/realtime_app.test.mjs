@@ -9,9 +9,9 @@ import {t as uiText,getLanguage,initLanguage} from '../slbridge/animation/web/co
 // Exercise the real page handler with isolated device/network collaborators.
 test('page start forwards the current assistance opt-in',async()=>{
   const source=await readFile(new URL('../slbridge/animation/web/communication/realtime-app.mjs',import.meta.url),'utf8');
-  const nodes=new Map(),calls=[];
+  const nodes=new Map(),calls=[];let connected=true;
   const node=()=>({dataset:{},style:{},classList:{toggle(){}},videoWidth:640,videoHeight:480,
-    clientWidth:640,clientHeight:480,checked:false,addEventListener(){},replaceChildren(){},pause(){},
+    clientWidth:640,clientHeight:480,checked:false,handlers:{},addEventListener(type,fn){this.handlers[type]=fn;},replaceChildren(){},pause(){},
     removeAttribute(){},load(){},getBoundingClientRect(){return{x:0,y:0};}});
   const get=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);};
   class Client{
@@ -23,14 +23,21 @@ test('page start forwards the current assistance opt-in',async()=>{
     fullRegion:()=>({x:0,y:0,width:1,height:1}),videoRect:()=>({x:0,y:0,width:640,height:480}),effectiveRegionRect,selectRegion(){},upperBodyRegion:()=>({x:0.05,y:0.02,width:0.9,height:0.9}),
     document:{getElementById:get,createElement:node,hidden:false,addEventListener(){}},
     navigator:{mediaDevices:{}},window:{addEventListener(){}},ResizeObserver:class{observe(){}},
-    fetch:async()=>({ok:true,json:async()=>({ready:true,features:{llm_assistance:true}})}),
+    fetch:async()=>({ok:true,json:async()=>connected?{ready:true,features:{llm_assistance:true}}:{ready:false}}),
     setTimeout:()=>1,clearTimeout(){},URL,console};
   vm.runInNewContext(source.replace(/^import .*;\r?\n/gm,''),{...context,t:uiText,getLanguage,initLanguage});
+  await new Promise(resolve=>setImmediate(resolve));
   get('full').onclick();
   for(const checked of [false,true]){
-    get('assistance').checked=checked;await get('start').onclick();
+    get('assistance').checked=checked;get('assistance').handlers.change();await get('start').onclick();
     assert.equal(calls.at(-1).assistance,checked);
   }
+  connected=false;get('retry').onclick();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(get('assistance-choice').hidden,true);
+  connected=true;get('retry').onclick();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(get('assistance-choice').hidden,false);
+  await get('start').onclick();
+  assert.equal(calls.at(-1).assistance,true);
 });
 
 test('the real resize callback hides selection through a zero-size layout and restores it',async()=>{

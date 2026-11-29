@@ -4,5 +4,10 @@
   "pause_seconds": 0.8,
   "max_seconds": 8,
   "queue_size": 16,
-  "llm": {"enabled": false}
+  "llm": {
+    "enabled": false,
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "thinking": "disabled"
+  }
 }

@@ -6,7 +6,7 @@ import json
 import re
 from urllib.parse import urlsplit, urlunsplit
 
-from fastapi import HTTPException, WebSocket
+from fastapi import HTTPException, Query, Response, WebSocket
 from starlette.websockets import WebSocketDisconnect
 
 MAX_MESSAGE_BYTES = 256 * 1024
@@ -14,17 +14,21 @@ MAX_MESSAGE_BYTES = 256 * 1024
 
 def mount_live_bridge(app, gateway, *, connector=None):
     @app.get('/v1/communication/realtime/assistance/{job_id}')
-    async def advice_result(job_id: str):
+    async def advice_result(job_id: str, response: Response,
+                            wait_seconds: int = Query(0, ge=0, le=15)):
         if gateway is None or not re.fullmatch(r'[0-9a-f]{32}',job_id):
             raise HTTPException(404,'Unknown assistance job')
         try:
             async with gateway.client() as client:
-                response = await client.get('/v3/realtime/assistance/'+job_id,timeout=3)
-                if response.status_code != 200:
+                reply = await client.get('/v3/realtime/assistance/'+job_id, timeout=wait_seconds+3,
+                                         params={'wait_seconds': wait_seconds} if wait_seconds else None)
+                if reply.status_code == 404:
                     raise HTTPException(404,'Unknown or expired assistance job')
-                data = response.json()
+                reply.raise_for_status()
+                data = reply.json()
+                response.headers['Cache-Control'] = 'no-store'
                 return {k:v for k,v in data.items() if k in {'job_id','status','text','model','session_id',
-                    'source_epoch','utterance_id','revision','latency_ms','reason'}}
+                    'source_epoch','utterance_id','revision','queue_wait_ms','latency_ms','reason','kind','candidate_used'}}
         except HTTPException:
             raise
         except Exception as error:
@@ -76,8 +80,12 @@ def mount_live_bridge(app, gateway, *, connector=None):
                         await upstream.send(text)
 
                 async def receive_events():
+                    from websockets.exceptions import ConnectionClosedOK
                     while True:
-                        message = await upstream.recv()
+                        try:
+                            message = await upstream.recv()
+                        except ConnectionClosedOK:
+                            return
                         if not isinstance(message,str) or len(message.encode('utf-8')) > MAX_MESSAGE_BYTES:
                             raise ValueError('Invalid upstream message')
                         await websocket.send_text(message)

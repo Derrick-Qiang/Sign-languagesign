@@ -70,3 +70,11 @@ def test_assistance_is_an_explicit_optional_boolean():
     start=dict(type='start',protocol=p.PROTOCOL,sign_language='csl',source_epoch=3,fps=30,assistance=True)
     assert p.validate_start(start)['assistance'] is True
     with pytest.raises(ValueError):p.validate_start(dict(start,assistance='true'))
+
+
+def test_sampling_trace_is_an_explicit_optional_boolean():
+    start = dict(type='start', protocol=p.PROTOCOL, sign_language='csl', source_epoch=3, fps=30)
+    assert p.validate_start(start) == start
+    assert p.validate_start(dict(start, sampling_trace=True))['sampling_trace'] is True
+    with pytest.raises(ValueError, match='sampling_trace'):
+        p.validate_start(dict(start, sampling_trace='true'))

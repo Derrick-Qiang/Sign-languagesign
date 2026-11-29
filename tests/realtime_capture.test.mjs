@@ -3,14 +3,23 @@ import assert from 'node:assert/strict';
 import * as module from '../slbridge/animation/web/communication/realtime-capture.mjs';
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
-function harness({contextMissing=false}={}){
+function harness({contextMissing=false,observeMedia=false}={}){
   let clock=0,next,blobCallback,timerId=0;const sent=[],draws=[],metrics=[],errors=[],timers=new Map();
+  let mediaCallback,mediaRequests=0;const cancelledMedia=[],samples=[];
+  const video={videoWidth:640,videoHeight:320,readyState:4,currentTime:0};
+  if(observeMedia){
+    video.requestVideoFrameCallback=fn=>{mediaCallback=fn;return ++mediaRequests;};
+    video.cancelVideoFrameCallback=id=>cancelledMedia.push(id);
+  }
   const canvas={width:0,height:0,getContext:()=>contextMissing?null:({fillRect(){},drawImage(...args){draws.push(args);}}),toBlob:callback=>blobCallback=callback};
-  const capture=new module.LiveFrameCapture({video:{videoWidth:640,videoHeight:320,readyState:4},
+  const capture=new module.LiveFrameCapture({video,
     makeCanvas:()=>canvas,now:()=>clock,requestFrame:fn=>{next=fn;return 1;},cancelFrame(){},
     encodeBlob:async()=> 'jpeg-data',onFrame:frame=>{sent.push(frame);return true;},onMetrics:value=>metrics.push(value),
-    onError:value=>errors.push(value),setTimer:fn=>{timers.set(++timerId,fn);return timerId;},clearTimer:id=>timers.delete(id)});
-  return {capture,canvas,sent,draws,metrics,errors,callback:()=>blobCallback,
+    onSampling:(stage,data)=>samples.push({stage,...data}),onError:value=>errors.push(value),
+    setTimer:fn=>{timers.set(++timerId,fn);return timerId;},clearTimer:id=>timers.delete(id)});
+  return {capture,canvas,sent,draws,metrics,errors,samples,cancelledMedia,callback:()=>blobCallback,
+    present(time,count,now){video.currentTime=time;mediaCallback(now,{mediaTime:time,presentedFrames:count});},
+    mediaRequests:()=>mediaRequests,
     step(time){clock=time;next?.();},watch(time){clock=time;const jobs=[...timers.values()];timers.clear();for(const fn of jobs)fn();},
     deliver(){blobCallback?.(new Blob(['frame']));}};
 }
@@ -94,4 +103,28 @@ test('EOF and stop publish the final current-session metrics before invalidation
     await h.capture[ending]();
     assert.equal(h.metrics.at(-1).missedSlots,2);assert.equal(h.metrics.at(-1).capturedFrames,2);
   }
+});
+
+test('sampling diagnostics observe media identity and busy slots without changing frame scheduling',async()=>{
+  const h=harness({observeMedia:true}),region={x:0,y:0,width:1,height:1};
+  h.capture.start({fps:30,region});
+  assert.equal(h.mediaRequests(),0);
+  assert.equal(h.samples.length,0);
+  h.capture.stop();
+  h.capture.start({fps:30,region,samplingTrace:true});
+  h.present(.02,7,25);
+  h.step(40);h.step(45);
+  h.deliver();await tick();
+  h.step(75);h.deliver();await tick();
+  h.capture.stop();
+  assert.deepEqual(h.sent.map(frame=>frame.index),[0,2]);
+  const waits=h.samples.filter(row=>row.stage==='slot_wait');
+  assert.deepEqual(waits,[{stage:'slot_wait',frame_index:1,reason:'encoder_busy'}]);
+  const captured=h.samples.find(row=>row.stage==='capture_attempt'&&row.frame_index===2);
+  assert.equal(captured.skipped_slots,1);
+  assert.equal(captured.presented_frames,7);
+  assert.equal(captured.media_time,.02);
+  assert.equal(captured.observation_age_ms,50);
+  assert.equal(h.samples.at(-1).stage,'capture_end');
+  assert.deepEqual(h.cancelledMedia,[2]);
 });

@@ -13,7 +13,7 @@ function harness({fetcher,now=()=>200,onUpdate}={}){
   const c=new module.RealtimeClient({url:'ws://local',makeSocket:()=>new Socket(),now,fetcher,onUpdate});
   let sequence=0;
   const event=(type,data={})=>({type,protocol:'csl-realtime-v1',session_id:'session',source_epoch:c.epoch,sequence:sequence++,...data});
-  async function start(){const pending=c.start({fps:30});const socket=sockets.at(-1);socket.open();socket.event(event('ready',{capabilities:{}}));await pending;return socket;}
+  async function start(capabilities={},options={}){const pending=c.start({fps:30,...options});const socket=sockets.at(-1);socket.open();socket.event(event('ready',{capabilities}));await pending;return socket;}
   return {c,sockets,event,start};
 }
 
@@ -121,6 +121,68 @@ test('a new source rejects late advice and invalid job IDs never become URLs',as
   const oldEpoch=h.c.epoch;h.c.stop();
   resolve({ok:true,json:async()=>({job_id:'a'.repeat(32),session_id:'session',source_epoch:oldEpoch,utterance_id:0,revision:1,status:'risk',text:'旧建议'})});
   await new Promise(r=>setImmediate(r));assert.equal(h.c.snapshot().captions[0].advice?.status,'cancelled');
+});
+
+test('two word segments keep their own drafts after native finish',async()=>{
+  const replies=new Map();
+  const h=harness({fetcher:url=>new Promise(resolve=>replies.set(url.split('/').at(-1),resolve))});
+  const socket=await h.start({sentence_translation:false,gloss_drafts:true});
+  const epoch=h.c.epoch, ids=['a'.repeat(32),'b'.repeat(32)];
+  socket.event(h.event('word_segment',{utterance_id:0,glosses:['我','好']}));
+  socket.event(h.event('assistance',{kind:'gloss_draft',utterance_id:0,revision:1,status:'pending',job_id:ids[0]}));
+  socket.event(h.event('word_segment',{utterance_id:1,glosses:['谢谢']}));
+  socket.event(h.event('assistance',{kind:'gloss_draft',utterance_id:1,revision:1,status:'pending',job_id:ids[1]}));
+  socket.event(h.event('summary',{frames_processed:20}));socket.event(h.event('finished'));
+  for(const n of [1,0]){
+    assert.equal(typeof replies.get(ids[n]),'function');
+    replies.get(ids[n])({ok:true,json:async()=>({kind:'gloss_draft',job_id:ids[n],session_id:'session',
+      source_epoch:epoch,utterance_id:n,revision:1,status:'draft',text:n===0?'我好。':'谢谢。'})});
+  }
+  await new Promise(resolve=>setImmediate(resolve));
+  const state=h.c.snapshot();
+  assert.equal(state.status,'stopped');
+  assert.deepEqual(state.wordSegments.map(row=>[row.glosses,row.draft.text]),[
+    [['我','好'],'我好。'],[['谢谢'],'谢谢。']]);
+});
+
+test('a draft uses the negotiated wait and its metadata enters the trace after recognition stops',async()=>{
+  let reply;
+  const requests=[],trace=[];
+  const h=harness({fetcher:url=>{requests.push(url);return new Promise(resolve=>reply=resolve);}});
+  h.c.onSampling=(stage,fields)=>trace.push({stage,...fields});
+  const s=await h.start({sentence_translation:false,assistance_wait:true},{samplingTrace:true});
+  const job_id='d'.repeat(32),source_epoch=h.c.epoch;
+  s.event(h.event('word_segment',{utterance_id:0,glosses:['房子']}));
+  s.event(h.event('assistance',{kind:'gloss_draft',utterance_id:0,revision:1,status:'pending',job_id}));
+  s.event(h.event('summary',{frames_processed:30}));s.event(h.event('finished'));
+  assert.deepEqual(requests,[`/v1/communication/realtime/assistance/${job_id}?wait_seconds=15`]);
+  reply({ok:true,json:async()=>({kind:'gloss_draft',job_id,session_id:'session',source_epoch,
+    utterance_id:0,revision:1,status:'draft',text:'房子。',queue_wait_ms:22,latency_ms:3100})});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(h.c.snapshot().wordSegments[0].draft.text,'房子。');
+  assert.equal(trace.at(-2).stage,'ws_end');
+  assert.equal(trace.at(-1).stage,'assistance_result');
+  assert.equal(trace.at(-1).status,'draft');
+  assert.equal(trace.at(-1).queue_wait_ms,22);
+  assert.equal(trace.at(-1).latency_ms,3100);
+  assert.equal(Object.hasOwn(trace.at(-1),'text'),false);
+});
+
+test('clearing a word segment drops its pending draft without stopping capture',async()=>{
+  let resolve;
+  const h=harness({fetcher:()=>new Promise(done=>resolve=done)});
+  const socket=await h.start({sentence_translation:false,gloss_drafts:true});
+  const job_id='c'.repeat(32),source_epoch=h.c.epoch;
+  socket.event(h.event('word_segment',{utterance_id:0,glosses:['我']}));
+  socket.event(h.event('assistance',{kind:'gloss_draft',utterance_id:0,revision:1,status:'pending',job_id}));
+  assert.equal(h.c.snapshot().wordSegments[0].draft?.status,'pending');
+  h.c.clearWordSegments();
+  resolve({ok:true,json:async()=>({kind:'gloss_draft',job_id,session_id:'session',source_epoch,
+    utterance_id:0,revision:1,status:'draft',text:'旧草稿。'})});
+  await new Promise(done=>setImmediate(done));
+  assert.deepEqual(h.c.snapshot().wordSegments,[]);
+  assert.equal(socket.readyState,1);
+  h.c.stop();
 });
 
 test('deferred previous sentence and a rejected next sentence preserve earlier history',async()=>{
@@ -258,4 +320,16 @@ test('source provenance stays local and each caption retains the source of its o
   const rows=h.c.snapshot().captions;assert.equal(rows[0].source.kind,'training_replay');
   assert.equal(rows[1].source.kind,'camera');assert.equal(rows[0].source.annotation,undefined);
   assert.equal(rows[0].text,'实际机器结果');h.c.stop();
+});
+
+test('a late older-utterance sentence cannot replace the current main caption but is kept in history',async()=>{
+  const h=harness(),s=await h.start();
+  s.event(h.event('word',{utterance_id:1,event_id:'n',status:'partial',gloss:'新句'}));
+  s.event(h.event('sentence',{utterance_id:1,revision:1,status:'committed',text:'当前句'}));
+  s.event(h.event('sentence',{utterance_id:0,revision:1,status:'committed',text:'迟到旧句'}));
+  const state=h.c.snapshot();
+  assert.equal(state.currentCaption.text,'当前句');
+  assert.equal(state.draft.text,'当前句');
+  const texts=state.captions.map(item=>item.original_text);
+  assert.ok(texts.includes('当前句')&&texts.includes('迟到旧句'));h.c.stop();
 });

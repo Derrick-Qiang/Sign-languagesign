@@ -43,7 +43,8 @@ def parse_message(text):
 
 def validate_start(data):
     required = {'type', 'protocol', 'sign_language', 'source_epoch', 'fps'}
-    if not isinstance(data, dict) or not required <= set(data) or set(data)-required-{'assistance'}:
+    switches = {'assistance', 'sampling_trace'}
+    if not isinstance(data, dict) or not required <= set(data) or set(data)-required-switches:
         raise ValueError('Invalid live start fields')
     if data['type'] != 'start' or data['protocol'] != PROTOCOL or data['sign_language'] != 'csl':
         raise ValueError('Unsupported live protocol or language')
@@ -51,10 +52,20 @@ def validate_start(data):
         raise ValueError('Invalid source epoch')
     if not _number(data['fps'], 10, 60):
         raise ValueError('Capture FPS must be between 10 and 60')
-    if 'assistance' in data and type(data['assistance']) is not bool:
-        raise ValueError('assistance must be an explicit boolean')
+    for field in switches:
+        if field in data and type(data[field]) is not bool:
+            raise ValueError(f'{field} must be an explicit boolean')
 
     return dict(data)
+
+
+def boundary_request_id(data):
+    if set(data) == {'type'}:
+        return None  # Older clients send a bare boundary.
+    request_id = data.get('request_id')
+    if set(data) != {'type', 'request_id'} or type(request_id) is not int or not 1 <= request_id < 2**31:
+        raise ValueError('Invalid boundary request ID')
+    return request_id
 
 
 @dataclass(frozen=True)

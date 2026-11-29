@@ -17,6 +17,7 @@ def config(tmp_path,**changes):
 
 class Runtime:
     info={}
+    vocabulary=('<blank>', '我')
     def __init__(self,*args):self.closed=False
     def predict(self,*args):return None
     def clear_frame_cache(self):pass
@@ -98,3 +99,55 @@ def test_live_config_accepts_long_training_utterances_and_rejects_out_of_range(t
 def test_live_config_accepts_the_adaptive_stride_switch(tmp_path):
     assert config(tmp_path,adaptive_stride=True).adaptive_stride is True
     with pytest.raises(ValueError):config(tmp_path,adaptive_stride='yes')
+
+
+def test_words_only_realtime_works_without_an_offline_model(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from slbridge.slrt import pose
+
+    class Frontend:
+        info = {}
+
+        def __init__(self, config):
+            self.extractor = SimpleNamespace(reset_detection=lambda: None)
+
+        @classmethod
+        def from_shared(cls, config, extractor):
+            frontend = cls(config)
+            frontend.extractor = extractor
+            return frontend
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(pose, 'RTMPoseExperimentalFrontend', Frontend)
+    monkeypatch.setenv('WB_PROXY_API_KEY', 'test-key-no-request')
+    service = m.RealtimeService(None, config(tmp_path, sentence_translation=False),
+                                runtime_factory=Runtime)
+    try:
+        service.warmup()
+        status = service.status()
+        assert status['ready'] and status['features']['sentence_translation'] is False
+        assert status['pipeline']['translation_model_id'] is None
+        session = service.create_session(dict(source_epoch=1, fps=30))
+        session.start()
+        session.finish()
+        assert session.join(3)
+        ready = next(event for event in session.poll() if event['type'] == 'ready')
+        assert ready['capabilities']['sentence_translation'] is False
+    finally:
+        service.close()
+
+    with_drafts = m.RealtimeService(None, config(tmp_path, sentence_translation=False, llm={'enabled': True}),
+                                    runtime_factory=Runtime)
+    try:
+        with_drafts.warmup()
+        assert with_drafts.status()['features']['gloss_drafts'] is True
+        session = with_drafts.create_session(dict(source_epoch=2, fps=30, assistance=True))
+        session.start()
+        session.finish()
+        assert session.join(3)
+        ready = next(event for event in session.poll() if event['type'] == 'ready')
+        assert ready['capabilities']['gloss_drafts'] is True
+    finally:
+        with_drafts.close()

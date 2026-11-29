@@ -3,6 +3,7 @@ from pathlib import Path
 import asyncio
 import tempfile
 
+import httpx
 from fastapi import HTTPException, Query, Request
 from fastapi.responses import FileResponse, Response
 from starlette.requests import ClientDisconnect
@@ -14,6 +15,7 @@ _STATIC = {'index.html', 'assist.html', 'meeting.html', 'app.js', 'product.css',
            'meeting-app.js', 'meeting.css', 'selection.mjs', 'screen-capture.mjs', 'caption-session.mjs',
            'realtime.html', 'realtime.css', 'realtime-app.mjs', 'realtime-client.mjs', 'realtime-capture.mjs', 'realtime-demo.mjs',
            'conversation-transfer.mjs', 'i18n.mjs', 'embed.mjs', 'shell.html', 'shell.js',
+           'llm-settings.html', 'llm-settings.css', 'llm-settings.mjs',
            'review.html', 'review.css', 'review-app.mjs'}
 
 
@@ -28,6 +30,27 @@ def mount_communication_routes(app, gateway, *, demo_catalog=None):
         if name not in _STATIC or not (_WEB/name).is_file():
             raise HTTPException(404, 'Unknown product resource')
         return FileResponse(_WEB/name, headers={'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff'})
+
+    @app.api_route('/v1/config/llm', methods=['GET','PUT'])
+    async def llm_config(request: Request):
+        if gateway is None or not getattr(gateway,'base_url',None):
+            if request.method == 'GET':
+                return {'configured': False, 'reason': 'recognition_not_configured', 'restart_required': False}
+            raise HTTPException(503, '识别服务尚未配置')
+        headers = {}
+        if request.headers.get('content-type'):
+            headers['Content-Type'] = request.headers['content-type']
+        token = getattr(gateway,'token',None)
+        if token:
+            headers['Authorization'] = 'Bearer '+token
+        try:
+            async with httpx.AsyncClient(base_url=gateway.base_url, timeout=10, trust_env=False) as client:
+                upstream = await client.request(request.method, '/v1/config/llm',
+                                                content=await request.body() or None, headers=headers)
+        except httpx.HTTPError as error:
+            raise HTTPException(503, '识别服务暂不可用') from error
+        return Response(content=upstream.content, status_code=upstream.status_code,
+                        media_type=upstream.headers.get('content-type','application/json').split(';')[0])
 
     @app.get('/v1/communication/recognition')
     async def recognition_status():

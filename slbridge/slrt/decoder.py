@@ -6,6 +6,9 @@ import math
 import numpy as np
 
 
+_SHORT_BLANK_SECONDS = .200001
+
+
 class IncrementalGlossDecoder:
     """Center vote requires future *arrived* windows; only EOS repeats the edge.
 
@@ -32,10 +35,18 @@ class IncrementalGlossDecoder:
         self._pending = deque()
         self._left = deque(maxlen=self.vote_size // 2)
         self._first = self._last = self._active = None
+        self._held_blank = False
         self._next_id = 0
         self._flushed = False
 
-    def push(self, probabilities, *, anchor_time, available_time, evidence_range):
+    def discard_pending_context(self):
+        """Start voting again without splitting an already-decoded word run."""
+        self._pending.clear()
+        self._left.clear()
+        self._first = None
+        self._held_blank = False
+
+    def push(self, probabilities, *, anchor_time, available_time, evidence_range, motion_run=None):
         if self._flushed:
             raise ValueError('reset decoder before feeding after EOS')
         p = np.asarray(probabilities, dtype=np.float32)
@@ -46,7 +57,8 @@ class IncrementalGlossDecoder:
             raise ValueError('Prediction timestamps must be finite and ordered')
         if self._last is not None and anchor_time <= self._last['time']:
             raise ValueError('Prediction anchors must strictly increase')
-        item = dict(prob=p.copy(), token=int(p.argmax()), time=float(anchor_time), available=float(available_time), evidence=tuple(evidence_range))
+        item = dict(prob=p.copy(), token=int(p.argmax()), time=float(anchor_time),
+                    available=float(available_time), evidence=tuple(evidence_range), motion_run=motion_run)
         self._first = self._first or item
         self._last = item
         self._pending.append(item)
@@ -73,25 +85,38 @@ class IncrementalGlossDecoder:
                     k, soft_blank = candidate, True
             p = float(np.mean([r['prob'][k] for r in window]))
             available = max(r['available'] for r in window)
-            candidates = self._candidates(mean_prob)
-            if self._active is not None and self._active['token_id'] != k:
+            self._left.append(self._pending.popleft())
+            active = self._active
+            if (active is not None and k == 0 and not self._held_blank
+                    and counts[0] < self.vote_size and center['motion_run'] is not None
+                    and center['motion_run'] == active['motion_run']
+                    and center['time'] - active['time_range'][1] <= _SHORT_BLANK_SECONDS):
+                self._held_blank = True
+                continue
+            starts_again = (self._held_blank and active is not None
+                            and (center['motion_run'] != active['motion_run']
+                                 or center['time'] - active['time_range'][1] > 2 * _SHORT_BLANK_SECONDS))
+            self._held_blank = False
+            if active is not None and (active['token_id'] != k or starts_again):
                 events.append(self._event('final', available, 'run_ended'))
                 self._active = None
             if k != 0:
                 if self._active is None:
                     self._active = dict(event_id=self._next_id, token_id=k, gloss=self.vocabulary[k],
                                         time_range=[center['time'], center['time']],
-                                        evidence_time_range=[min(r['evidence'][0] for r in window),max(r['evidence'][1] for r in window)], score_sum=0., count=0, soft_blank=False)
+                                        evidence_time_range=[min(r['evidence'][0] for r in window),max(r['evidence'][1] for r in window)],
+                                        score_sum=0., count=0, soft_blank=False, class_scores=np.zeros_like(mean_prob))
                     self._next_id += 1
                 self._active['time_range'][1] = center['time']
                 self._active['evidence_time_range'][0] = min(self._active['evidence_time_range'][0],min(r['evidence'][0] for r in window))
                 self._active['evidence_time_range'][1] = max(self._active['evidence_time_range'][1], max(r['evidence'][1] for r in window))
                 self._active['score_sum'] += p
+                self._active['class_scores'] += mean_prob
                 self._active['count'] += 1
+                self._active['motion_run'] = center['motion_run']
                 self._active['soft_blank'] = self._active['soft_blank'] or soft_blank
                 events.append(self._event('partial', available, 'soft_blank' if soft_blank else 'vote',
-                                          candidates=candidates, soft_blank=soft_blank))
-            self._left.append(self._pending.popleft())
+                                          candidates=self._candidates(mean_prob), soft_blank=soft_blank))
         return events
 
     def _candidates(self, mean_prob):
@@ -107,6 +132,8 @@ class IncrementalGlossDecoder:
 
     def _event(self, status, available, reason, *, candidates=None, soft_blank=False):
         a = self._active
+        if status == 'final':
+            candidates = self._candidates(a['class_scores'] / a['count'])
         return {k: a[k].copy() if isinstance(a[k], list) else a[k] for k in ('event_id','token_id','gloss','time_range','evidence_time_range')} | {
             'status': status, 'available_time': available, 'score': a['score_sum'] / a['count'],
             'score_type': 'uncalibrated_mean_ensemble_probability', 'candidates': candidates or [],

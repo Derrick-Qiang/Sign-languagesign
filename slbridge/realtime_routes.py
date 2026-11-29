@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import asyncio
 import hmac
+import time
 
-from fastapi import HTTPException, WebSocket
+from fastapi import HTTPException, Query, Response, WebSocket
 import re
 from starlette.websockets import WebSocketDisconnect
 
-from .realtime_protocol import FrameDecoder, PROTOCOL, parse_message, validate_start
+from .realtime_protocol import FrameDecoder, PROTOCOL, boundary_request_id, parse_message, validate_start
 
 
 def same_origin(websocket):
@@ -26,13 +27,16 @@ async def _message(websocket):
 
 def mount_realtime_routes(app, service_getter, *, bearer_token=None):
     @app.get('/v3/realtime/assistance/{job_id}')
-    async def advice_result(job_id: str):
+    async def advice_result(job_id: str, response: Response,
+                            wait_seconds: int = Query(0, ge=0, le=15)):
         service = service_getter()
         if service is None or not re.fullmatch(r'[0-9a-f]{32}',job_id):
             raise HTTPException(404,'Unknown assistance job')
-        result = service.assistance_result(job_id)
+        result = (await service.wait_assistance_result(job_id, wait_seconds)
+                  if wait_seconds else service.assistance_result(job_id))
         if result is None:
             raise HTTPException(404,'Unknown or expired assistance job')
+        response.headers['Cache-Control'] = 'no-store'
         return result
 
     @app.get('/v3/realtime')
@@ -63,20 +67,30 @@ def mount_realtime_routes(app, service_getter, *, bearer_token=None):
                     data = await asyncio.wait_for(_message(websocket), 30)
                     kind = data.get('type')
                     if kind == 'frame':
-                        frame = decoder.decode(data)
-                        if not session.submit(frame):
+                        trace = getattr(session, 'sampling_trace', None)
+                        if trace is None:
+                            accepted = session.submit(decoder.decode(data))
+                        else:
+                            started = time.perf_counter()
+                            try:
+                                frame = decoder.decode(data)
+                            except ValueError:
+                                index = data.get('index')
+                                trace.record('frame_rejected', reason='invalid_wire_frame',
+                                             frame_index=index if type(index) is int and 0 <= index < 2**31 else None)
+                                raise
+                            accepted = session.submit(frame, decode_ms=(time.perf_counter()-started)*1000)
+                        if not accepted:
                             return
-                    elif kind in {'finish','stop','ping','boundary'} and set(data) == {'type'}:
+                    elif kind == 'boundary':
+                        session.boundary(boundary_request_id(data))
+                    elif kind in {'finish','stop','ping'} and set(data) == {'type'}:
                         if kind == 'finish':
                             session.finish()
                             return
                         if kind == 'stop':
                             session.cancel('client_stop')
                             return
-                        if kind == 'boundary':
-                            if not session.boundary():
-                                return
-                            continue
                         session.emit('pong')
                     else:
                         raise ValueError('Unknown live message')

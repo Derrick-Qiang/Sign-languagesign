@@ -354,9 +354,11 @@ def create_app(
         raise ValueError("job_upload_ttl_seconds must be nonnegative or null")
     sensitive_paths = _path_variants((*catalog.values(), *defaults.cuda_dll_dirs))
     live_config = None
+    live_config_path = None
     if realtime_config is not None:
         from .realtime_service import RealtimeConfig
-        live_config = RealtimeConfig.from_file(realtime_config)
+        live_config_path = Path(realtime_config).resolve()
+        live_config = RealtimeConfig.from_file(live_config_path)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -382,8 +384,10 @@ def create_app(
                 await run_in_threadpool(shared.switch, catalog[initial_model], options=defaults)
             if live_config is not None:
                 from .realtime_service import RealtimeService, UnavailableRealtime
-                live_manager = shared.manager_for('csl') if hasattr(shared,'manager_for') else shared
-                live_service = RealtimeService(live_manager,live_config)
+                live_manager = None
+                if live_config.sentence_translation:
+                    live_manager = shared.manager_for('csl') if hasattr(shared, 'manager_for') else shared
+                live_service = RealtimeService(live_manager, live_config)
                 try:
                     await run_in_threadpool(live_service.warmup)
                     app.state.realtime = live_service
@@ -423,6 +427,8 @@ def create_app(
                        bearer_token=bearer_token)
     from .realtime_routes import mount_realtime_routes
     mount_realtime_routes(app, lambda:getattr(app.state,'realtime',None), bearer_token=bearer_token)
+    from .config_routes import mount_config_routes
+    mount_config_routes(app, path=live_config_path, initial=live_config)
 
     @app.exception_handler(ApiError)
     async def api_error(request: Request, exc: ApiError):

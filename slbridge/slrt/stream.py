@@ -19,6 +19,7 @@ class _Frame:
     packet: FramePacket
     bgr: np.ndarray
     keypoints: np.ndarray
+    motion_run: int | None
 
 
 class SLRTStream:
@@ -55,11 +56,14 @@ class SLRTStream:
         self.canonical_frames_reused = 0
         self._reset_window()
 
-    def _reset_window(self):
+    def _reset_window(self, *, preserve_voted_word=False):
         self._frames.clear()
         self._received = self._next_anchor = 0
-        self._segment += 1
-        self.decoder.reset()
+        if preserve_voted_word:
+            self.decoder.discard_pending_context()
+        else:
+            self._segment += 1
+            self.decoder.reset()
 
     def _constrain(self, p):
         if self.allowed_ids is None and self.open_class_weight == 1.:
@@ -109,7 +113,21 @@ class SLRTStream:
         self._reset_window()
         return events
 
-    def feed(self, packet: FramePacket):
+    def extract_pose(self, packet: FramePacket):
+        """Extract once so a live caller can check continuity before windowing."""
+        started = perf_counter()
+        if callable(getattr(self.frontend, 'extract_prepared', None)):
+            prepared, points = self.frontend.extract_prepared(
+                packet.image, frame_index=packet.frame_index, timestamp=packet.timestamp)
+        else:
+            prepared = None
+            points = self.frontend.extract(
+                packet.image, frame_index=packet.frame_index, timestamp=packet.timestamp)
+        self._measure('pose_ms', (perf_counter()-started)*1000)
+        return prepared, points
+
+    def feed(self, packet: FramePacket, *, pose_observation=None, preserve_voted_word=False,
+             context_only=False, motion_run=None):
         if self._closed or self._eos:
             raise RuntimeError('SLRT stream is closed/EOS; reset before feeding')
         if self._paused:
@@ -126,19 +144,17 @@ class SLRTStream:
             skipped = packet.frame_index - previous.frame_index - 1
             if skipped or packet.timestamp - previous.timestamp > self.config.max_gap_seconds:
                 self.dropped_frames += skipped
-                # Never silently reinterpret sparsely sampled frames as a dense clip.
-                events += self.interrupt('input_discontinuity')
+                # Windows and votes start again on real frames. The short-gap
+                # policy can keep the already-voted run open on the same ID.
+                if preserve_voted_word:
+                    self._reset_window(preserve_voted_word=True)
+                else:
+                    events += self.interrupt('input_discontinuity')
         self._last_packet = packet
         if self._first_source_time is None:
             self._first_source_time = packet.timestamp
         self.frames_received += 1
-        started = perf_counter()
-        prepared = None
-        if callable(getattr(self.frontend,'extract_prepared',None)):
-            prepared,kp = self.frontend.extract_prepared(packet.image,frame_index=packet.frame_index,timestamp=packet.timestamp)
-        else:
-            kp = self.frontend.extract(packet.image, frame_index=packet.frame_index, timestamp=packet.timestamp)
-        self._measure('pose_ms', (perf_counter()-started)*1000)
+        prepared, kp = self.extract_pose(packet) if pose_observation is None else pose_observation
         if kp is None:
             self.quality_rejected_frames += 1
             return events + self.interrupt('no_reliable_single_signer')
@@ -158,8 +174,13 @@ class SLRTStream:
         self._measure('frame_preprocess_ms',(perf_counter()-started)*1000)
         # Drop original high-resolution pixels from the retained frame window.
         compact_packet = FramePacket(bgr,packet.timestamp,packet.frame_index,packet.source_id)
-        self._frames.append(_Frame(self._received,compact_packet,bgr,np.array(kp,dtype=np.float32,copy=True)))
+        self._frames.append(_Frame(self._received, compact_packet, bgr,
+                                   np.array(kp, dtype=np.float32, copy=True), motion_run))
         self._received += 1
+        if context_only:
+            # Warm the left context without classifying anchors before motion.
+            self._next_anchor = self._received
+            return events
         right = self.config.window_size // 2
         while self._next_anchor + right < self._received:
             events += self._predict(eos=False)
@@ -214,7 +235,8 @@ class SLRTStream:
         if self.window_sink:
             self.window_sink(row)
         self._next_anchor += self.stride
-        return self._emit(self.decoder.push(p,anchor_time=anchor.packet.timestamp,available_time=available,evidence_range=evidence))
+        return self._emit(self.decoder.push(p, anchor_time=anchor.packet.timestamp, available_time=available,
+                                            evidence_range=evidence, motion_run=anchor.motion_run))
 
     def flush(self):
         if self._closed or self._eos:

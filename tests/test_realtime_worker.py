@@ -95,10 +95,131 @@ def test_session_event_log_records_reported_events_but_not_per_frame_acks(tmp_pa
     assert {'ready','word','sentence','finished'}<=types
     assert 'ack' not in types
     assert all(row['session_id']==s.session_id for row in rows)
+    assert list(tmp_path.glob('sampling-*')) == []
 
 
 def test_unwritable_event_log_does_not_break_the_session(tmp_path):
     blocked=tmp_path/'blocked';blocked.write_text('not a directory')
-    s,engines=session(event_log_dir=blocked)
+    s,engines=session(event_log_dir=blocked,sampling_trace=True)
     s.submit(packet(0));s.finish();assert s.join(2)
-    assert any(e['type']=='sentence' for e in s.poll())
+    events = s.poll()
+    assert any(e['type']=='sentence' for e in events)
+    assert events[-1]['type'] == 'finished'
+    assert events[-1]['sampling_trace']['status'] == 'write_failed'
+
+
+def test_full_frame_queue_preserves_boundary_and_its_prefix():
+    gate = threading.Event()
+    s, engines = session(gate,queue_size=2)
+    engines[0].boundary = lambda: engines[0].seen.append('boundary')
+    try:
+        assert s.submit(packet(0))
+        wait(lambda: engines[0].seen)
+        for index in (1,2):
+            assert s.submit(packet(index))
+        assert s.pending_frames == 2
+        assert s.boundary(1)
+        for index in (3,4,5):
+            assert s.submit(packet(index))
+        assert s.boundary(1)  # Retrying while pending must not split again.
+        assert s.pending_frames == 2 and s.input_dropped == 3
+        s.finish()
+    finally:
+        gate.set()
+    assert s.join(2)
+    assert engines[0].seen == [0,1,2,'boundary']
+    events = s.poll()
+    receipts = [e for e in events if e['type']=='boundary_ack']
+    assert len(receipts)==1 and receipts[0]['request_id']==1
+    assert receipts[0]['after_frame_index'] == receipts[0]['last_processed_frame'] == 2
+    assert events[-1]['type']=='finished'
+
+
+def test_saturation_discards_only_frames_after_the_boundary():
+    gate = threading.Event()
+    s, engines = session(gate,queue_size=2)
+    engines[0].boundary = lambda: engines[0].seen.append('boundary')
+    try:
+        s.submit(packet(0))
+        wait(lambda: engines[0].seen)
+        assert s.boundary(1)
+        for index in (1,2,3):
+            assert s.submit(packet(index))
+        assert s.input_dropped == 1 and s.pending_frames == 2
+        s.finish()
+    finally:
+        gate.set()
+    assert s.join(2)
+    assert engines[0].seen == [0,'boundary',2,3]
+
+
+def test_boundary_receipt_can_be_replayed_without_repeating_the_operation():
+    s, engines = session(queue_size=2)
+    engines[0].boundary = lambda: engines[0].seen.append('boundary') or 'empty'
+    assert s.boundary(1)
+    first = []
+    wait(lambda: first.extend(s.poll()) or any(e['type']=='boundary_ack' for e in first))
+    assert s.boundary(1)
+    s.finish()
+    assert s.join(2)
+    assert engines[0].seen == ['boundary']
+    replayed = next(e for e in s.poll() if e['type']=='boundary_ack')
+    original = next(e for e in first if e['type']=='boundary_ack')
+    assert replayed['sequence'] > original['sequence']
+    assert replayed['request_id'] == original['request_id'] == 1
+    assert replayed['outcome'] == original['outcome'] == 'empty'
+
+
+def test_boundary_backlog_reports_rejection_without_evicting_accepted_controls():
+    gate = threading.Event()
+    s, engines = session(gate, queue_size=1)
+    engines[0].boundary = lambda: engines[0].seen.append('boundary') or 'empty'
+    try:
+        assert s.submit(packet(0))
+        wait(lambda: engines[0].seen)
+        for request_id in range(1, 9):
+            assert s.boundary(request_id)
+        assert not s.boundary(9)
+        s.finish()
+    finally:
+        gate.set()
+    assert s.join(2)
+    receipts = {e['request_id']: e['status'] for e in s.poll() if e['type'] == 'boundary_ack'}
+    assert receipts == {**dict.fromkeys(range(1, 9), 'processed'), 9: 'rejected'}
+    assert engines[0].seen == [0] + ['boundary'] * 8
+    assert s.input_dropped == 0
+
+
+def test_opt_in_trace_identifies_queue_eviction_and_survives_stop(tmp_path):
+    gate = threading.Event()
+    s, engines = session(gate, queue_size=1, event_log_dir=tmp_path, sampling_trace=True)
+    path = tmp_path / f'sampling-{s.session_id}.jsonl'
+    try:
+        for index in (0,1,2):
+            assert s.submit(packet(index), decode_ms=1)
+            if index == 0:
+                wait(lambda: engines[0].seen)
+        assert not path.exists()
+        s.cancel('client_stop')
+    finally:
+        gate.set()
+    assert s.join(2)
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    assert rows[0]['records'] == len(rows)-1 and rows[0]['omitted_records'] == 0
+    drops = [(row['frame_index'],row['reason']) for row in rows if row['stage']=='frame_drop']
+    assert drops == [(1,'queue_evicted'),(2,'client_stop')]
+    assert [row['frame_index'] for row in rows if row['stage'] == 'frame_processed'] == [0]
+    assert rows[-1]['reason'] == 'client_stop'
+    assert s.poll()[-1]['sampling_trace']['status'] == 'saved'
+
+
+def test_sampling_trace_buffer_reports_omitted_records(tmp_path):
+    from slbridge.realtime_trace import SamplingTrace
+
+    trace = SamplingTrace(tmp_path, session_id='trial', source_epoch=2, limit=2)
+    for frame_index in range(3):
+        trace.record('frame_ingress', frame_index=frame_index)
+    assert trace.write()['status'] == 'saved'
+    rows = [json.loads(line) for line in trace.path.read_text().splitlines()]
+    assert rows[0]['omitted_records'] == 1
+    assert [row['frame_index'] for row in rows[1:]] == [1,2]

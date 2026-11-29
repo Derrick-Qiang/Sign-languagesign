@@ -71,3 +71,77 @@ def test_advice_polling_keeps_backend_tokens_off_the_browser():
         result=client.get('/v1/communication/realtime/assistance/'+'a'*32)
         assert result.status_code==200 and result.json()['status']=='risk'
         assert 'private-token' not in result.text and 'never-forward' not in result.text
+
+
+def test_gloss_draft_polling_forwards_the_browser_binding_and_candidate_flag():
+    job_id = 'b' * 32
+    public = {
+        'job_id': job_id,
+        'kind': 'gloss_draft',
+        'session_id': 'realtime-1',
+        'source_epoch': 7,
+        'utterance_id': 3,
+        'revision': 1,
+        'status': 'draft',
+        'text': '房子里有多少人？',
+        'candidate_used': True,
+        'queue_wait_ms': 42,
+    }
+    def respond(request):
+        assert request.url.params.get('wait_seconds') == '15'
+        return httpx.Response(200, json={**public, 'word_evidence': ['never-forward']})
+
+    transport = httpx.MockTransport(respond)
+    gateway = RecognitionGateway('http://127.0.0.1:8765', transport=transport)
+    app = FastAPI()
+    live.mount_live_bridge(app, gateway)
+    with TestClient(app) as client:
+        response = client.get(f'/v1/communication/realtime/assistance/{job_id}', params={'wait_seconds':15})
+        assert response.status_code == 200
+        assert response.headers['Cache-Control'] == 'no-store'
+        assert response.json() == public
+        assert client.get(f'/v1/communication/realtime/assistance/{job_id}', params={'wait_seconds':16}).status_code == 422
+
+
+def test_live_bridge_delivers_boundary_receipt_and_closes_cleanly_after_finish():
+    from websockets.exceptions import ConnectionClosedOK
+    from websockets.frames import Close
+
+    sent = []
+
+    class Upstream:
+        def __init__(self):
+            self.messages = asyncio.Queue()
+
+        async def send(self, value):
+            data = json.loads(value)
+            sent.append(data)
+            if data['type'] == 'boundary':
+                await self.messages.put(dict(type='boundary_ack', request_id=data['request_id']))
+            if data['type'] == 'finish':
+                await self.messages.put(dict(type='finished'))
+                await self.messages.put(None)
+
+        async def recv(self):
+            message = await self.messages.get()
+            if message is None:
+                raise ConnectionClosedOK(Close(1000, ''), Close(1000, ''), True)
+            return json.dumps(message)
+
+    @asynccontextmanager
+    async def connect(url, **kwargs):
+        yield Upstream()
+
+    app = FastAPI()
+    live.mount_live_bridge(app, SimpleNamespace(base_url='http://127.0.0.1:8765', token=None), connector=connect)
+    boundary = dict(type='boundary', request_id=1)
+    finish = dict(type='finish')
+    with TestClient(app) as client:
+        with client.websocket_connect('/v1/communication/realtime') as ws:
+            ws.send_json(boundary)
+            ws.send_json(finish)
+            assert ws.receive_json() == dict(type='boundary_ack', request_id=1)
+            assert ws.receive_json() == dict(type='finished')
+            with pytest.raises(WebSocketDisconnect):
+                ws.receive_json()
+    assert sent == [boundary, finish]

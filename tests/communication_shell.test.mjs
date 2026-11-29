@@ -44,23 +44,23 @@ async function shellHarness({hash=''}={}){
   }finally{/* cleanup is returned to the test */}
 }
 
-test('boot loads the meeting view into frame A and marks only that nav item active',async()=>{
+test('the default landing opens realtime recognition and highlights its navigation link',async()=>{
   const shell=await shellHarness();
   try{
-    assert.match(shell.el('frame-a').src,/meeting\.html\?embed=1$/);
+    assert.match(shell.el('frame-a').src,/realtime\.html\?embed=1$/);
     assert.equal(shell.el('frame-a').hidden,false);
     assert.equal(shell.el('frame-b').hidden,true);
-    assert.equal(shell.el('nav-meeting').getAttribute('aria-current'),'page');
-    assert.equal(shell.el('nav-realtime').getAttribute('aria-current'),undefined);
+    assert.equal(shell.el('nav-meeting').getAttribute('aria-current'),undefined);
+    assert.equal(shell.el('nav-realtime').getAttribute('aria-current'),'page');
     assert.equal(shell.el('nav-assist').getAttribute('aria-current'),undefined);
-    assert.equal(shell.el('settings-open').hidden,false);
+    assert.equal(shell.el('settings-open').hidden,true);
     shell.el('frame-a').loaded();
-    assert.equal(shell.el('nav-meeting').getAttribute('aria-current'),'page');
+    assert.equal(shell.el('nav-realtime').getAttribute('aria-current'),'page');
   }finally{shell.cleanup();}
 });
 
-test('switching navigation keeps the old view visible until the new frame finishes loading',async()=>{
-  const shell=await shellHarness();
+test('switching navigation keeps the old view visible until the new frame loads, then unloads its capture',async()=>{
+  const shell=await shellHarness({hash:'#/meeting'});
   try{
     shell.el('frame-a').loaded();
     await shell.el('nav-realtime').fire('click');
@@ -73,6 +73,7 @@ test('switching navigation keeps the old view visible until the new frame finish
     shell.el('frame-b').loaded();                            // 新页加载完成
     await sleep(320);                                        // 等待淡入后旧帧隐藏
     assert.equal(shell.el('frame-a').hidden,true);
+    assert.equal(shell.el('frame-a').src,'about:blank');
     assert.equal(shell.el('frame-b').hidden,false);
     assert.ok(shell.posted.b.some(message=>message.type==='bridge-language'&&message.language===getLanguage()));
 

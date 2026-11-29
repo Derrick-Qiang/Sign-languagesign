@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  realtime-cpu-tests:
+    # CPU-only quality gate. No model weights or GPU are downloaded; the
+    # realtime control layer is covered with fixtures and doubles.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install CPU test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy==1.26.3 pillow fastapi==0.118.0 httpx pytest opencv-python-headless \
+            python-multipart==0.0.20 uvicorn==0.37.0 websockets==15.0.1
+      - name: Python realtime stability tests
+        run: |
+          python -m pytest -q \
+            tests/test_realtime_segment.py \
+            tests/test_realtime_resync.py \
+            tests/test_realtime_engine.py \
+            tests/test_realtime_protocol.py \
+            tests/test_realtime_worker.py \
+            tests/test_realtime_service.py \
+            tests/test_realtime_routes.py \
+            tests/test_realtime_trace.py \
+            tests/test_communication_live.py \
+            tests/test_run_manifest.py
+      - name: Node realtime client and page tests
+        run: |
+          node --test tests/realtime_client.test.mjs tests/realtime_app.test.mjs \
+            tests/realtime_capture.test.mjs tests/realtime_page_recovery.test.mjs

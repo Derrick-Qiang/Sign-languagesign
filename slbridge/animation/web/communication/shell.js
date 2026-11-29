@@ -10,8 +10,15 @@ const VIEWS={
   realtime:{url:'/communicate/realtime.html?embed=1',titleKey:'r.docTitle',navKey:'c.nav.realtime',settings:false},
   assist:{url:'/communicate/assist.html?embed=1',titleKey:'a.docTitle',navKey:'c.nav.assist',settings:true},
   review:{url:'/communicate/review.html?embed=1',titleKey:'rv.docTitle',navKey:'c.nav.review',settings:false},
+  llm:{url:'/communicate/llm-settings.html?embed=1',titleKey:'l.docTitle',navKey:'c.nav.llm',settings:false},
 };
 const frames={a:null,b:null};
+const defaultView='realtime';
+const frameStatus=new WeakMap();
+const viewFromHash=()=>{
+  const name=typeof location!=='undefined'?location.hash.replace(/^#\//,''):'';
+  return Object.hasOwn(VIEWS,name)?name:defaultView;
+};
 const navLinks=()=>(typeof document!=='undefined'&&typeof document.querySelectorAll==='function')
   ?[...document.querySelectorAll('nav a[data-view-link]')]:[];
 let active='a',shown=null,pending=null,hideTimer=null;
@@ -35,54 +42,81 @@ function pushLanguage(frame){
   try{frame?.contentWindow?.postMessage({type:'bridge-language',language:getLanguage()},'*');}catch{/* frame not ready */}
 }
 
-function swapLoaded(target){
-  const view=pending;
-  if(!view||!target)return;
+function updateConnection(frame){
+  const connection=$('connection');
+  if(!connection)return;
+  const value=frameStatus.get(frame);
+  connection.textContent=value?.text||t('c.connection.connecting');
+  connection.dataset.ready=value?.ready??'';
+}
+
+function unload(frame){
+  frame.onload=null;
+  frame.inert=true;
+  frame.hidden=true;
+  frame.src='about:blank';
+  frameStatus.delete(frame);
+}
+
+function swapLoaded(request){
+  if(pending!==request)return;
+  const {target,name}=request;
   const previous=frames[active];
   active=target===frames.b?'b':'a';
-  shown=view;pending=null;
-  try{target.classList.remove('entering');}catch{/* classList unavailable in shims */}
+  shown=name;pending=null;
+  target.classList.remove('entering');
+  target.inert=false;
+  updateConnection(target);
   pushLanguage(target);
-  clearTimeout(hideTimer);
-  hideTimer=setTimeout(()=>{try{if(previous!==target)previous.hidden=true;}catch{/* gone */}},220);
+  if(previous!==target){
+    previous.inert=true;
+    hideTimer=setTimeout(()=>unload(previous),220);
+  }
 }
 
 function switchView(name,navigate=true){
-  if(!VIEWS[name])name='meeting';
-  if(name===shown&&!pending)return;
-  pending=name;
   if(navigate&&typeof location!=='undefined')location.hash='#/'+name;
+  if(name===pending?.name||name===shown&&!pending)return;
   applyChrome(name);
-  const target=frames[other(active)];
-  try{target.classList.add('entering');}catch{/* classList unavailable in shims */}
+  const target=shown?frames[other(active)]:frames.a;
+  if(name===shown){
+    pending=null;
+    unload(target);
+    return;
+  }
+  loadView(name,target);
+}
+
+function loadView(name,target){
+  clearTimeout(hideTimer);
+  const request={name,target};
+  pending=request;
+  frameStatus.delete(target);
+  target.classList.add('entering');
+  target.inert=true;
   target.hidden=false;
-  target.onload=()=>swapLoaded(target);
+  target.onload=()=>swapLoaded(request);
   target.src=VIEWS[name].url;
 }
 
-function boot(name){
-  pending=name;applyChrome(name);
-  const target=frames.a;
-  try{target.classList.add('entering');}catch{/* classList unavailable in shims */}
-  target.onload=()=>swapLoaded(target);
-  target.src=VIEWS[name].url;
-}
-
-for(const link of navLinks())link.addEventListener('click',event=>{event.preventDefault();switchView(link.dataset.viewLink);});
-if(typeof window!=='undefined')window.addEventListener('hashchange',()=>{
-  switchView((typeof location!=='undefined'?location.hash:'').replace(/^#\//,'')||'meeting',false);
+for(const link of navLinks())link.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();switchView(link.dataset.viewLink);
 });
+if(typeof window!=='undefined')window.addEventListener('hashchange',()=>switchView(viewFromHash(),false));
 if(typeof window!=='undefined')window.addEventListener('message',event=>{
-  if(event.data?.type!=='bridge-connection')return;
-  if(frames[active]&&event.source!==frames[active].contentWindow)return;
-  const connection=$('connection');
-  if(connection){connection.textContent=event.data.text;connection.dataset.ready=event.data.ready;}
+  if(event.data?.type!=='bridge-connection'||typeof event.data.text!=='string')return;
+  if(event.origin&&event.origin!==location.origin)return;
+  const frame=Object.values(frames).find(item=>item?.contentWindow===event.source);
+  if(!frame)return;
+  frameStatus.set(frame,event.data);
+  if(frame===frames[active])updateConnection(frame);
 });
 $('settings-open')?.addEventListener('click',()=>{
   try{frames[active]?.contentWindow?.postMessage({type:'bridge-open-settings'},'*');}catch{/* frame not ready */}
 });
-onChangeLanguage(()=>{applyChrome(pending||shown);pushLanguage(frames.a);pushLanguage(frames.b);});
+onChangeLanguage(()=>{applyChrome(pending?.name||shown);pushLanguage(frames.a);pushLanguage(frames.b);});
 
 frames.a=$('frame-a');frames.b=$('frame-b');
-initLanguage({docTitleKey:'m.docTitle'});
-boot((typeof location!=='undefined'?location.hash:'').replace(/^#\//,'')||'meeting');
+initLanguage({docTitleKey:'r.docTitle'});
+switchView(viewFromHash(),false);

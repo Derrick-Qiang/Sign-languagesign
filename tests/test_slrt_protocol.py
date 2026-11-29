@@ -66,6 +66,29 @@ def test_blank_separated_repeat_is_preserved_and_finalized():
     assert d.flush() == []
 
 
+def test_final_candidates_aggregate_the_whole_voted_word():
+    decoder = IncrementalGlossDecoder(('<blank>', 'A', 'B'), vote_size=1)
+    for i, scores in enumerate(((.10, .60, .30), (.05, .70, .25))):
+        decoder.push(scores, anchor_time=i / 10, available_time=i / 10, evidence_range=(0, i / 10))
+    final = decoder.flush()[-1]
+    assert [item['gloss'] for item in final['candidates']] == ['A', 'B']
+    assert [item['probability'] for item in final['candidates']] == pytest.approx([.65, .275])
+
+
+@pytest.mark.parametrize('second_motion,expected', [(1, ['A']), (2, ['A', 'A'])])
+def test_live_weak_blank_only_bridges_within_the_same_motion(second_motion, expected):
+    decoder = IncrementalGlossDecoder(('<blank>', 'A', 'B'), vote_size=3)
+    events = []
+    # The three-window vote is A, A, A, undecided, A, A, A.
+    for i, token in enumerate((1, 1, 0, 1, 2, 1, 1)):
+        scores = [.05, .05, .05]
+        scores[token] = .9
+        events.extend(decoder.push(scores, anchor_time=i / 10, available_time=i / 10,
+                                   evidence_range=(0, i / 10), motion_run=1 if i < 4 else second_motion))
+    final = [event['gloss'] for event in events + decoder.flush() if event['status'] == 'final']
+    assert final == expected
+
+
 def test_majority_vote_waits_for_future_predictions_and_ties_blank():
     d = IncrementalGlossDecoder(('<blank>', 'A', 'B'), vote_size=3)
     def push(k, i):

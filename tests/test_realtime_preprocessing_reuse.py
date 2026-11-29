@@ -2,7 +2,6 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from slbridge import realtime_engine
 from slbridge.slrt import pose,stream
 from slbridge.slrt.preprocess import canonical_frame
 from slbridge.slrt.assets import SLRTConfig
@@ -17,7 +16,7 @@ def test_live_frontend_reuses_exact_canonical_pixels_for_the_same_frame(monkeypa
     extractor=SimpleNamespace(runtime_info={'pose_device':'cpu'},_detect_stride=1,
         extract=lambda image:(np.full((1,133,2),90,np.float32),np.ones((1,133),np.float32)),reset_detection=lambda:None)
     config=SLRTConfig(device='cpu',pose_device='cpu',pose_backend='rtmpose-experimental',stride=4,vote_size=1)
-    frontend=realtime_engine._PoseTap(pose.RTMPoseExperimentalFrontend.from_shared(config,extractor))
+    frontend=pose.RTMPoseExperimentalFrontend.from_shared(config,extractor)
     class Runtime:
         vocabulary=('<blank>','test');info={}
         def predict(self,images,keypoints):
@@ -25,11 +24,14 @@ def test_live_frontend_reuses_exact_canonical_pixels_for_the_same_frame(monkeypa
     decoder=stream.SLRTStream(Runtime(),frontend,config,window_sink=lambda e:indices.append(e['source_frame_indices']))
     rng=np.random.default_rng(73)
     images=[rng.integers(0,256,(512,512,3),np.uint8) for _ in range(13)]
-    for i,image in enumerate(images):decoder.feed(FramePacket(image,i/30,i,'fixture'))
+    for i,image in enumerate(images):
+        packet=FramePacket(image,i/30,i,'fixture')
+        observation=decoder.extract_pose(packet)
+        assert observation[1].shape==(133,3)
+        decoder.feed(packet,pose_observation=observation)
     assert len(calls)==len(images)
     for window,source_indices in zip(windows,indices):
         np.testing.assert_array_equal(window,np.stack([canonical_frame(images[i]) for i in source_indices]))
-    assert frontend.last.shape==(133,3)
     decoder.close()
 
 
