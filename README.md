@@ -1,35 +1,50 @@
-# 中巴手语桥 · SignLanguage Bridge
+# SignLanguage Bridge
 
-面向中国与巴西听障人群交流的研究与演示系统。当前形态是 **Web 为主、双服务进程**：识别服务（8765）加载手语模型，产品服务（8879）提供页面、动作生成与人工核对；两边通过本机回环 HTTP/WebSocket 解耦。
+A research and demo system for communication between Chinese and Brazilian Deaf and hard-of-hearing users. The current shape is **web-first with two service processes**: a recognition service (8765) that loads sign-language models, and a product service (8879) that serves pages, motion generation and human review. The two sides are decoupled and talk only over loopback HTTP/WebSocket.
 
-**更新：2026-11-27。** 本 README 描述当前代码与本机运行配置，历史验收记录按各自日期理解。数据、模型权重、人物包与运行产物均在本地，不随 Git 分发。
+**Last updated: 2026-11-29.** This README describes the current code and the local machine configuration. Data, model weights, avatar bundles and run artifacts stay local and are not distributed through Git.
 
-## 当前能力一览
+Languages: [English](README.md) · [中文](README.zh-CN.md)
 
-| 方向 | 当前实现 | 状态边界 |
+## What changed in this revision
+
+| Area | Change | Evidence |
 |---|---|---|
-| 上传视频 → 中文 | CSL-Daily Uni-Sign pose-only stage1，完整片段推理 | 训练集拟合 198/200；未见句仅 7/200，不可演示库外句 |
-| 实时视频 → 增量词 + 句末中文 | SLRT 滑窗出 Gloss 词，句界后 Uni-Sign 补整句中文 | 训练集实时句末 197/200；出词 WER 24.09%，不作最终结果展示 |
-| 中文 → 中国手语动作 | T2G 规划 + 词动作快速组合；可选 SignSparK 完整生成 | 快速组合秒级；完整生成 GPU 串行，约 4 分钟/4 秒句 |
-| 数字人表达 | Godette v14A 运行时 GLB，动作 JSON 实时驱动 | 动作与语言质量均未验收；数字人回认不作为识别输入 |
-| 人工核对 | `/communicate/review.html` 四板块并排核对与标记导出 | 页面只读冻结产物，不产生新的识别或评测结论 |
-| 会议字幕 | 屏幕/视频分段录制、逐段提交识别、字幕历史 | 局域网 HTTP 已修复；屏幕共享需安全上下文（HTTPS 或 localhost） |
-| 巴西手语 | MediaPipe 225 维 + 12 词 RF 试点，中葡释义草案 | 未部署为实时链路，释义未核验 |
-| CE-CSL 词序列 | TFNet RGB/CTC ONNX，独立 v2/v3 API | 500 段测试语料 WER 32.80%（ONNX CUDA），非产品默认 |
+| Realtime runtime | Bounded stability work: recoverable `RESYNC` state, resync/word-gating counters, stale-sentence guard so a late old sentence no longer overwrites the current caption | [Phase 1 report](docs/reports/realtime-runtime-stability-phase1-2026-11-28.md) |
+| Realtime protocol | Optional `boundary_ack`: `boundary` messages may carry an increasing integer `request_id`; duplicates are not re-segmented, over-capacity requests are explicitly rejected, the old `{"type":"boundary"}` form still works | `slbridge/realtime_worker.py`, `slbridge/realtime_protocol.py` |
+| SLRT segmentation | Auto-boundary on real pause (`word_pause`) and on finalized words; long input is saved as `interrupted: true` instead of being delivered as a full sentence | [SLRT draft delivery](docs/reports/realtime-slrt-draft-delivery-2026-11-29.md) |
+| LLM drafts | Finalized SLRT word segments can request an asynchronous Chinese gloss draft; jobs are bound to the same utterance, word slots and connectives are validated server-side | `slbridge/gloss_draft.py`, `docs/realtime-csl.md` |
+| LLM settings UI | `/communicate/llm-settings.html` edits enable switch, base URL, model, thinking mode, timeout, `max_tokens` and API key; secret is never returned, saves apply immediately when no session is active | `slbridge/config_routes.py` (`GET/PUT /v1/config/llm`) |
+| Observability | `slbridge/run_manifest.py` records commit/branch/dirty, config and checkpoint SHA, runtime versions; realtime sampling traces on both browser and server with `scripts/summarize_realtime_trace.py` | `python -m slbridge.run_manifest --help` |
+| CI | `.github/workflows/ci.yml` runs CPU pytest plus Node client tests with no model weights downloaded | `.github/workflows/ci.yml` |
 
-## 系统架构
+## Capabilities at a glance
+
+| Direction | Current implementation | Status boundary |
+|---|---|---|
+| Uploaded video → Chinese | CSL-Daily Uni-Sign pose-only stage 1, whole-segment inference | 198/200 on training sentences; only 7/200 on unseen sentences, so sentences outside the trained set cannot be demoed |
+| Live video → incremental words + sentence-end Chinese | SLRT sliding windows emit gloss words; after a sentence boundary Uni-Sign translates the whole sentence | 197/200 on training set at sentence end; word WER 24.09%, not a final result |
+| Live video → words + optional LLM draft | SLRT words per utterance, async `gloss_draft` task bound to the same segment | Draft path verified end-to-end; semantic quality not reviewed |
+| Chinese → Chinese Sign Language motion | T2G planner plus fast word composition; optional full SignSparK generation | Fast composition is sub-second; full generation is GPU-serial, about 4 minutes per 4-second sentence |
+| Avatar rendering | Godette v14A runtime GLB driven by motion JSON in real time | Motion and language quality not accepted; avatar recognition is not a recognition input |
+| Human review | `/communicate/review.html` four-panel comparison, marking and CSV export | Read-only over frozen artifacts, produces no new recognition or evaluation conclusion |
+| Meeting captions | Screen/video segmented recording, per-segment submission, caption history | LAN HTTP fixed; screen sharing needs a secure context (HTTPS or localhost) |
+| Brazilian Sign Language | MediaPipe 225-dim features + 12-word RF pilot, Chinese/Portuguese gloss draft | Not deployed as a live pipeline, gloss not verified |
+| CE-CSL word sequence | TFNet RGB/CTC ONNX, standalone v2/v3 API | 500-segment test corpus WER 32.80% (ONNX CUDA), not the product default |
+
+## Architecture
 
 ```mermaid
 flowchart LR
-    B["浏览器<br/>/communicate/ · /communicate/realtime.html<br/>/communicate/review.html · /animation/ · /generate/"]
-    P["产品服务 8879<br/>server.py<br/>页面 · 识别网关 · 动作装配 · 核对"]
-    R["识别服务 8765<br/>api_cli.py<br/>模型管理器 · v1/v2/v3 API · WS"]
-    U["Uni-Sign pose stage1<br/>整句 SLT → 中文"]
-    S["SLRT online CSL<br/>滑窗 → Gloss 词"]
-    T["CE-CSL TFNet<br/>ONNX CTC → Gloss 序列"]
-    G["动作与生成<br/>动作归档 · SOKE 语料 · 词库<br/>SignSparK · v14A GLB"]
+    B["Browser<br/>/communicate/ · /communicate/realtime.html<br/>/communicate/review.html · /animation/ · /generate/"]
+    P["Product service 8879<br/>server.py<br/>pages · recognition gateway · motion assembly · review"]
+    R["Recognition service 8765<br/>api_cli.py<br/>model manager · v1/v2/v3 API · WS"]
+    U["Uni-Sign pose stage 1<br/>whole sentence SLT → Chinese"]
+    S["SLRT online CSL<br/>sliding window → gloss words"]
+    T["CE-CSL TFNet<br/>ONNX CTC → gloss sequence"]
+    G["Motion and generation<br/>action archive · SOKE corpus · word library<br/>SignSparK · v14A GLB"]
 
-    B -->|HTTP/WS 同源| P
+    B -->|HTTP/WS same origin| P
     P -->|loopback HTTP/WS| R
     R --> U
     R --> S
@@ -37,263 +52,300 @@ flowchart LR
     P --> G
 ```
 
-### 为什么分成两个进程
+### Why two processes
 
-- **模型隔离**：8765 进程持有 GPU 权重与模型锁；页面刷新、静态资源更新、核对页重启都不触发模型重载。
-- **页面隔离**：8879 只编排业务，不导入模型代码；识别服务不可用时，文字回复、动作生成与核对页仍可工作。
-- **身份校验**：`artifacts/linux-runtime/manage.py` 读取 `profile.json`，按 `/proc/<pid>/cmdline` 核对进程身份后再启停，避免误杀同端口进程。模型进程与页面进程可以分别重启。
+- **Model isolation**: the 8765 process owns GPU weights and the model lease; page reloads, static asset updates and review-page restarts never trigger a model reload.
+- **Page isolation**: 8879 only orchestrates business logic and does not import model code. When the recognition service is down, text replies, motion generation and the review page still work.
+- **Identity checks**: `artifacts/linux-runtime/manage.py` reads `profile.json`, verifies each process identity through `/proc/<pid>/cmdline` before starting or stopping it, and avoids killing whatever happens to hold the same port. The model process and the page process can be restarted independently.
 
-### 页面入口
+### Page entry points
 
-| 路径 | 页面 | 职责 |
+| Path | Page | Responsibility |
 |---|---|---|
-| `/communicate/` | `shell.html` | 产品壳，内嵌会议、实时、表达、核对四个视图 |
-| `/communicate/meeting.html` | 会议字幕 | 视频/屏幕分段录制、逐段提交识别、字幕历史 |
-| `/communicate/realtime.html` | 实时字幕 | 摄像头/视频/共享画面连续识别，词与句末中文 |
-| `/communicate/assist.html` | 文字表达 | 输入中文 → 规划 → 快速组合或 SignSparK 生成 → 数字人播放 |
-| `/communicate/review.html` | 人工核对 | 四板块视频/3D/标注/识别结果并排、逐条标记与 CSV 导出 |
-| `/animation/` | 动画工作台 | 100 段动作归档检索、单条加载、原始/修订对照 |
-| `/generate/` | 文字生成页 | 快速组合与 SignSparK 完整生成的研究入口 |
+| `/communicate/` | `shell.html` | Product shell hosting the meeting, realtime, assist and review views |
+| `/communicate/meeting.html` | Meeting captions | Video/screen segmented recording, per-segment recognition, caption history |
+| `/communicate/realtime.html` | Realtime captions | Continuous recognition from camera/video/shared screen, words and sentence-end Chinese |
+| `/communicate/assist.html` | Text expression | Chinese input → planning → fast composition or SignSparK generation → avatar playback |
+| `/communicate/llm-settings.html` | LLM settings | Edit server-owned LLM config (enable, endpoint, model, thinking mode, timeout, `max_tokens`, API key) |
+| `/communicate/review.html` | Human review | Four-panel video/3D/annotation/recognition comparison, per-item marks, CSV export |
+| `/animation/` | Animation workbench | Search 100 archived motions, load one, compare original and revision |
+| `/generate/` | Text generation page | Research entry for fast composition and full SignSparK generation |
 
-`server.py` 在启动时装配动画路由、文字生成、词组合、沟通与核对路由；`/communicate/` 默认落到 `shell.html`。产品服务**不直接加载识别模型**，只通过 `RecognitionGateway` 访问 `127.0.0.1:8765`，且只允许回环地址。
+`server.py` (in the local runtime directory) mounts the animation routes, text generation, word composition, communication and review routes at startup; `/communicate/` defaults to `shell.html`. The product service **never loads recognition models directly**; it reaches `127.0.0.1:8765` only through `RecognitionGateway`, and only loopback addresses are allowed.
 
-## 快速开始（本机 Linux）
+## Quick start (local Linux)
 
-已验证环境为 Anaconda 的 `signlanguage-bridge`（识别 + 产品）与 `signspark`（SignSparK 生成）。本机运行画像、模型目录与页面脚本在 `artifacts/linux-runtime/`，该目录是本地运行态，不纳入版本控制。
+The verified environment is Anaconda `signlanguage-bridge` (recognition + product) and `signspark` (SignSparK generation). The machine profile, model catalog and page scripts live in `artifacts/linux-runtime/`, which is local runtime state and is not version controlled.
 
 ```bash
 conda activate signlanguage-bridge
 
 python artifacts/linux-runtime/manage.py status
-python artifacts/linux-runtime/manage.py restart                    # 两端一起重启，会重载模型
-python artifacts/linux-runtime/manage.py restart --service product # 只重启页面/静态资源
+python artifacts/linux-runtime/manage.py restart                    # restart both, reloads models
+python artifacts/linux-runtime/manage.py restart --service product # restart pages/static assets only
 
-python scripts/pre_demo_check.py --skip-live                       # 演示前自检，exit 0 为通过
+python scripts/pre_demo_check.py --skip-live                       # pre-demo self-check, exit 0 means pass
 ```
 
-入口：<https://127.0.0.1:8879/communicate/>（局域网访问使用本机 IP，例如 `https://10.45.25.55:8879/communicate/`）。8765 只监听回环；8879 监听 `0.0.0.0` 并以 TLS 提供页面。详细 Conda 与人物接入说明见 [本机运行说明](artifacts/linux-runtime/README-Conda.md)。
+Entry point: <https://127.0.0.1:8879/communicate/> (LAN access uses the machine IP, e.g. `https://10.45.25.55:8879/communicate/`). 8765 listens on loopback only; 8879 listens on `0.0.0.0` and serves pages over TLS. Conda and avatar setup details are in [the local runtime notes](artifacts/linux-runtime/README-Conda.md).
 
-8879 使用本地 CA 签发的服务器证书（`artifacts/linux-runtime/tls/`，SAN 含 `10.45.25.55`、`127.0.0.1`、`localhost`）。**客户端必须导入一次 `tls/rootCA.pem` 才能无警告访问并启用摄像头/屏幕共享**；IP 变化后用 `python artifacts/linux-runtime/issue_tls_cert.py --ip <新IP> --ip 127.0.0.1 --dns localhost` 重签服务器证书（根 CA 复用，客户端无需重新导入），再重启 `product`。
+8879 serves a certificate issued by a local CA (`artifacts/linux-runtime/tls/`, SAN includes `10.45.25.55`, `127.0.0.1`, `localhost`). **Clients must import `tls/rootCA.pem` once** to browse without warnings and to enable camera/screen capture. After an IP change, re-issue the server certificate with `python artifacts/linux-runtime/issue_tls_cert.py --ip <new-ip> --ip 127.0.0.1 --dns localhost` (the root CA is reused, so clients do not need to re-import), then restart `product`.
 
-修改前端静态资源或路由后重启 `product`；修改模型目录、实时配置或权重后重启 `recognition`。**演示前重启识别服务后必须先跑一个暖机会话**，首个连续会话的句末翻译偶发被 1.5 秒等待上限拒绝。
+Front-end static assets or routes → restart `product`; model catalog, realtime config or weights → restart `recognition`. **After restarting the recognition service before a demo, run one warm-up session**: the first continuous session occasionally has its sentence-end translation rejected by the 1.5 s wait limit.
 
-### 本机实际配置
+### Local machine configuration
 
-| 文件 | 作用 |
+| File | Purpose |
 |---|---|
-| `artifacts/linux-runtime/profile.json` | 两端命令、端口、conda 前缀、人物版本与 SHA256 |
-| `artifacts/linux-runtime/recognition-catalog.json` | 模型别名 → 本地 bundle 目录 |
-| `artifacts/linux-runtime/realtime.json` | 实时停顿 0.8 s、单句上限 8 s、输入队列 32、LLM 关闭 |
-| `artifacts/linux-runtime/slrt.json` | SLRT 资源、RTMPose 前端、窗口 16/步长 4/投票 3 |
-| `configs/animation/word-composition.linux.json` | 快速组合词库与 T2G 规划器 |
-| `configs/animation/generation.linux.json` | SignSparK 源码、文本资产、三流权重与输出目录 |
+| `artifacts/linux-runtime/profile.json` | Commands, ports, conda prefixes, avatar version and SHA256 for both services |
+| `artifacts/linux-runtime/recognition-catalog.json` | Model alias → local bundle directory |
+| `artifacts/linux-runtime/realtime.json` | Realtime pause 0.8 s, 8 s utterance cap, input queue 32, LLM settings |
+| `artifacts/linux-runtime/slrt.json` | SLRT assets, RTMPose front end, window 16 / stride 4 / vote 3 |
+| `configs/animation/word-composition.linux.json` | Fast-composition word library and T2G planner |
+| `configs/animation/generation.linux.json` | SignSparK source, text assets, three-stream weights and output directory |
 
-`configs/*.example.json` 是可提交的 schema 模板；本机实际配置（如 `configs/model_defaults.json`）被 `.gitignore` 排除。
+`configs/*.example.json` are committable schema templates; the machine-specific configuration (for example `configs/model_defaults.json`) is excluded by `.gitignore`.
 
-## 识别链路
+## Recognition pipelines
 
-### 三条中文链路及默认选择
+### Three Chinese paths and their selection
 
-- **Uni-Sign pose-only stage1（产品默认）**：`csl_daily_pose_only_slt.pth`，输入 RTMPose WholeBody 133 点（取身体/双手/面部 69 点，x、y、置信度），输出整句中文。整句模型使用对称时间卷积与双向 mT5 encoder，**不是原生流式模型**；实时页面是在句界后用已缓存姿态重新推理。
-- **SLRT（实时词）**：EMNLP 2024 双流 S3D，CSL-Daily 2001 类，`window_size=16`、`stride=4`、`vote_size=3`。逐窗出 Gloss 词，只作为过程中的证据，不直接当最终中文。
-- **CE-CSL TFNet（可选）**：RGB/CTC，输出完整片段的 Gloss 序列，ONNX CPU/CUDA 与 v2 API。当前产品 profile 未使用它，保留为跨域研究与独立 API 能力。
-- **Libras RF（试点）**：MediaPipe 225 维关键点 + 12 词随机森林，输出待核验的中葡释义。
+- **Uni-Sign pose-only stage 1 (product default)**: `csl_daily_pose_only_slt.pth`, input RTMPose WholeBody 133 keypoints (69 used: body/hands/face, x, y, confidence), output whole-sentence Chinese. The sentence model uses symmetric temporal convolutions and a bidirectional mT5 encoder and is **not a native streaming model**; the realtime page re-runs it over cached poses after a sentence boundary.
+- **SLRT (realtime words)**: EMNLP 2024 dual-stream S3D, CSL-Daily 2001 classes, `window_size=16`, `stride=4`, `vote_size=3`. Emits gloss words per window; they are process evidence, not the final Chinese.
+- **CE-CSL TFNet (optional)**: RGB/CTC producing a gloss sequence for a whole clip, ONNX CPU/CUDA and the v2 API. Not used by the current product profile, kept for cross-domain research and standalone API use.
+- **Libras RF (pilot)**: MediaPipe 225-dim keypoints plus a 12-word random forest producing an unverified Chinese/Portuguese gloss.
 
-本机 `recognition` 命令把 `csl` 路由固定为 `unisign_pose_stage1`，`libras` 为 `libras-rf`；`SLBRIDGE_ENV=prod` 时模型默认解析同样落到 stage1，dev/test 才使用 stage2。
+The machine `recognition` command pins `csl` to `unisign_pose_stage1` and `libras` to `libras-rf`; with `SLBRIDGE_ENV=prod` the model defaults resolve to stage 1 as well, while dev/test may use stage 2.
 
-### 实时链路：增量词与句末中文
+### Realtime: incremental words and sentence-end Chinese
 
 ```mermaid
 flowchart LR
-    A["浏览器选区 JPEG 帧<br/>512×512 · ≤180 KiB"] --> B["RTMPose 133 点<br/>共享姿态前端"]
-    B --> C["SLRT 窗口识词"]
-    C --> D["WebSocket 增量 word 事件"]
-    B --> E["有界句段姿态缓存"]
+    A["Browser crop JPEG frames<br/>512×512 · ≤180 KiB"] --> B["RTMPose 133 keypoints<br/>shared pose front end"]
+    B --> C["SLRT window words"]
+    C --> D["WebSocket incremental word events"]
+    B --> E["Bounded utterance pose cache"]
     C --> E
-    E -->|"停顿/手动句界/EOF"| F["Uni-Sign 句末整句翻译"]
-    F --> G["sentence 事件与历史"]
+    E -->|"pause / manual boundary / EOF"| F["Uni-Sign sentence translation"]
+    F --> G["sentence events and history"]
+    C --> H["Optional LLM verification"]
+    G --> H
+    H --> I["Separate suggestion or risk hint"]
 ```
 
-- 模型端能力：`GET /v3/realtime`；WebSocket：`WS /v3/realtime`，协议 `csl-realtime-v1`；产品端对应 `/v1/communication/realtime`。
-- 服务端单 GPU 采用词优先调度：先清当前帧与积压，再执行已完成的句末翻译；最多两个句末任务按序等待，等待超过 1.5 s 明确拒绝，不无限排队、不覆盖前一句。
-- 单个 CSL 会话持有模型租约，阻止竞争上传与模型切换；输入队列 32 帧（约 1.07 s），积压会明确结束整个会话，不静默丢帧。
-- 帧上限 512×512，JPEG ≤180 KiB，单条消息 ≤256 KiB；源 epoch、采样帧号、会话 ID、句号与修订号共同拒绝迟到结果；浏览器后台、跳播、换源均取消。
-- 2026-11-24 已修复实时会话期间两类状态查询并发导致的整体死锁（`slbridge/runtime.py` 改为锁内取快照、锁外描述）；忙时状态快照使 `/v3/models` 会话期最长约 94 ms（修复前 8.0 s）。
-- 遗留问题：连续多句会话在重启后首句、或页面并发轮询时仍有约 3–7% 的句末等待超限拒句；缓解选项（采集 30→24 fps、等待上限 1.5→5 s）尚未实施。
+- Model side: `GET /v3/realtime` for capabilities; `WS /v3/realtime` with the `csl-realtime-v1` protocol; product side `/v1/communication/realtime`.
+- Word mode: with `"sentence_translation": false` SLRT owns the RTMPose front end; a realtime session starts independently of the whole-utterance model and emits `word_segment` on pause, manual boundary or natural EOF. Rest poses are counted as `idle_pose_frames` with no SLRT window; source gaps and pose interruptions clear stale context.
+- Auto-boundary uses source video time. A normal pause needs motion and new words quiet for at least `pause_seconds` (default 0.8 s) plus a blank window or hands returning to rest. With finalized words already settled, blank windows totaling twice `pause_seconds` also end the segment with reason `word_pause`. Manual boundary and EOF save finalized words too.
+- A segment-length overrun keeps finalized words, marks the segment `interrupted: true`, and moves the tracker into a recoverable `RESYNC` state (`resync_reason="utterance_limit"`). Recovery only happens on a pause or manual boundary — continuous motion without a pause does not auto-recover. Words stay gated while resyncing; the engine only counts them (`words_gated_inactive`).
+- Single-GPU scheduling is word-first: current frame and backlog first, then completed sentence translations. At most two sentence-end jobs wait in sentence order; waiting beyond 1.5 s is an explicit rejection that keeps the realtime words, never an unbounded queue or an overwrite of the previous sentence.
+- One CSL realtime session holds the model lease. When the input queue (`queue_size`, default 32 frames ≈ 1.07 s) is full, frames are evicted and counted in `input_dropped`; an accepted segment and its prefix are protected, so a later frame cannot take an already accepted boundary.
+- With `ready.capabilities.boundary_ack=true`, a client may send `boundary` with an increasing integer `request_id`; the server answers with `boundary_ack` carrying that ID and status. Accepted duplicates are not re-segmented, requests beyond control-queue capacity are explicitly rejected, and the original `{"type":"boundary"}` form still works.
+- Sentence-end results carry source epoch, sampled frame index, session ID, sentence number and revision, and all of them are checked so late results are rejected. Backgrounding, seeking or switching the source cancels the session.
+- LLM drafts (`gloss_drafts`) need server `llm.enabled` and the controlled proxy. Only finalized segments are drafted, the job is bound to the same segment (`kind=gloss_draft`), and the original words always stay visible. The model receives recognized words and delivered Chinese only — never video, poses, practice targets or reference sentences.
+- Frames are capped at 512×512, JPEG ≤180 KiB, a single message ≤256 KiB. Credentials stay server-side, the request Origin must match the page, and a session lasts at most 30 minutes.
 
-详细协议、分段规则与操作说明见 [实时中国手语](docs/realtime-csl.md) 与 [产品使用说明](docs/communication-product.md)。
+Protocol, segmentation rules and operating notes: [realtime Chinese Sign Language](docs/realtime-csl.md) and [product usage](docs/communication-product.md).
 
-### 已实测指标
+### Sampling traces
 
-| 场景 | 结果 | 来源与范围 |
-|---|---|---|
-| CE-CSL 测试 500 段，PyTorch/CUDA | 逐句平均 WER 32.4794%，语料 WER 32.8289% | 冻结词表与划分；WER 不是分类准确率 |
-| CE-CSL 测试 500 段，ONNX CUDA | 32.4394% / 32.7961%，499/500 条词序列一致 | 差异项单独保留；见 [GPU 报告](docs/reports/ctc-gpu-inference-2026-10-11.md) |
-| Uni-Sign CSL-Daily test 1,176 段 | BLEU-4 25.55（论文 25.61），1,029/1,176 与作者快照逐字一致 | 本机复现上游模型，非产品泛化 |
-| Uni-Sign 跨域 CE-CSL 500 段 | 严格整句 0/500，BLEU-zh 7.99、chrF 9.38、字符编辑相似度 22.51% | 仅跨域诊断；[报告](docs/reports/unisign-cecsl-cross-domain-accuracy-2026-10-23.md) |
-| 训练集 200 句（10 签者各 20 句），上传 | 198/200 整句一致，BLEU-4 89.55，P50/P95 1.37/2.03 s | 训练集拟合，不是泛化；[报告](docs/reports/train-and-avatar-accuracy-linux-2026-11-23.md) |
-| 训练集 200 句，实时句末 | 197/200，首词 P50/P95 764/1750 ms，句末附加 P50 1358 ms | 28,993 帧零丢帧、零翻译拒绝；私有无轮询实例 |
-| 训练集 200 句，实时出词 | 词 WER 24.09%，词序列完全一致 48/200 | 出词与句末中文是两个指标 |
-| 未见测试句 200 句 | 7/200 整句一致，BLEU-4 3.9 | 演示只能使用练过的句子 |
-| 拒答信号（上传链路） | beam 分数 AUC 0.995/0.999；阈值 -0.62 时已见正确句零误标、标出 87.6% 未见错误 | 标不出词级近误；实时链路未校准，产品化待决定 |
-
-## 动作与数字人链路
-
-### 两条生成路径
-
-```mermaid
-flowchart LR
-    X["中文输入"] --> Y["T2G 规划器<br/>mBART beam=4<br/>文字 → Gloss"]
-    Y --> Z["快速组合<br/>词条检索 + 6 帧过渡"]
-    Y --> W["SignSparK 完整生成<br/>body/hand/face 三流扩散"]
-    Z --> M["动作 JSON"]
-    W --> M
-    M --> V["Godette v14A GLB<br/>Three.js 实时播放"]
-```
-
-- **快速组合**：本地词库检索、逐词拼接与过渡插值，缺词或检测到已知遗漏时阻止播放。本机实测三次热请求约 147/104/128 ms（历史报告数据，非 P95）。
-- **SignSparK 完整生成**：三流各约 5.58 GB 权重，按 304 帧训练形状生成后裁剪，扩散 steps=50，子进程 GPU worker 有界队列。可选 4/6/8/10 秒，帧数 = 秒数 × 30；本机实测约 240–250 秒/4 秒句，首次 T2G 加载约 9.7 s。
-- **为什么慢且需要 GPU**：三套 UNet 权重 + 50 步扩散 + 串行单 worker；CPU 只做编排与队列。这个生成器不能与识别模型抢同一块显存，故独立 `signspark` 环境与子进程。
-
-### 动作数据与人物
-
-- **动作归档**：`assets/action_archive/signbridge-chrome-extension-motion-demo-20261022.zip`，不可变校验（SHA256），55 关节骨架，供 `/animation/` 与对话页整句匹配。
-- **SOKE 全量参数库**：`data/SOKE/full-library-20261107/`，索引 20,654 段、可转换 19,877 段、7,376 个不同文本、10 位签者；训练/验证/测试 18,401/1,077/1,176。产品服务默认把它接入**核对页的 3D 播放**（`/v1/review/motions/corpus/{sample_id}`）；`/animation/` 的整库检索需用 `slbridge-animation --corpus <目录>` 显式挂载。
-- **词库**：`external/SignSparK_Retrieval/word-library-v1/`，当前 5,916 个词动作单元、1,990 个标签、133,687 条输入标注（95 个候选因缺少原生 LMDB 片段失败）。标签数不等于可用词条数。
-- **人物**：Godette v14A，运行时 GLB `535fc9ab…`，独立 presentation bundle 校验 manifest 与 SHA；许可 CC BY 4.0。人物资源在 `artifacts/linux-runtime/presentation-v14a/`。
-
-### 动作质量分级
-
-核对页按 SOKE 每段的 `hand_max_step_degrees` 与 `mapped_step_events_over60` 分三档：
-
-- `good`：手部最大帧间跳变 ≤60°，且 >60° 事件 ≤3；
-- `fair`：≤100°，且 >60° 事件 ≤15；
-- `poor`：其余。
-
-当前有对应动作的 193 段训练集为 8 good / 116 fair / 69 poor，871 个候选版本为 37 / 512 / 322。这只是动作级分档，不构成语言、手形语义或自然度验收。
-
-## 人工核对页
-
-入口 `/communicate/review.html`（也嵌入产品壳的“识别核对”视图）。四个板块：
-
-| 板块 | 产物 | 计数 |
-|---|---|---|
-| 候选句 | `artifacts/demo-candidates-20261126/` | 300 句 / 910 个签者版本 |
-| 训练集 | `artifacts/train-accuracy-linux-20261123/` | 200 句 |
-| 数字人 | `artifacts/avatar-accuracy-linux-20261123/` | 100 段 |
-| 真人/数字人对照 | `artifacts/avatar-human-compare-20261124/` | 30 句 / 60 条，扩展后 523 组 / 1,124 条 |
-
-实现要点：
-
-- 后端 `slbridge/review_routes.py`：数据集与条目、媒体白名单、动作 JSON、人工标记读写与 CSV 导出。媒体端点按**源文件 SHA256** 键控转码 H.264（源产物是 MPEG-4 Part 2，Chrome 不能直接解码），缓存在 `artifacts/review-video-cache/`，不改写冻结产物。
-- SOKE 3D 播放：训练集 193/200、候选 871/910 有对应动作；其余属 `incomplete_frames`。
-- 前端支持全部/仅不一致/已核对/未核对筛选、文本搜索、逐通道一致徽标、解码分数、三语界面、1x/0.75x/0.5x 倍速。
-- 页面展示的数字来自冻结产物的程序比对，**不是人工语义评审**；人工标记只写本机 `artifacts/review-marks/marks.json`。解码分数是长度惩罚 beam 对数分，不是正确概率。详见 [核对页报告](docs/reports/review-page-2026-11-26.md)。
-
-## 数据、模型与外部资产
-
-| 目录 | 内容 | 是否入 Git |
-|---|---|---|
-| `data/` | CE-CSL、CSL-Daily 原始视频与标注、Libras、SOKE 全量库 | 否 |
-| `models/` | Uni-Sign、CE-CSL TFNet、SLRT、Spoken2Sign、旧 RF 模型与上游源码 | 否 |
-| `artifacts/` | 索引、split、评测产物、运行画像、日志、转码缓存 | 否 |
-| `external/` | SignSparK 源码与三流权重、SOKE 依赖、词库、T2G 模型 | 否（按传输清单管理） |
-| `assets/` | 动作归档、Godette 人物与预览资源 | 是（仅小文件） |
-| `configs/` | schema 与 example 配置 | 是（本机实际配置除外） |
-
-本机 2026-11-27 实测体量：`data/` 约 89 GB、`models/` 约 46 GB、`external/` 约 18 GB、`artifacts/` 约 1.5 GB。外部资产的来源、SHA256 与传送方式见 [external/TRANSFER.md](external/TRANSFER.md)。
-
-## 实验与评测
-
-### P-1 可复现性实验（2026-10-26）
-
-`experiments/p1/` 保存 PLAN、run manifest、模型输出与指标。核心结论：
-
-| 实验 | 结果 |
-|---|---|
-| E01 Pilot-50 复现 | 三路 50/50 成功，与历史快照 100% 逐字一致 |
-| E02 同任务翻译 | A(视频) BLEU-4 24.8157；A2(官方 pose) 25.5846；B0(Gloss join) 12.2183；A/A2 oracle 上限 26.598 |
-| E03 置信度 | SLRT raw 分数 ECE 0.3041（不是概率）；OOF Platt 后 ECE 0.026、AUC 0.745；Uni-Sign 无导出分数 |
-| E04 GPU 性能 | 热启动 e2e P50：Uni-Sign pose 277.6 ms、video 2,690.4 ms、SLRT 9,865.1 ms |
-| E05 前缀/在线 | Uni-Sign pose 80/80 前缀可用，但相邻前缀改写率 67%，无原生 Partial；SLRT partial 需 11 帧 lookahead |
-| E06 规则仲裁 | A2 调用率 38.1%、+0.17 BLEU、错停优胜 5.2%；LLM 分支 BLOCKED |
-
-要点：Uni-Sign 是整句重估模型，不能把离线整句延迟写成实时首稳；SLRT 分数只能排序，必须按签者分组校准；融合潜在收益存在，但规则级联收益很小。完整证据见 [P-1 执行报告](docs/experiments/P-1/P1_EXECUTION_REPORT.md) 与 [项目级索引](docs/reports/p1-experiments-2026-10-26.md)。
-
-### 竞赛演示基线（2026-11-24/25）
-
-- 演示脚本应从候选句清单中选取：300 句 × 910 个签者版本中，294 句的全部版本整句一致（版本级 99.3%）。
-- 演示只能用练过的句子；未见句 7/200。
-- 连续会话队列 16→32 后 6/6 存活、79/80 句与单句一致；曾触发死锁的状态查询已修复。
-- 摄像头、陌生签者、现场网络仍是最大未知项；摄像头权限只在 `localhost` 可用。
-- 排练与冻结点见 [竞赛演示优化执行计划](docs/竞赛演示优化_执行计划_2026-11-24.md)。
-
-## 目录结构
-
-```text
-slbridge/                 核心包
-  api*.py                 FastAPI、模型生命周期、v1/v2/v3 契约
-  realtime_*.py           WebSocket 实时会话、引擎、协议、句段与核对
-  communication*.py       产品页面、网关、示范目录、实时桥
-  review_routes.py        核对页后端
-  uni_sign*.py            Uni-Sign 适配、姿态预处理、RGB/pose 前端
-  slrt/                   SLRT 双流 S3D 模型与 CLI
-  animation/              动作注册、SOKE 语料、词组合、SignSparK、呈现包、Web 源码
-  desktop*.py             PySide6 桌面（可选，非当前主入口）
-configs/                  模型/实时/动画配置与 example
-tests/                    pytest 与 Node 前端测试
-scripts/                  评测、探针、自检、动画与实时工具
-experiments/p1/           P-1 实验基础设施、run 记录、评测器
-docs/                     设计、接入、坑点记忆、报告与实验索引
-assets/                   动作归档、Godette 人物与预览
-app/                      旧桌面启动包装与历史采集/训练脚本
-```
-
-## 测试
+Tick "record sampling log for next recognition" before starting, then download `sampling-browser-<session_id>.json`; a recognition service with `event_log_dir` also writes `sampling-<session_id>.jsonl`. Browser logs record sampling slots, skipped slots, JPEG size/timing, send backlog and per-frame ACKs; server logs record ingress, decode, eviction, processing, pose rejection and every SLRT window's source frames. Summarize both sides with one command:
 
 ```bash
-# 后端与接口（CPU 可跑，缺可选依赖的模块会跳过）
+python scripts/summarize_realtime_trace.py --browser sampling-browser-SESSION.json --server sampling-SESSION.jsonl
+```
+
+### Measured results
+
+| Scenario | Result | Source and scope |
+|---|---|---|
+| CE-CSL test 500 segments, PyTorch/CUDA | Per-sentence average WER 32.4794%, corpus WER 32.8289% | Frozen vocabulary and split; WER is not classification accuracy |
+| CE-CSL test 500 segments, ONNX CUDA | 32.4394% / 32.7961%, 499/500 identical word sequences | Differences kept separately; [GPU report](docs/reports/ctc-gpu-inference-2026-10-11.md) |
+| Uni-Sign CSL-Daily test 1,176 segments | BLEU-4 25.55 (paper 25.61), 1,029/1,176 byte-identical to the author snapshot | Local reproduction of the upstream model, not product generalization |
+| Uni-Sign cross-domain CE-CSL 500 segments | 0/500 exact sentences, BLEU-zh 7.99, chrF 9.38, character edit similarity 22.51% | Cross-domain diagnosis only; [report](docs/reports/unisign-cecsl-cross-domain-accuracy-2026-10-23.md) |
+| Training-set 200 sentences (10 signers × 20), upload path | 198/200 identical, BLEU-4 89.55, P50/P95 1.37/2.03 s | Training-set fit, not generalization; [report](docs/reports/train-and-avatar-accuracy-linux-2026-11-23.md) |
+| Training-set 200 sentences, realtime sentence end | 197/200, first-word P50/P95 764/1750 ms, sentence-end add-on P50 1358 ms | 28,993 frames, zero drops, zero translation rejects; private instance without polling |
+| Training-set 200 sentences, realtime words | Word WER 24.09%, 48/200 exact word sequences | Word output and sentence Chinese are different metrics |
+| Unseen test 200 sentences | 7/200 identical, BLEU-4 3.9 | Demos may only use trained sentences |
+| Rejection signal (upload path) | Beam-score AUC 0.995/0.999; threshold −0.62 flags 87.6% of unseen errors with no false flags on correct seen sentences | Word-level near misses are not flagged; realtime path not calibrated |
+| Realtime stability regression (2026-11-28) | 87 passed / 1 failed (the single failure only lacks `torch`), Node 24 passed, both before/after probes PASS | Bounded stability work, behavior preserved plus new observability; [report](docs/reports/realtime-runtime-stability-phase1-2026-11-28.md) |
+| SLRT boundary + draft (2026-11-29) | 510-frame replay ×3: zero frame loss, identical words ("你们 · 好"), boundaries 0.40/0.47 s earlier; DeepSeek draft 2.29 s (synthetic words), 595 ms server-side (browser replay) | Single-session replay, not a camera or general accuracy claim; [report](docs/reports/realtime-slrt-draft-delivery-2026-11-29.md) |
+
+## Motion and avatar pipeline
+
+### Two generation paths
+
+```mermaid
+flowchart LR
+    X["Chinese input"] --> Y["T2G planner<br/>mBART beam=4<br/>text → gloss"]
+    Y --> Z["Fast composition<br/>word lookup + 6-frame transitions"]
+    Y --> W["Full SignSparK generation<br/>body/hand/face three-stream diffusion"]
+    Z --> M["Motion JSON"]
+    W --> M
+    M --> V["Godette v14A GLB<br/>Three.js realtime playback"]
+```
+
+- **Fast composition**: local word lookup, per-word concatenation and transition interpolation; missing words or known gaps block playback. Three warm requests measured about 147/104/128 ms on this machine (historical report data, not a P95).
+- **Full SignSparK generation**: three streams of about 5.58 GB weights each, trained shape of 304 frames then cropped, diffusion `steps=50`, bounded GPU worker subprocess queue. Length options 4/6/8/10 s at 30 fps; measured about 240–250 s per 4-second sentence, first T2G load about 9.7 s.
+- **Why it is slow and needs a GPU**: three UNet weight sets plus 50 diffusion steps on a single serial worker; the CPU only orchestrates and queues. This generator cannot share VRAM with the recognition model, hence the separate `signspark` environment and subprocess.
+
+### Motion data and avatar
+
+- **Action archive**: `assets/action_archive/signbridge-chrome-extension-motion-demo-20261022.zip`, immutable checksum (SHA256), 55-joint skeleton, used by `/animation/` and whole-sentence matching in the conversation page.
+- **SOKE full parameter library**: `data/SOKE/full-library-20261107/`, 20,654 indexed segments, 19,877 convertible, 7,376 distinct texts, 10 signers; train/val/test 18,401/1,077/1,176. The product service wires it into **3D playback on the review page** (`/v1/review/motions/corpus/{sample_id}`); whole-library browsing in `/animation/` requires `slbridge-animation --corpus <dir>`.
+- **Word library**: `external/SignSparK_Retrieval/word-library-v1/`, currently 5,916 word motion units, 1,990 labels, 133,687 input annotations (95 candidates failed for missing native LMDB clips). Label count is not usable-word count.
+- **Avatar**: Godette v14A, runtime GLB `535fc9ab…`, presentation bundle verified against manifest and SHA; licensed CC BY 4.0. Assets live in `artifacts/linux-runtime/presentation-v14a/`.
+
+### Motion quality grading
+
+The review page grades each SOKE segment by `hand_max_step_degrees` and `mapped_step_events_over60`:
+
+- `good`: hand max inter-frame jump ≤60° and at most 3 events >60°;
+- `fair`: ≤100° and at most 15 events >60°;
+- `poor`: everything else.
+
+The 193 training segments that have motions are 8 good / 116 fair / 69 poor; the 871 candidate versions are 37 / 512 / 322. This is a motion-level grading only, not an acceptance of language, handshape semantics or naturalness.
+
+## Human review page
+
+Entry `/communicate/review.html` (also embedded in the product shell). Four panels:
+
+| Panel | Artifact | Count |
+|---|---|---|
+| Candidate sentences | `artifacts/demo-candidates-20261126/` | 300 sentences / 910 signer versions |
+| Training set | `artifacts/train-accuracy-linux-20261123/` | 200 sentences |
+| Avatar | `artifacts/avatar-accuracy-linux-20261123/` | 100 segments |
+| Human/avatar comparison | `artifacts/avatar-human-compare-20261124/` | 30 sentences / 60 items, extended to 523 groups / 1,124 items |
+
+Implementation notes:
+
+- Backend `slbridge/review_routes.py`: datasets and items, media allowlist, motion JSON, mark read/write and CSV export. Media endpoints transcode to H.264 keyed by **source file SHA256** (sources are MPEG-4 Part 2, which Chrome cannot decode directly) and cache in `artifacts/review-video-cache/` without rewriting frozen artifacts.
+- SOKE 3D playback: 193/200 training items and 871/910 candidate items have a matching motion; the rest are `incomplete_frames`.
+- Front end supports all/only-mismatch/reviewed/unreviewed filters, text search, per-channel agreement badges, decode scores, trilingual UI and 1x/0.75x/0.5x playback.
+- Numbers on the page come from programmatic comparison of frozen artifacts, **not human semantic review**; marks are written only to the local `artifacts/review-marks/marks.json`. Decode scores are length-penalized beam log scores, not correctness probabilities. See the [review page report](docs/reports/review-page-2026-11-26.md).
+
+## Data, models and external assets
+
+| Directory | Content | In Git |
+|---|---|---|
+| `data/` | CE-CSL, CSL-Daily raw video and annotations, Libras, full SOKE library | No |
+| `models/` | Uni-Sign, CE-CSL TFNet, SLRT, Spoken2Sign, old RF models and upstream sources | No |
+| `artifacts/` | Indexes, splits, evaluation outputs, runtime profile, logs, transcode cache | No |
+| `external/` | SignSparK source and three-stream weights, SOKE dependencies, word library, T2G models | No (managed by transfer manifest) |
+| `assets/` | Action archive, Godette avatar and preview assets | Yes (small files only) |
+| `configs/` | Schemas and example configuration | Yes (except machine-specific files) |
+
+Measured on 2026-11-27: `data/` ≈ 89 GB, `models/` ≈ 46 GB, `external/` ≈ 18 GB, `artifacts/` ≈ 1.5 GB. Sources, SHA256 and transfer methods are in [external/TRANSFER.md](external/TRANSFER.md).
+
+## Experiments and evaluation
+
+### P-1 reproducibility experiments (2026-10-26)
+
+`experiments/p1/` keeps the plan, run manifests, model outputs and metrics. Key results:
+
+| Experiment | Result |
+|---|---|
+| E01 Pilot-50 reproduction | Three routes 50/50 successful, 100% byte-identical to the historical snapshot |
+| E02 same-task translation | A (video) BLEU-4 24.8157; A2 (official pose) 25.5846; B0 (gloss join) 12.2183; A/A2 oracle ceiling 26.598 |
+| E03 confidence | SLRT raw score ECE 0.3041 (not a probability); OOF Platt ECE 0.026, AUC 0.745; Uni-Sign exports no scores |
+| E04 GPU performance | Warm end-to-end P50: Uni-Sign pose 277.6 ms, video 2,690.4 ms, SLRT 9,865.1 ms |
+| E05 prefix/online | Uni-Sign pose 80/80 prefixes usable but adjacent rewrites 67%, no native partial; SLRT partial needs 11-frame lookahead |
+| E06 rule arbitration | A2 call rate 38.1%, +0.17 BLEU, wrong-stop win rate 5.2%; LLM branch BLOCKED |
+
+Takeaways: Uni-Sign is a whole-sentence re-estimation model, so offline latency must not be reported as realtime first-stability; SLRT scores only rank and must be calibrated per signer; fusion has potential but rule-level cascades yield little. Full evidence: [P-1 execution report](docs/experiments/P-1/P1_EXECUTION_REPORT.md) and [project-level index](docs/reports/p1-experiments-2026-10-26.md).
+
+### Competition demo baseline (2026-11-24/25)
+
+- Pick demo sentences from the candidate list: of 300 sentences × 910 signer versions, 294 sentences have all versions identical (99.3% at version level).
+- Demos may only use trained sentences; unseen sentences are 7/200.
+- Raising the continuous-session queue from 16 to 32 kept 6/6 sessions alive and 79/80 sentences identical to single-shot; the status-query deadlock was fixed.
+- Camera, unfamiliar signers and on-site network remain the biggest unknowns; camera permission is available on `localhost` only.
+- Rehearsal and freeze points: [competition demo optimization plan](docs/竞赛演示优化_执行计划_2026-11-24.md).
+
+## Repository layout
+
+```text
+slbridge/                  core package
+  api*.py                  FastAPI, model lifecycle, v1/v2/v3 contracts
+  realtime_*.py            WebSocket realtime session, engine, protocol, segment, worker, trace, review
+  communication*.py        product pages, gateway, demo catalog, realtime bridge
+  config_routes.py         server-owned LLM settings (GET/PUT /v1/config/llm)
+  gloss_draft.py           async LLM draft jobs for finalized word segments
+  run_manifest.py          run version manifest collection and CLI
+  review_routes.py         review page backend
+  uni_sign*.py             Uni-Sign adapter, pose preprocessing, RGB/pose front ends
+  slrt/                    SLRT dual-stream S3D model and CLI
+  animation/               motion registry, SOKE corpus, word composition, SignSparK, presentation, web sources
+  desktop*.py              PySide6 desktop (optional, not the current main entry)
+configs/                   model/realtime/animation config and examples
+tests/                     pytest and Node front-end tests (186 files, 46 .test.mjs)
+scripts/                   evaluation, probes, self-checks, animation and realtime tools
+experiments/p1/            P-1 experiment infrastructure, run records, evaluators
+docs/                      design, integration, pitfall notes, reports and experiment index
+assets/                    action archive, Godette avatar and previews
+app/                       legacy desktop wrappers and historical collection/training scripts
+.github/workflows/ci.yml   CPU-only CI gate
+```
+
+## Testing
+
+```bash
+# Backend and API (CPU-safe, modules with missing optional deps are skipped)
 pytest -q
 pytest -k test_review_routes
 
-# 前端（Node 18+）
+# Front end (Node 18+)
 node --test tests/*.test.mjs
 ```
 
-- `pytest` 配置 `testpaths=["tests"]`、`pythonpath=["."]`。
-- 真实模型/视频测试多为 opt-in：`SLBRIDGE_RGB_POSE_GPU=1` 才跑 GPU 复现；缺少 `torch`/`cv2`/`rtmlib` 或真实视频时 `importorskip`/`skip`。
-- 非回环启动识别服务需要 `SLBRIDGE_API_TOKEN`；`SLBRIDGE_ENV` 控制模型默认解析。
-- 前端测试通过 `slbridge/animation/web/package.json` 声明 ESM，Node 直接导入 `.js`。
+- `pytest` is configured with `testpaths=["tests"]` and `pythonpath=["."]`.
+- Real-model/video tests are mostly opt-in: GPU reproduction only runs with `SLBRIDGE_RGB_POSE_GPU=1`; missing `torch`/`cv2`/`rtmlib` or real videos cause `importorskip`/`skip`.
+- Recognition service on a non-loopback address needs `SLBRIDGE_API_TOKEN`; `SLBRIDGE_ENV` controls model default resolution.
+- Front-end tests declare ESM through `slbridge/animation/web/package.json`, so Node imports `.js` directly.
+- CI (`.github/workflows/ci.yml`) installs numpy/pillow/fastapi/httpx/pytest/opencv-headless, runs realtime pytest plus the Node client tests, and downloads no model weights.
 
-## 已知限制与合规边界
+Realtime-specific regression used for the 2026-11-28/29 work:
 
-- **未见句不泛化**：训练集 198/200，但未见测试句 7/200。演示脚本必须限定在已见句内。
-- **数字人动作未验收**：100 段跨域回认中，上传通道实际尝试的 89 段（11 段超过 15 秒上限）全部输出流利但无关的中文、0 段与目标一致；实时通道 92/100 因停顿门控不触发而零输出。30 句同源对照中真人 29/30、数字人 3/30。根因是数字人手部关键点坐标与臂身轨迹；单独修手指几何或缩放手部都不解决问题，不要把数字人画面送入识别通道当作动作验证。
-- **连续实时会话余量薄**：队列 32 缓解了过载，但句末翻译仍在采集线程内执行（P50 约 296 ms，最长约 612 ms），重启首句与并发轮询仍可能触发拒句。
-- **摄像头与屏幕共享**：需要安全上下文。8879 已用本地 CA 证书提供 HTTPS，客户端导入 `tls/rootCA.pem` 后可在局域网使用 `getUserMedia`/`getDisplayMedia`；未导入证书而手动忽略警告时，浏览器仍视为非安全上下文，摄像头不可用。也可用 SSH 本地转发到 `localhost`。
-- **桌面与标点**：Libras 中葡释义、CE-CSL 跨语言句子翻译未通过人工语义审核；页面的“确认”只表示本人核对，不是语义正确概率。
-- **许可**：Uni-Sign 权重 CC BY-NC 4.0（禁止商用），上游固定提交无 LICENSE 文件；SOKE 数据 CC BY-NC-ND 4.0；Godette 人物 CC BY 4.0；Spoken2Sign 含 MPG 许可声明。公开来源不代表已获商业使用授权。
-- **工程可用不等于验收通过**：页面可播放、请求返回 200、日志无异常，都不能替代识别准确率、语言语义、手形、穿模或自然度验收。
+```bash
+python -m pytest tests/test_realtime_resync.py tests/test_realtime_segment.py \
+  tests/test_realtime_engine.py tests/test_run_manifest.py tests/test_realtime_worker.py \
+  tests/test_realtime_protocol.py tests/test_realtime_service.py tests/test_realtime_routes.py \
+  tests/test_realtime_latency.py -q
+node --test tests/realtime_client.test.mjs
+python scripts/experiment_stability_before_after.py
+node scripts/experiment_client_stale_before_after.mjs
+python -m slbridge.run_manifest --out run_manifest.json --device cpu
+```
 
-新踩的坑请按 [项目坑点记忆](docs/agents/model-evaluation-pitfalls.md) 的格式补充触发条件、证据、避免办法与日期，并区分“已修复”“待验证”“验收未通过”。
+## Known limitations and compliance boundaries
 
-## 可选模块与历史能力
+- **No generalization to unseen sentences**: 198/200 on the training set, but only 7/200 on unseen test sentences. Demo scripts must stay inside trained sentences.
+- **Avatar motion not accepted**: in 100 cross-domain recognition items, all 89 upload attempts under the 15 s cap produced fluent but unrelated Chinese (0 matched), and 92/100 realtime items produced nothing because the pause gate never fired. In 30 same-source comparisons humans scored 29/30 and the avatar 3/30. The root cause is hand keypoint coordinates and arm/body trajectories; fixing finger geometry or scaling the hand alone does not solve it. Do not feed avatar frames into the recognition path as motion validation.
+- **Thin margin in continuous realtime sessions**: the 32-frame queue relieved overload, but sentence-end translation still runs inside the capture thread (P50 ≈296 ms, max ≈612 ms), and the first sentence after restart or concurrent polling can still hit a rejection.
+- **Camera and screen sharing**: require a secure context. 8879 serves HTTPS with a local CA, so after importing `tls/rootCA.pem` clients can use `getUserMedia`/`getDisplayMedia` on the LAN; ignoring the warning without importing the CA still leaves the browser in a non-secure context where the camera is unavailable. SSH local forwarding to `localhost` also works.
+- **Desktop and punctuation**: Libras Chinese/Portuguese gloss and CE-CSL cross-language sentence translation have not passed human semantic review; the page's "confirm" only means the user checked it, not a semantic correctness probability.
+- **Licensing**: Uni-Sign weights are CC BY-NC 4.0 (non-commercial), and the pinned upstream commit has no LICENSE file; SOKE data is CC BY-NC-ND 4.0; Godette avatar is CC BY 4.0; Spoken2Sign carries an MPG licensing statement. Public availability does not mean commercial use is authorized.
+- **Engineering availability is not acceptance**: a playable page, a 200 response or a clean log cannot replace acceptance of recognition accuracy, language semantics, handshape, clipping or naturalness.
 
-以下能力仍保留，但不是当前 Web 演示主路径：
+When you hit a new pitfall, add trigger conditions, evidence, avoidance and date to the [project pitfall notes](docs/agents/model-evaluation-pitfalls.md), and label it "fixed", "to verify" or "acceptance failed".
 
-- **PySide6 桌面与关键点工作台**：`slbridge-desktop`、`slbridge-keypoints`；操作见 [视频与摄像头字幕](docs/视频摄像头与字幕_使用说明_2026-10-09.md) 与 [关键点工作台](docs/keypoint-workbench-usage.md)。
-- **CE-CSL / Uni-Sign / SLRT 独立 CLI**：`slbridge-cecsl`、`slbridge-api`、`slbridge-slrt`；接入见 [CE-CSL 接入说明](docs/CE-CSL_TFNet_ONNX接入与验证_2026-10-09.md)、[Uni-Sign 接入说明](docs/uni-sign-integration.md)、[SLRT 接入说明](docs/slrt-integration.md)。
-- **模型 API 与 ONNX**：统一模型管理器、v1 分类、v2 词序列、v3 多语言路由；见 [API/ONNX 使用说明](docs/模型运行API与ONNX_使用说明_2026-10-09.md)。
-- **Libras RGB 试点**：12 条目 / 360 视频，accuracy 63.9%、macro-F1 0.603；见 [训练与验证](docs/巴西手语训练与验证_2026-10-09.md)。
-- **旧桌面原型与采集/训练脚本**：`app/` 保留；训练请使用 `slbridge` CLI。
+## Optional modules and historical capabilities
 
-## 文档导航
+These remain available but are not on the current web demo path:
 
-- 项目协作规则与优先级：[AGENTS.md](AGENTS.md)
-- 全量文档索引：[docs/README.md](docs/README.md)
-- 坑点与评测边界（改模型/评测前必读）：[docs/agents/model-evaluation-pitfalls.md](docs/agents/model-evaluation-pitfalls.md)
-- 产品与实时：[communication-product.md](docs/communication-product.md) · [realtime-csl.md](docs/realtime-csl.md)
-- 动画与人物：[csl-animation-workspace.md](docs/csl-animation-workspace.md) · [动画整合状态](docs/reports/animation-consolidated-status-2026-11-08.md) · [v14A Linux 接入](docs/reports/godette-v14a-linux-deployment-2026-11-20.md)
-- 最新实测：[训练集与数字人评测](docs/reports/train-and-avatar-accuracy-linux-2026-11-23.md) · [核对页](docs/reports/review-page-2026-11-26.md) · [会议字幕局域网修复](docs/reports/meeting-lan-subtitles-2026-11-20.md)
-- 实验：[P-1 执行报告](docs/experiments/P-1/P1_EXECUTION_REPORT.md) · [项目级实验索引](docs/reports/p1-experiments-2026-10-26.md)
-- 核心设计（历史基线）：[核心框架设计](docs/核心框架设计_2026-10-09.md) · [核心验收](docs/reports/core-implementation-2026-10-09.md)
+- **PySide6 desktop and keypoint workbench**: `slbridge-desktop`, `slbridge-keypoints`; see [video and camera captions](docs/视频摄像头与字幕_使用说明_2026-10-09.md) and [keypoint workbench](docs/keypoint-workbench-usage.md).
+- **CE-CSL / Uni-Sign / SLRT standalone CLIs**: `slbridge-cecsl`, `slbridge-api`, `slbridge-slrt`; see [CE-CSL integration](docs/CE-CSL_TFNet_ONNX接入与验证_2026-10-09.md), [Uni-Sign integration](docs/uni-sign-integration.md), [SLRT integration](docs/slrt-integration.md).
+- **Model API and ONNX**: unified model manager, v1 classification, v2 word sequence, v3 multilingual routing; see [API/ONNX usage](docs/模型运行API与ONNX_使用说明_2026-10-09.md).
+- **Libras RGB pilot**: 12 classes / 360 videos, accuracy 63.9%, macro-F1 0.603; see [training and validation](docs/巴西手语训练与验证_2026-10-09.md).
+- **Legacy desktop prototype and collection/training scripts**: kept under `app/`; use the `slbridge` CLI for training.
+
+## Documentation map
+
+- Collaboration rules and priorities: [AGENTS.md](AGENTS.md)
+- Full document index: [docs/README.md](docs/README.md)
+- Pitfalls and evaluation boundaries (read before changing models or evaluation): [docs/agents/model-evaluation-pitfalls.md](docs/agents/model-evaluation-pitfalls.md)
+- Product and realtime: [communication-product.md](docs/communication-product.md) · [realtime-csl.md](docs/realtime-csl.md)
+- Motion and avatar: [csl-animation-workspace.md](docs/csl-animation-workspace.md) · [animation status](docs/reports/animation-consolidated-status-2026-11-08.md) · [v14A Linux deployment](docs/reports/godette-v14a-linux-deployment-2026-11-20.md)
+- Latest measurements: [training set and avatar evaluation](docs/reports/train-and-avatar-accuracy-linux-2026-11-23.md) · [review page](docs/reports/review-page-2026-11-26.md) · [meeting caption LAN fix](docs/reports/meeting-lan-subtitles-2026-11-20.md)
+- Latest realtime reports: [runtime stability phase 1](docs/reports/realtime-runtime-stability-phase1-2026-11-28.md) · [SLRT draft delivery](docs/reports/realtime-slrt-draft-delivery-2026-11-29.md) · [recognition experiments](docs/reports/realtime-recognition-experiments-2026-11-28.md)
+- Experiments: [P-1 execution report](docs/experiments/P-1/P1_EXECUTION_REPORT.md) · [project-level experiment index](docs/reports/p1-experiments-2026-10-26.md)
+- Core design (historical baseline): [core framework design](docs/核心框架设计_2026-10-09.md) · [core acceptance](docs/reports/core-implementation-2026-10-09.md)
