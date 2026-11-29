@@ -29,13 +29,42 @@ html.embed header{display:none}
 .frame-settings label{display:flex;align-items:flex-start;gap:6px;margin-top:7px}
 .frame-settings .compact{margin:10px 0}
 .translation-results h2{margin:22px 0 0}
-.results #words{background:#f3f7fd;min-height:84px}
-.word.partial{color:#536c92}
+#word-result{
+  margin-top:14px;padding:15px 16px;min-height:100px;border:1px solid #dfe8f5;border-radius:9px;
+  background:#f5f8fd;
+}
+#word-result[data-state=polished]{background:#eef8f5;border-color:#c9e4db}
+#word-result[data-state=review]{background:#fff9ee;border-color:#e9d6ae}
+#recognition-state{margin:0 0 8px;color:#3b5273;font-size:12px;font-weight:650}
+[data-state=polished] #recognition-state{color:#176256}
+[data-state=review] #recognition-state{color:#835314}
+#word-result #words{min-height:0;background:none;border:0;padding:0;margin:0;align-items:baseline}
+#word-result .placeholder{color:#536781}
+#word-result .word{
+  color:#253f65;background:#ffffff;border:1px solid #dce5f2;border-radius:5px;
+  padding:2px 7px;font-size:17px;overflow-wrap:anywhere;min-width:0;
+}
+#word-result .word.partial{color:#536c92;border-style:dashed}
+#word-result .polished-result{
+  margin:0;color:#153d36;font-size:clamp(20px,2.3vw,27px);line-height:1.55;font-weight:650;
+  overflow-wrap:anywhere;min-width:0;
+}
+#recognition-note{margin:10px 0 0;color:#435a79;font-size:13px;overflow-wrap:anywhere}
+[data-state=review] #recognition-note{
+  border-left:3px solid #c49444;padding-left:9px;color:#704711;font-size:14px;
+}
+#assistance-choice{display:flex;align-items:flex-start;gap:7px;margin:12px 0 0}
+#assistance-choice input{margin-top:4px;accent-color:var(--blue)}
 #history p{overflow-wrap:anywhere}
+#history[data-mode=words]{max-height:clamp(300px,45vh,440px)}
+#history[data-mode=words]>li{border:1px solid #e4eaf3;border-radius:8px;padding:10px 12px;margin-bottom:8px}
+#history .word-history-source{color:#314561}
 #history .word-alternatives{padding-top:4px;margin:4px 0;color:#475f80;font-size:13px}
 #history .word-alternatives ul{margin:4px 0;padding-left:16px}
 #history .word-alternatives li{padding:2px 0;border:0}
-#history .gloss-draft{margin:8px 0;padding:8px 10px;background:#eef4fc;border-radius:6px;color:#253f65}
+#history .gloss-draft{margin:8px 0 0;padding:7px 9px;background:#f2f5fa;border-radius:5px;color:#3b5273;font-size:13px}
+#history .gloss-draft[data-state=draft]{background:#eef8f5;color:#176256}
+#history .gloss-draft[data-state=needs_review]{background:#fff5df;color:#704711}
 #connection[data-ready=true]{color:#0a665a}
 button:not(:disabled):hover{border-color:#9cafca}
 button.primary:not(:disabled):hover{background:#264bca;border-color:#264bca}

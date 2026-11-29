@@ -245,7 +245,7 @@ class AdviceQueue:
         return await self._request(_PROMPT, {'observed_glosses':glosses, 'sentence_draft':sentence})
 
     async def _draft_http(self, evidence):
-        return await self._request(DRAFT_PROMPT, {'words':evidence})
+        return await self._request(DRAFT_PROMPT, {'words': [word['gloss'] for word in evidence]})
 
     async def _request(self, prompt, payload):
         import httpx

@@ -33,51 +33,76 @@ def gloss_job(queue, words, utterance=0):
                         revision=1, word_evidence=words)
 
 
-def part(slot, choice=0):
-    return {'slot': slot, 'choice': choice}
+def test_gloss_draft_sends_only_the_words_and_displays_a_natural_rewrite(monkeypatch):
+    import httpx
 
+    words = ['这', '公司', '著名', '好', '工作', '环境', '好']
+    text = '这家著名公司的工作环境很好。'
 
-def test_gloss_draft_renders_only_evidenced_words_and_allowed_connectors():
-    async def backend(evidence):
-        assert [item['choices'][0]['gloss'] for item in evidence] == ['房子', '多少', '人']
-        assert evidence[1]['choices'][1]['gloss'] == '1'
-        return {'status': 'draft', 'parts': [part(0), '里', '有', part(1), part(2), '？']}
+    def respond(request):
+        body = json.loads(request.content)
+        assert json.loads(body['messages'][-1]['content']) == {'words': words}
+        return httpx.Response(200, json={'model': 'deepseek-flash', 'choices': [
+            {'finish_reason': 'stop', 'message': {'content': json.dumps({'status': 'draft', 'text': text})}}]})
 
-    queue = a.AdviceQueue(a.LLMConfig(enabled=True), backend=backend)
+    client = httpx.AsyncClient
+    monkeypatch.setattr(httpx, 'AsyncClient', lambda **kwargs: client(transport=httpx.MockTransport(respond), **kwargs))
+    monkeypatch.setattr(a, '_credentials', lambda config: 'private')
+    queue = a.AdviceQueue(a.LLMConfig(enabled=True))
     try:
-        out = wait(queue, gloss_job(queue, [word('房子'), word('多少', '1'), word('人')]))
+        out = wait(queue, gloss_job(queue, [word(gloss, '备选词') for gloss in words]))
         assert out['kind'] == 'gloss_draft'
-        assert out['status'] == 'draft' and out['text'] == '房子里有多少人？'
+        assert out['status'] == 'draft' and out['text'] == text
         assert 'word_evidence' not in out
     finally:
         assert queue.close()
 
 
-@pytest.mark.parametrize('words,parts', [
-    ([word('不是'), word('他'), word('去')], [part(1), part(0), part(2)]),
-    ([word('房子'), word('多少', '1'), word('人')], [part(0), part(1, 1), part(2)]),
+@pytest.mark.parametrize('words,text,reason,term', [
+    ([word('护照'), word('给'), word('警察'), word('要')], '把护照给警察。', 'incomplete_phrase', '要'),
+    ([word('房子'), dict(word('多少', '1'), soft_blank=True), word('人')],
+     '房子里有多少人？', 'protected_fact', '多少'),
 ])
-def test_gloss_draft_routes_changes_of_facts_to_review(words, parts):
+def test_gloss_draft_can_flag_uncertain_evidence_even_when_the_provider_writes_a_sentence(words, text, reason, term):
     async def backend(_):
-        return {'status': 'draft', 'parts': parts}
+        return {'status': 'draft', 'text': text}
 
     queue = a.AdviceQueue(a.LLMConfig(enabled=True), backend=backend)
     try:
         out = wait(queue, gloss_job(queue, words))
-        assert out['status'] == 'needs_review' and not out['text']
+        assert out['status'] == 'needs_review' and out['text'] == ''
+        assert out['reason'] == reason and term in out['review_hint']
     finally:
         assert queue.close()
 
 
-@pytest.mark.parametrize('parts', [[part(0), '火车', part(1)], [part(0), part(0)], [part(0), part(1, 9)]])
-def test_gloss_draft_rejects_content_or_slots_without_evidence(parts):
+@pytest.mark.parametrize('payload', [
+    {'status': 'draft', 'text': ' '},
+    {'status': 'draft', 'text': '词' * 1025},
+    {'status': 'draft', 'parts': []},
+    {'status': 'needs_review', 'review_hint': 1},
+])
+def test_gloss_draft_rejects_malformed_text_or_hint(payload):
     async def backend(_):
-        return {'status': 'draft', 'parts': parts}
+        return payload
 
     queue = a.AdviceQueue(a.LLMConfig(enabled=True), backend=backend)
     try:
         out = wait(queue, gloss_job(queue, [word('房子'), word('学校')]))
         assert out['status'] == 'error' and not out['text']
+    finally:
+        assert queue.close()
+
+
+def test_gloss_draft_preserves_the_providers_review_hint():
+    async def backend(_):
+        return {'status': 'needs_review', 'review_hint': '请核对句尾的动作。', 'text': '推测句子'}
+
+    queue = a.AdviceQueue(a.LLMConfig(enabled=True), backend=backend)
+    try:
+        out = wait(queue, gloss_job(queue, [word('电话'), word('给')]))
+        assert out['status'] == 'needs_review' and out['text'] == ''
+        assert out['review_hint'] == '请核对句尾的动作。'
     finally:
         assert queue.close()
 
@@ -190,7 +215,7 @@ def test_waiting_for_a_draft_can_time_out_without_cancelling_it_for_other_client
         started.set()
         while not gate.is_set():
             await asyncio.sleep(.005)
-        return {'status': 'draft', 'parts': [part(0), '。']}
+        return {'status': 'draft', 'text': '房子。'}
 
     async def check(queue, job):
         pending = await queue.wait_result(job, .01)

@@ -162,6 +162,7 @@ async function joinConversation(id){
 function renderWordSegment(item,index){
   const row=document.createElement('li'),label=document.createElement('small'),text=document.createElement('p');
   label.textContent=t(item.interrupted?'r.words.interruptedSegment':'r.words.historyItem',{n:index+1});
+  text.className='word-history-source';text.lang='zh-CN';
   text.textContent=item.glosses.join(' · ');row.append(label,text);
   if(item.alternatives.some(words=>words.length)){
     const detail=document.createElement('details'),heading=document.createElement('summary'),list=document.createElement('ul');
@@ -175,16 +176,61 @@ function renderWordSegment(item,index){
   if(item.draft){
     const draft=document.createElement('p'),value=item.draft;
     draft.className='gloss-draft';
+    draft.dataset.state=value.status;
     if(value.status==='draft'&&value.text){
       draft.textContent=t(value.candidateUsed?'r.words.draftWithCandidate':'r.words.draft',{text:value.text});
+    }else if(value.status==='needs_review'){
+      draft.textContent=t('r.words.draftReviewHint',{hint:value.reviewHint||t('r.words.draftReview')});
     }else{
-      const key=({pending:'draftPending',running:'draftPending',needs_review:'draftReview',
-        insufficient:'draftInsufficient',busy:'draftBusy',timeout:'draftTimeout',cancelled:'draftCancelled'})[value.status];
-      draft.textContent=t('r.words.'+(key??'draftUnavailable'));
+      draft.textContent=draftStatusText(value.status);
     }
     row.append(draft);
   }
   return row;
+}
+
+function draftStatusText(status){
+  const key=({pending:'draftPending',running:'draftPending',insufficient:'draftInsufficient',
+    busy:'draftBusy',timeout:'draftTimeout',cancelled:'draftCancelled'})[status];
+  return t('r.words.'+(key??'draftUnavailable'));
+}
+
+function renderRecognition(state){
+  const segment=state.currentWordSegment,value=segment?.draft;
+  const words=segment?segment.glosses.map(text=>({text,status:'final'})):state.words;
+  const signature=JSON.stringify([getLanguage(),words,value,!!segment]);
+  if(signature===wordsSignature)return;
+  wordsSignature=signature;
+  const polished=value?.status==='draft'&&value.text;
+  const review=value?.status==='needs_review';
+  const pending=['pending','running'].includes(value?.status);
+  const mode=polished?'polished':review?'review':pending?'pending':segment?'original':words.length?'live':'empty';
+  const result=$('word-result'),label=$('recognition-state'),note=$('recognition-note');
+  result.dataset.state=mode;
+  label.hidden=mode==='empty';
+  label.textContent=({
+    polished:t('r.words.polished'),review:t('r.words.review'),pending:t('r.words.draftPending'),
+    original:t('r.words.original'),live:t('r.words.live'),
+  })[mode]??'';
+  note.textContent=review?value.reviewHint||t('r.words.draftReview'):
+    polished?value.candidateUsed?t('r.words.candidateNote'):'':value&&!pending?draftStatusText(value.status):'';
+  note.lang=review&&value.reviewHint?'zh-CN':'';
+  note.hidden=!note.textContent;
+  $('word-progress-note').hidden=!words.some(word=>word.status==='partial');
+  if(polished){
+    const sentence=document.createElement('p');
+    sentence.className='polished-result';sentence.lang='zh-CN';sentence.textContent=value.text;
+    $('words').replaceChildren(sentence);
+    return;
+  }
+  const nodes=words.map(word=>{
+    const span=document.createElement('span');span.className='word '+word.status;
+    span.lang='zh-CN';span.textContent=word.text;return span;
+  });
+  if(!nodes.length){
+    const span=document.createElement('span');span.className='placeholder';span.textContent=t('r.words.placeholder');nodes.push(span);
+  }
+  $('words').replaceChildren(...nodes);
 }
 
 function render(state){
@@ -195,18 +241,9 @@ function render(state){
   }
   if(state.boundaryAck&&state.boundaryAck.id===boundaryPending?.request?.id)clearBoundary();
   if(state.message)status(state.message,state.status==='error');
-  const wordsKey=JSON.stringify([getLanguage(),state.words]);
-  if(wordsKey!==wordsSignature){
-    wordsSignature=wordsKey;
-    const nodes=state.words.map(word=>{
-      const span=document.createElement('span');span.className='word '+word.status;span.textContent=word.text;return span;
-    });
-    if(!nodes.length){
-      const span=document.createElement('span');span.className='placeholder';span.textContent=t('r.words.placeholder');nodes.push(span);
-    }
-    $('words').replaceChildren(...nodes);
-  }
+  renderRecognition(state);
   $('timing').textContent=state.firstWordTotalMs!==null?t('r.timing',{n:(state.firstWordTotalMs/1000).toFixed(2)}):'';
+  $('history').dataset.mode=wordsOnly()?'words':'sentences';
   if(wordsOnly()){
     $('history-title').textContent=t('r.words.history');
     $('history-empty').textContent=t('r.words.historyEmpty');

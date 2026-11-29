@@ -265,3 +265,25 @@ test('words page signals idle and exposes segment alternatives alongside its dra
     assert.match(row.children[3].textContent,/暂不可用/);
   }finally{h.client.stop();}
 });
+
+test('the words page shows a late review hint beside the original glosses',async()=>{
+  const h=await page({sentenceTranslation:false,glossDrafts:true});
+  h.choose('fixture.mp4');
+  const socket=await h.start();
+  const job_id='a'.repeat(32),source_epoch=socket.sent[0].source_epoch;
+  let resolve;
+  h.client.fetcher=()=>new Promise(done=>resolve=done);
+  try{
+    socket.event('word_segment',{utterance_id:0,glosses:['护照','给','警察','要']});
+    socket.event('assistance',{kind:'gloss_draft',utterance_id:0,revision:1,status:'pending',job_id});
+    await h.end();
+    socket.event('summary',{frames_processed:30});
+    socket.event('finished');
+    resolve({ok:true,json:async()=>({kind:'gloss_draft',job_id,session_id:socket.id,source_epoch,
+      utterance_id:0,revision:1,status:'needs_review',review_hint:'请核对句尾缺少的动作。',text:''})});
+    await new Promise(done=>setImmediate(done));
+    const row=h.get('history').children[0];
+    assert.equal(row.children[1].textContent,'护照 · 给 · 警察 · 要');
+    assert.equal(row.children.at(-1).textContent,'待核对 · 请核对句尾缺少的动作。');
+  }finally{h.client.stop();}
+});

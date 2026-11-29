@@ -19,7 +19,7 @@ def test_realtime_page_is_linked_and_its_modules_are_served():
     with TestClient(app) as client:
         assert '#/realtime' in client.get('/communicate/').text and '/communicate/shell.js' in client.get('/communicate/').text
         page=client.get('/communicate/realtime.html')
-        assert page.status_code==200 and '实时词' in page.text
+        assert page.status_code==200 and '识别结果' in page.text
         for name in ['realtime-app.mjs','realtime-client.mjs','realtime-capture.mjs','realtime.css']:
             assert client.get('/communicate/'+name).status_code==200
 
@@ -73,7 +73,11 @@ def test_advice_polling_keeps_backend_tokens_off_the_browser():
         assert 'private-token' not in result.text and 'never-forward' not in result.text
 
 
-def test_gloss_draft_polling_forwards_the_browser_binding_and_candidate_flag():
+@pytest.mark.parametrize('result', [
+    {'status': 'draft', 'text': '房子里有多少人？', 'candidate_used': True},
+    {'status': 'needs_review', 'text': '', 'review_hint': '请核对缺失的动作。'},
+])
+def test_gloss_draft_polling_forwards_the_browser_binding_and_public_result(result):
     job_id = 'b' * 32
     public = {
         'job_id': job_id,
@@ -82,10 +86,8 @@ def test_gloss_draft_polling_forwards_the_browser_binding_and_candidate_flag():
         'source_epoch': 7,
         'utterance_id': 3,
         'revision': 1,
-        'status': 'draft',
-        'text': '房子里有多少人？',
-        'candidate_used': True,
         'queue_wait_ms': 42,
+        **result,
     }
     def respond(request):
         assert request.url.params.get('wait_seconds') == '15'

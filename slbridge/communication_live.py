@@ -28,7 +28,8 @@ def mount_live_bridge(app, gateway, *, connector=None):
                 data = reply.json()
                 response.headers['Cache-Control'] = 'no-store'
                 return {k:v for k,v in data.items() if k in {'job_id','status','text','model','session_id',
-                    'source_epoch','utterance_id','revision','queue_wait_ms','latency_ms','reason','kind','candidate_used'}}
+                    'source_epoch','utterance_id','revision','queue_wait_ms','latency_ms','reason','kind','candidate_used',
+                    'review_hint'}}
         except HTTPException:
             raise
         except Exception as error:

@@ -30,8 +30,12 @@ export class RealtimeClient{
     this.boundaryAcks=false;this.boundaryId=0;this.boundaryAck=null;
   }
   get currentCaption(){return this.draft?.epoch===this.epoch?this.draft:this.captions.filter(item=>item.epoch===this.epoch).at(-1)||null;}
+  get currentWordSegment(){
+    const id=`${this.sessionId}:${this.utterance}`;
+    return this.wordSegments.find(item=>item.id===id&&item.epoch===this.epoch&&!item.interrupted)??null;
+  }
   snapshot(){return structuredClone({status:this.status,message:this.message,epoch:this.epoch,words:this.words,
-    sentenceTranslation:this.sentenceTranslation,wordSegments:this.wordSegments,
+    sentenceTranslation:this.sentenceTranslation,wordSegments:this.wordSegments,currentWordSegment:this.currentWordSegment,
     captions:this.captions,draft:this.draft,currentCaption:this.currentCaption,advice:this.advice,lastFrameRoundTripMs:this.lastFrameRoundTripMs,firstWordMs:this.firstWordMs,
     framesSent:this.framesSent,framesProcessed:this.framesProcessed,boundaryAck:this.boundaryAck,
     readyMs:this.readyMs,firstWordTotalMs:this.firstWordTotalMs,lastQueueMs:this.lastQueueMs,lastProcessingMs:this.lastProcessingMs});}
@@ -135,6 +139,7 @@ export class RealtimeClient{
       });
       this.wordSegments.push({id,epoch:this.epoch,glosses:[...data.glosses],alternatives,interrupted:data.interrupted===true});
       if(this.wordSegments.length>200)this.wordSegments.shift();
+      if(data.utterance_id>this.utterance){this.words=[];this.utterance=data.utterance_id;}
     }else if(data.type==='sentence'){
       if(this.sentenceTranslation===false)return;
       if(!Number.isInteger(data.utterance_id)||!Number.isInteger(data.revision)||data.revision<1||typeof data.text!=='string'||data.text.length>8000)return;
@@ -198,6 +203,9 @@ export class RealtimeClient{
       else return;
     }else if(data.type==='utterance_reset'){
       this.words=[];this.draft=null;this.advice=null;this.message=data.message||t('rtc.inputInterrupted');
+      if(this.sentenceTranslation===false&&Number.isInteger(data.utterance_id)){
+        this.utterance=Math.max(this.utterance,data.utterance_id+1);
+      }
     }else if(data.type==='boundary_ack'){
       if(!this.boundaryAcks||data.request_id!==this.boundaryId||this.boundaryId===0||
         !['processed','rejected'].includes(data.status))return;
@@ -246,7 +254,8 @@ export class RealtimeClient{
     const item=this.adviceTarget(data);if(!item)return false;
     if(data.kind==='gloss_draft'){
       item.draft={status:data.status,text:typeof data.text==='string'?data.text.slice(0,1024):'',
-        candidateUsed:data.candidate_used===true};
+        candidateUsed:data.candidate_used===true,
+        reviewHint:typeof data.review_hint==='string'?data.review_hint.trim().slice(0,160):''};
       return true;
     }
     const fallback=data.status==='pending'?t('r.advice.pendingShort'):data.status==='insufficient'?t('r.advice.insufficientShort'):t('r.advice.unfinished');
