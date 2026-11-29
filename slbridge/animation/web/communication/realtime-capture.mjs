@@ -1,5 +1,6 @@
 // Capture one bounded JPEG at a time; missed sampling slots retain their indices.
 import {cropRect} from './selection.mjs';
+import {t} from './i18n.mjs';
 
 async function encodeBlob(blob){
   const bytes=new Uint8Array(await blob.arrayBuffer());let text='';
@@ -18,7 +19,7 @@ export class LiveFrameCapture{
   }
   start({fps=30,region,samplingTrace=false}){
     this.stop();
-    if(!Number.isFinite(fps)||fps<10||fps>60||!region||!this.video.videoWidth||!this.video.videoHeight)throw new Error('请先确认视频与识别选区。');
+    if(!Number.isFinite(fps)||fps<10||fps>60||!region||!this.video.videoWidth||!this.video.videoHeight)throw new Error(t('rc.regionRequired'));
     this.region={...region};this.fps=fps;this.started=this.now();this.lastIndex=-1;
     this.capturedFrames=0;this.missedSlots=0;this.lastMetricsAt=-Infinity;this.lastEncodeMs=null;this.lastJpegBytes=null;
     this.width=this.video.videoWidth;this.height=this.video.videoHeight;
@@ -38,7 +39,7 @@ export class LiveFrameCapture{
     }};
     const watch=()=>{
       if(version!==this.version||!this.active&&!this.draining)return;
-      if(this.now()-this.lastProgress>=2000){fail('视频画面采集停滞，请保持页面在前台，确认预览正在播放后重试。','capture_stalled');return;}
+      if(this.now()-this.lastProgress>=2000){fail(t('rc.captureStalled'),'capture_stalled');return;}
       this.watchHandle=this.setTimer(watch,250);
     };
     const loop=()=>{
@@ -46,7 +47,7 @@ export class LiveFrameCapture{
       try{
       this.frameHandle=this.requestFrame(loop);
       if(this.video.videoWidth!==this.width||this.video.videoHeight!==this.height){
-        fail('画面尺寸发生变化，请重新确认选区。','size_changed');return;
+        fail(t('rc.sizeChanged'),'size_changed');return;
       }
       const captureMs=this.now(),timestamp=(captureMs-this.started)/1000;
       const index=Math.floor(timestamp*this.fps+1e-6);
@@ -83,7 +84,7 @@ export class LiveFrameCapture{
       this.canvas.toBlob(async blob=>{
         try{
           if(version!==this.version||!this.active&&!this.draining)return;
-          if(!blob||blob.size>180*1024)throw new Error('当前画面数据过大，请调整选区。');
+          if(!blob||blob.size>180*1024)throw new Error(t('rc.payloadTooLarge'));
           const jpeg=await this.encode(blob);
           if(version!==this.version||!this.active&&!this.draining)return;
           this.encoding=false;
@@ -93,11 +94,11 @@ export class LiveFrameCapture{
           this.lastProgress=this.now();this.lastEncodeMs=Math.max(0,this.lastProgress-captureMs);this.lastJpegBytes=blob.size;this.publishMetrics();
         }catch(error){if(version===this.version){
           record?.('capture_error',{frame_index:index,reason:blob?.size>180*1024?'jpeg_too_large':'jpeg_encode_failed'});
-          this.stop();this.onError(error.message||'无法采集当前画面。');
+          this.stop();this.onError(error.message||t('rc.captureFailed'));
         }}
         finally{if(this.pending===pending){this.pending=null;this.resolvePending=null;}resolve();}
       },'image/jpeg',quality);
-      }catch{fail('无法读取视频画面，请重新载入或调整选区后重试。','canvas_read_failed');}
+      }catch{fail(t('rc.readFailed'),'canvas_read_failed');}
     };
     this.watchHandle=this.setTimer(watch,250);
     loop();

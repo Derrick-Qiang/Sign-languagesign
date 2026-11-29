@@ -266,7 +266,7 @@ test('words page signals idle and exposes segment alternatives alongside its dra
   }finally{h.client.stop();}
 });
 
-test('the words page shows a late review hint beside the original glosses',async()=>{
+test('a legacy review response is not displayed as a polished sentence',async()=>{
   const h=await page({sentenceTranslation:false,glossDrafts:true});
   h.choose('fixture.mp4');
   const socket=await h.start();
@@ -284,6 +284,107 @@ test('the words page shows a late review hint beside the original glosses',async
     await new Promise(done=>setImmediate(done));
     const row=h.get('history').children[0];
     assert.equal(row.children[1].textContent,'护照 · 给 · 警察 · 要');
-    assert.equal(row.children.at(-1).textContent,'待核对 · 请核对句尾缺少的动作。');
+    assert.match(row.children.at(-1).textContent,/暂不可用/);
+    assert.equal(h.get('word-result').dataset.state,'original');
+    assert.equal(h.get('recognition-state').textContent,'识别原词');
+    assert.equal(h.get('polished-output').hidden,true);
+    assert.match(h.get('recognition-note').textContent,/暂不可用/);
+    assert.deepEqual(Array.from(h.get('words').children,node=>node.textContent),['护照','给','警察','要']);
+  }finally{h.client.stop();}
+});
+
+test('live signs and revised sentences share the main result through later segments and finish',async()=>{
+  const h=await page({sentenceTranslation:false,glossDrafts:true});
+  h.choose('fixture.mp4');
+  const socket=await h.start();
+  const liveWord=(utterance_id,gloss)=>socket.event('word',{utterance_id,event_id:'0',status:'final',gloss});
+  const words=()=>Array.from(h.get('words').children,node=>node.textContent);
+  const revised=()=>h.get('polished-text').textContent;
+  const job_id='a'.repeat(32), source_epoch=socket.sent[0].source_epoch;
+  let resolve;
+  h.client.fetcher=()=>new Promise(done=>resolve=done);
+  try{
+    liveWord(0,'工作');
+    assert.deepEqual(words(),['工作']);
+    assert.equal(h.get('polished-output').hidden,true);
+    socket.event('word_segment',{utterance_id:0,glosses:['工作','环境','好']});
+    socket.event('assistance',{kind:'gloss_draft',utterance_id:0,revision:1,status:'pending',job_id});
+    liveWord(1,'果汁');
+    resolve({ok:true,json:async()=>({kind:'gloss_draft',job_id,session_id:socket.id,source_epoch,
+      utterance_id:0,revision:1,status:'draft',text:'工作环境很好。'})});
+    await new Promise(done=>setImmediate(done));
+    assert.deepEqual(words(),['果汁']);
+    assert.equal(h.get('polished-output').hidden,false);
+    assert.equal(revised(),'工作环境很好。');
+    assert.match(h.get('polished-label').textContent,/第 1 段/);
+    assert.equal(h.get('history').children[0].children[1].textContent,'工作 · 环境 · 好');
+
+    socket.event('word_segment',{utterance_id:1,glosses:['果汁','做好']});
+    const final_job='b'.repeat(32);
+    let resolveFinal;
+    h.client.fetcher=()=>new Promise(done=>resolveFinal=done);
+    socket.event('assistance',{kind:'gloss_draft',utterance_id:1,revision:1,status:'pending',job_id:final_job});
+    assert.deepEqual(words(),['果汁','做好']);
+    assert.equal(revised(),'工作环境很好。');
+    assert.match(h.get('recognition-note').textContent,/正在润色/);
+    await h.end();
+    socket.event('summary',{frames_processed:30});
+    socket.event('finished');
+    resolveFinal({ok:true,json:async()=>({kind:'gloss_draft',job_id:final_job,session_id:socket.id,source_epoch,
+      utterance_id:1,revision:1,status:'draft',text:'果汁做好了。'})});
+    await new Promise(done=>setImmediate(done));
+    assert.deepEqual(words(),['果汁','做好']);
+    assert.equal(revised(),'果汁做好了。');
+    assert.equal(h.get('history').children[0].children.at(-1).textContent,'润色结果 · 果汁做好了。');
+  }finally{h.client.stop();}
+});
+
+test('a legacy review hint cannot displace an earlier polished result',async()=>{
+  const h=await page({sentenceTranslation:false,glossDrafts:true});
+  h.choose('fixture.mp4');
+  const socket=await h.start();
+  try{
+    socket.event('word_segment',{utterance_id:0,glosses:['工作']});
+    socket.event('assistance',{kind:'gloss_draft',utterance_id:0,revision:1,status:'draft',text:'工作很好。'});
+    socket.event('word_segment',{utterance_id:1,glosses:['热','西瓜','钱']});
+    socket.event('assistance',{kind:'gloss_draft',utterance_id:1,revision:1,status:'needs_review',
+      review_hint:'请核对“钱”的意思。',text:''});
+    assert.equal(h.get('polished-text').textContent,'工作很好。');
+    assert.match(h.get('polished-label').textContent,/第 1 段.*润色结果/);
+    assert.match(h.get('polished-source').textContent,/工作/);
+    assert.deepEqual(Array.from(h.get('words').children,node=>node.textContent),['热','西瓜','钱']);
+    assert.match(h.get('history').children[0].children.at(-1).textContent,/暂不可用/);
+  }finally{h.client.stop();}
+});
+
+test('selecting a new source clears the previous revision from the main result',async()=>{
+  const h=await page({sentenceTranslation:false,glossDrafts:true});
+  h.choose('first.mp4');
+  const old=await h.start();
+  try{
+    old.event('word_segment',{utterance_id:0,glosses:['工作']});
+    old.event('assistance',{kind:'gloss_draft',utterance_id:0,revision:1,status:'draft',text:'工作很好。'});
+    assert.equal(h.get('polished-output').hidden,false);
+    h.choose('second.mp4');
+    const next=await h.start();
+    assert.equal(h.get('polished-output').hidden,true);
+    next.event('word',{utterance_id:0,event_id:'0:0',status:'partial',gloss:'果汁'});
+    assert.equal(h.get('polished-output').hidden,true);
+    assert.equal(h.get('words').children[0].textContent,'果汁');
+  }finally{h.client.stop();}
+});
+
+test('an older late revision cannot displace a newer revised segment in the main result',async()=>{
+  const h=await page({sentenceTranslation:false,glossDrafts:true});
+  h.choose('fixture.mp4');
+  const socket=await h.start();
+  try{
+    socket.event('word_segment',{utterance_id:0,glosses:['工作']});
+    socket.event('word_segment',{utterance_id:1,glosses:['果汁']});
+    socket.event('assistance',{kind:'gloss_draft',utterance_id:1,revision:1,status:'draft',text:'果汁做好了。'});
+    socket.event('assistance',{kind:'gloss_draft',utterance_id:0,revision:1,status:'draft',text:'工作很好。'});
+    assert.equal(h.get('polished-text').textContent,'果汁做好了。');
+    assert.match(h.get('polished-label').textContent,/第 2 段/);
+    assert.equal(h.get('history').children[1].children.at(-1).textContent,'润色结果 · 工作很好。');
   }finally{h.client.stop();}
 });

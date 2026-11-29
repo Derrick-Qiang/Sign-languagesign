@@ -7,8 +7,10 @@ import math
 from pathlib import Path
 import re
 
-from fastapi import HTTPException, Query
+from fastapi import HTTPException, Query, Request
 from fastapi.responses import FileResponse
+
+from .communication_messages import message as ui_message
 
 _ID=re.compile(r'[a-z0-9][a-z0-9_-]{0,63}')
 _SHA=re.compile(r'[0-9a-f]{64}')
@@ -96,18 +98,18 @@ class DemoCatalog:
 
 def mount_demo_routes(app, catalog=None):
     @app.get('/v1/communication/demos')
-    def demos():
+    def demos(request: Request):
         if catalog is None: return dict(enabled=False,schema_version=1,items=[])
         try: return catalog.public()
         except (OSError,ValueError) as error:
-            raise HTTPException(409,'示范目录已变化，请重新加载对应服务。') from error
+            raise HTTPException(409,ui_message('demo_catalog_changed',request.headers.get('accept-language'))) from error
 
     @app.get('/v1/communication/demos/{identifier}/video')
-    def video(identifier: str, sha256: str | None=Query(None,pattern=r'^[0-9a-f]{64}$')):
+    def video(identifier: str, request: Request, sha256: str | None=Query(None,pattern=r'^[0-9a-f]{64}$')):
         if catalog is None: raise HTTPException(404,'Unknown demo')
         try: path=catalog.video(identifier,sha256)
         except KeyError as error: raise HTTPException(404,'Unknown demo') from error
         except (OSError,ValueError) as error:
-            raise HTTPException(409,'这条示范已变化或暂不可用，请重新选择。') from error
+            raise HTTPException(409,ui_message('demo_unavailable',request.headers.get('accept-language'))) from error
         return FileResponse(path,media_type='video/mp4',headers={
             'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'})

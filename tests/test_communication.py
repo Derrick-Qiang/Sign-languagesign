@@ -176,3 +176,22 @@ def test_inferencing_model_stays_available_after_reloading_product(tmp_path):
         data=client.get('/v1/communication/recognition').json()
     assert data['ready'] and data['languages'][0]['ready']
     assert data['languages'][0]['busy']
+
+def test_capability_labels_expose_keys_instead_of_fixed_chinese(tmp_path):
+    client,_=app_for(tmp_path)
+    with client:
+        language=client.get('/v1/communication/recognition').json()['languages'][0]
+    assert language['label_key']=='c.language.csl'
+    assert language['scope_key']=='lang.scope.gloss'
+
+
+def test_product_errors_follow_the_requested_ui_language():
+    app=FastAPI();mount_communication_routes(app,None)
+    expected={'zh-CN':'识别服务尚未配置',
+              'en-GB':'Recognition service is not configured',
+              'pt-BR':'Serviço de reconhecimento não configurado'}
+    with TestClient(app) as client:
+        for tag,text in expected.items():
+            response=client.put('/v1/config/llm',json={},headers={'Accept-Language':tag})
+            assert response.status_code==503,response.text
+            assert response.json()['detail']==text

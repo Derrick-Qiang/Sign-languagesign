@@ -9,6 +9,7 @@ from fastapi.responses import FileResponse, Response
 from starlette.requests import ClientDisconnect
 
 from .communication import RecognitionBusy, RecognitionContractChanged, RecognitionUnavailable, VideoInputError
+from .communication_messages import language as ui_language, message as ui_message
 
 _WEB = Path(__file__).with_name('animation')/'web'/'communication'
 _STATIC = {'index.html', 'assist.html', 'meeting.html', 'app.js', 'product.css', 'conversation.mjs', 'recognition-controller.mjs', 'request-id.mjs', 'capture.mjs',
@@ -17,6 +18,10 @@ _STATIC = {'index.html', 'assist.html', 'meeting.html', 'app.js', 'product.css',
            'conversation-transfer.mjs', 'i18n.mjs', 'embed.mjs', 'shell.html', 'shell.js',
            'llm-settings.html', 'llm-settings.css', 'llm-settings.mjs',
            'review.html', 'review.css', 'review-app.mjs'}
+
+
+def _ui_text(request: Request, code: str) -> str:
+    return ui_message(code, request.headers.get('accept-language'))
 
 
 def mount_communication_routes(app, gateway, *, demo_catalog=None):
@@ -36,7 +41,7 @@ def mount_communication_routes(app, gateway, *, demo_catalog=None):
         if gateway is None or not getattr(gateway,'base_url',None):
             if request.method == 'GET':
                 return {'configured': False, 'reason': 'recognition_not_configured', 'restart_required': False}
-            raise HTTPException(503, '识别服务尚未配置')
+            raise HTTPException(503, _ui_text(request, 'recognition_not_configured'))
         headers = {}
         if request.headers.get('content-type'):
             headers['Content-Type'] = request.headers['content-type']
@@ -48,7 +53,7 @@ def mount_communication_routes(app, gateway, *, demo_catalog=None):
                 upstream = await client.request(request.method, '/v1/config/llm',
                                                 content=await request.body() or None, headers=headers)
         except httpx.HTTPError as error:
-            raise HTTPException(503, '识别服务暂不可用') from error
+            raise HTTPException(503, _ui_text(request, 'recognition_unavailable')) from error
         return Response(content=upstream.content, status_code=upstream.status_code,
                         media_type=upstream.headers.get('content-type','application/json').split(';')[0])
 
@@ -66,21 +71,21 @@ def mount_communication_routes(app, gateway, *, demo_catalog=None):
                         request_id: str = Query(min_length=1, max_length=128, pattern=r'^[A-Za-z0-9][A-Za-z0-9_.:-]*$'),
                         filename: str = Query(min_length=1, max_length=200)):
         if gateway is None:
-            raise HTTPException(503, '识别服务尚未配置。文字回复仍可使用。')
+            raise HTTPException(503, _ui_text(request, 'recognition_not_configured_text'))
         suffix = Path(filename).suffix.lower()
         if suffix not in gateway.extensions or any(c in filename for c in '/\\\r\n\x00'):
-            raise HTTPException(422, '请选择MP4、MOV、AVI、MKV或WebM视频。')
+            raise HTTPException(422, _ui_text(request, 'invalid_video_type'))
         if gateway.lock.locked():
-            raise HTTPException(429, '上一段还在识别，请稍后再试。')
+            raise HTTPException(429, _ui_text(request, 'recognition_busy'))
         async with gateway.lock:
             try:
                 content_length = request.headers.get('content-length')
                 try:
                     declared_size = int(content_length) if content_length is not None else None
                 except ValueError as exc:
-                    raise HTTPException(400, '无法读取视频长度，请重新上传。') from exc
+                    raise HTTPException(400, _ui_text(request, 'invalid_content_length')) from exc
                 if declared_size is not None and declared_size > gateway.max_upload_bytes:
-                    raise HTTPException(413, '视频文件过大，请使用128MB以内的短视频。')
+                    raise HTTPException(413, _ui_text(request, 'video_too_large'))
                 with tempfile.TemporaryDirectory(prefix='signbridge-product-', dir=gateway.temporary_root) as directory:
                     source = Path(directory)/('video'+suffix)
                     size = 0
@@ -88,10 +93,10 @@ def mount_communication_routes(app, gateway, *, demo_catalog=None):
                         async for chunk in request.stream():
                             size += len(chunk)
                             if size > gateway.max_upload_bytes:
-                                raise HTTPException(413, '视频文件过大，请使用128MB以内的短视频。')
+                                raise HTTPException(413, _ui_text(request, 'video_too_large'))
                             output.write(chunk)
                     if not size:
-                        raise HTTPException(422, '视频内容为空，请重新选择。')
+                        raise HTTPException(422, _ui_text(request, 'video_empty'))
                     task = asyncio.create_task(gateway.recognize(source, sign_language, request_id, filename))
                     try:
                         while not task.done():
@@ -106,10 +111,10 @@ def mount_communication_routes(app, gateway, *, demo_catalog=None):
             except ClientDisconnect:
                 return Response(status_code=499)
             except RecognitionBusy as exc:
-                raise HTTPException(429, str(exc)) from exc
+                raise HTTPException(429, _ui_text(request, exc.code)) from exc
             except RecognitionContractChanged as exc:
-                raise HTTPException(409, str(exc)) from exc
+                raise HTTPException(409, _ui_text(request, exc.code)) from exc
             except RecognitionUnavailable as exc:
-                raise HTTPException(503, str(exc)) from exc
+                raise HTTPException(503, _ui_text(request, exc.code)) from exc
             except VideoInputError as exc:
-                raise HTTPException(422, str(exc)) from exc
+                raise HTTPException(422, _ui_text(request, exc.code)) from exc

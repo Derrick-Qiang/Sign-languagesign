@@ -15,7 +15,7 @@ test('page start forwards the current assistance opt-in',async()=>{
     removeAttribute(){},load(){},getBoundingClientRect(){return{x:0,y:0};}});
   const get=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);};
   class Client{
-    status='idle';snapshot(){return{status:this.status,words:[],captions:[],firstWordMs:null};}
+    status='idle';snapshot(){return{status:this.status,epoch:0,words:[],wordSegments:[],captions:[],firstWordMs:null};}
     async start(options){calls.push(options);throw new Error('isolated before device capture');}
     stop(){}clear(){}
   }
@@ -48,7 +48,7 @@ test('the real resize callback hides selection through a zero-size layout and re
     removeAttribute(){},load(){},getBoundingClientRect(){return{x:0,y:0};}});
   const get=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);};
   class Client{
-    status='idle';snapshot(){return{status:this.status,words:[],captions:[],firstWordMs:null,firstWordTotalMs:null};}
+    status='idle';snapshot(){return{status:this.status,epoch:0,words:[],wordSegments:[],captions:[],firstWordMs:null,firstWordTotalMs:null};}
     stop(){}clear(){}
   }
   const context={RealtimeClient:Client,LiveFrameCapture:class{stop(){}},ScreenSource:class{close(){}},
@@ -75,7 +75,7 @@ test('demo starts at zero and a late old playback cannot cancel a newer file sou
     play(){return new Promise(resolve=>playbacks.push(resolve));},getBoundingClientRect(){return{x:0,y:0};}});
   const get=id=>{if(!nodes.has(id))nodes.set(id,node(id));return nodes.get(id);};
   class Client{
-    status='idle';snapshot(){return{status:this.status,words:[],captions:[],firstWordMs:null,firstWordTotalMs:null};}
+    status='idle';snapshot(){return{status:this.status,epoch:0,words:[],wordSegments:[],captions:[],firstWordMs:null,firstWordTotalMs:null};}
     async start(options){calls.push(options);this.status='running';}
     stop(){stops++;this.status='stopped';}clear(){}noteCaptureStart(){}
   }
@@ -115,7 +115,7 @@ test('mirror flips only the camera preview class and never the capture source',a
   const get=id=>{if(!nodes.has(id))nodes.set(id,node(id));return nodes.get(id);};
   const track={stop(){},addEventListener(){},getSettings:()=>({frameRate:30})};
   const stream={getTracks:()=>[track],getVideoTracks:()=>[track]};
-  class Client{status='idle';snapshot(){return{status:this.status,words:[],captions:[],firstWordMs:null,firstWordTotalMs:null};}stop(){}clear(){}}
+  class Client{status='idle';snapshot(){return{status:this.status,epoch:0,words:[],wordSegments:[],captions:[],firstWordMs:null,firstWordTotalMs:null};}stop(){}clear(){}}
   const context={RealtimeClient:Client,
     LiveFrameCapture:class{constructor(options){captures.push(options);}stop(){}},
     ScreenSource:class{close(){}},

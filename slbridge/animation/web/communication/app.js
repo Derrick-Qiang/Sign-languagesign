@@ -190,7 +190,9 @@ function beginReply(mode=plannerReady?'fast':'generate',replay=false){
   if(mode==='fast')fast.generate(text);else generator.generate(text,[...text].length>30?10:6);
 }
 function updateCapabilityList(){
-  const labels=recognitionCapabilities.languages.map(item=>t('a.settings.capabilityLine',{label:item.label,scope:item.ready?item.scope:t('a.settings.capabilityOffline')}));
+  const labels=recognitionCapabilities.languages.map(item=>t('a.settings.capabilityLine',{
+    label:item.label_key?t(item.label_key):(item.label||''),
+    scope:item.ready?(item.scope_key?t(item.scope_key):(item.scope||'')):t('a.settings.capabilityOffline')}));
   labels.push(t('a.settings.t2sLine',{state:stageReady&&plannerReady?t('a.settings.t2sReady'):t('a.settings.t2sPreparing')}));
   $('capability-list').replaceChildren(...labels.map(label=>{const li=document.createElement('li');li.textContent=label;return li;}));
 }

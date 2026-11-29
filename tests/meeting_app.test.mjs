@@ -30,7 +30,7 @@ async function pageHarness({deferPlay=false,cryptoApi=globalThis.crypto}={}){
     ResizeObserver:class{observe(){}},MediaRecorder:Recorder,
     requestAnimationFrame:fn=>{nextFrame=fn;return 1;},cancelAnimationFrame(){},
     fetch:async(url,options)=>{
-      if(!url.includes('/recognitions?'))return {ok:true,json:async()=>({ready:true,languages:[{id:'csl',ready:true,label:'中国手语',scope:'句子识别'}]})};
+      if(!url.includes('/recognitions?'))return {ok:true,json:async()=>({ready:true,languages:[{id:'csl',ready:true,label:'中国手语',label_key:'c.language.csl',scope:'句子识别',scope_key:'lang.scope.gloss'}]})};
       return new Promise(resolve=>requests.push({finish:text=>resolve({ok:true,json:async()=>({request_id:new URL(url,'http://local').searchParams.get('request_id'),recognized:true,sign_language:'csl',text,output_kind:'text'})})}));
     }};
   const saved=new Map(Object.keys(replacements).map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));
@@ -93,4 +93,16 @@ test('a clip submission exception is shown instead of reporting successful playb
     assert.equal(page.el('capture-status').dataset.error,'true');
     assert.doesNotMatch(page.el('capture-status').textContent,/你可以核对字幕/);
   }finally{page.cleanup();}
+});
+test('capability labels follow the selected UI language',async()=>{
+  const store=new Map([['bridge-language','en']]);const previous=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,writable:true,value:{getItem:key=>store.get(key)??null,setItem:(key,value)=>store.set(key,String(value)),removeItem:key=>store.delete(key)}});
+  const page=await pageHarness();
+  try{
+    await tick();await tick();
+    const lines=page.el('capability-list').children.map(node=>node.textContent);
+    assert.ok(lines.some(line=>line.includes('Chinese Sign Language')&&line.includes('Chinese Sign Language word recognition')),lines.join('|'));
+  }finally{
+    page.cleanup();if(previous)Object.defineProperty(globalThis,'localStorage',previous);else delete globalThis.localStorage;
+  }
 });

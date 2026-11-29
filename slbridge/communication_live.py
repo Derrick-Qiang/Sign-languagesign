@@ -9,6 +9,8 @@ from urllib.parse import urlsplit, urlunsplit
 from fastapi import HTTPException, Query, Response, WebSocket
 from starlette.websockets import WebSocketDisconnect
 
+from .communication_messages import language as ui_language, message as ui_message
+
 MAX_MESSAGE_BYTES = 256 * 1024
 
 
@@ -98,9 +100,10 @@ def mount_live_bridge(app, gateway, *, connector=None):
         except WebSocketDisconnect:
             pass
         except Exception:
+            lang = ui_language(websocket.query_params.get('lang') or websocket.headers.get('accept-language'))
             try:
                 await websocket.send_json({'type':'error','protocol':'csl-realtime-v1',
-                    'code':'unavailable','message':'实时识别连接已结束，请检查服务后重新开始。'})
+                    'code':'unavailable','message':ui_message('live_connection_ended', lang)})
             except (RuntimeError, WebSocketDisconnect):
                 pass
         finally:

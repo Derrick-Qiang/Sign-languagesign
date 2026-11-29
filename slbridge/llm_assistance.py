@@ -142,7 +142,7 @@ class _CompletionError(ValueError):
 
 
 class AdviceQueue:
-    """One network request in flight plus one pending, separate from native ML."""
+    """One active job and one pending, separate from native inference."""
     def __init__(self, config, *, backend=None):
         if config.enabled and backend is not None and not inspect.iscoroutinefunction(backend):
             raise TypeError('Advice backend must be async and cancellable')
@@ -245,7 +245,8 @@ class AdviceQueue:
         return await self._request(_PROMPT, {'observed_glosses':glosses, 'sentence_draft':sentence})
 
     async def _draft_http(self, evidence):
-        return await self._request(DRAFT_PROMPT, {'words': [word['gloss'] for word in evidence]})
+        payload = {'words': [word['gloss'] for word in evidence]}
+        return await self._request(DRAFT_PROMPT, payload)
 
     async def _request(self, prompt, payload):
         import httpx

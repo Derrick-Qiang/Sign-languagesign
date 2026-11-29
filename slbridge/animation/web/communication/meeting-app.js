@@ -10,6 +10,12 @@ let captureIntent=0,starting=false;
 let capabilities={ready:false,languages:[]},connectionVersion=0,connectionTimer=null,toastTimer=null,editId=null,drag=null,rendered='';
 const status=(text,error=false)=>{$('capture-status').textContent=text;$('capture-status').dataset.error=String(error);};
 const notify=text=>{clearTimeout(toastTimer);$('notice').textContent=text;$('notice').hidden=false;toastTimer=setTimeout(()=>$('notice').hidden=true,4000);};
+const capabilityLabel=item=>item.label_key?t(item.label_key):(item.label||'');
+const capabilityScope=item=>item.ready?(item.scope_key?t(item.scope_key):(item.scope||'')):t('m.settings.capabilityPreparing');
+function renderCapabilities(){
+  const lines=capabilities.languages.map(item=>t('m.settings.capabilityLine',{label:capabilityLabel(item),scope:capabilityScope(item)})+(item.model_id?' · '+item.model_id:''));
+  $('capability-list').replaceChildren(...(lines.length?lines:[t('m.settings.capabilityOffline')]).map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));
+}
 const session=new CaptionSession({onUpdate:renderSession});
 const recorder=new RegionRecorder({video,onSegment:(file,meta)=>session.enqueue(file,meta),onState:state=>{
   if(state.status==='recording'){
@@ -172,8 +178,7 @@ async function connectServices(){
     if(version!==connectionVersion||disposed)return;
     capabilities={...value,languages:Array.isArray(value.languages)?value.languages:[]};
   }catch{if(version!==connectionVersion||disposed)return;capabilities={ready:false,languages:[]};}
-  const lines=capabilities.languages.map(item=>t('m.settings.capabilityLine',{label:item.label,scope:item.ready?item.scope:t('m.settings.capabilityPreparing')})+(item.model_id?' · '+item.model_id:''));
-  $('capability-list').replaceChildren(...(lines.length?lines:[t('m.settings.capabilityOffline')]).map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));
+  renderCapabilities();
   if(!source&&!session.snapshot().captions.length)status(capabilities.ready?t('m.status.pickShare'):t('m.status.preparing'),!capabilities.ready);
   updateControls();connectionTimer=setTimeout(connectServices,capabilities.ready?12000:2500);
 }
@@ -201,7 +206,7 @@ $('export-captions').addEventListener('click',()=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(running||starting))pauseCapture(t('m.status.hidden'));});
 window.addEventListener('pagehide',()=>{disposed=true;connectionVersion++;clearTimeout(connectionTimer);clearTimeout(toastTimer);resetSource();});
 initLanguage({docTitleKey:'m.docTitle',onSwitch:()=>{
-  rendered='';renderSession(session.snapshot());paintSelection();updateControls();
+  rendered='';renderSession(session.snapshot());paintSelection();updateControls();renderCapabilities();
   if(!running&&!starting&&!source)status(capabilities.ready?t('m.status.pickShare'):t('m.status.preparing'),!capabilities.ready);
 }});
 renderSession(session.snapshot());connectServices();

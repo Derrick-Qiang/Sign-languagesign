@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as module from '../slbridge/animation/web/communication/realtime-client.mjs';
+import {getLanguage,setLanguage} from '../slbridge/animation/web/communication/i18n.mjs';
 
 function harness({fetcher,now=()=>200,onUpdate}={}){
   const sockets=[];
@@ -36,6 +37,19 @@ test('frame counts distinguish processed input without recognized text from empt
   s.event(h.event('summary',{frames_processed:2}));s.event(h.event('finished'));
   assert.equal(h.c.snapshot().status,'stopped');assert.match(h.c.snapshot().message,/未识别到/);
   assert.equal(h.c.snapshot().currentCaption,null);
+});
+
+test('the finished recognition status follows the interface language',async()=>{
+  const language=getLanguage();
+  const h=harness(),s=await h.start({sentence_translation:false});
+  try{
+    s.event(h.event('word_segment',{utterance_id:0,glosses:['谢谢']}));
+    s.event(h.event('summary',{frames_processed:20}));
+    s.event(h.event('finished'));
+    setLanguage('pt');
+    assert.match(h.c.snapshot().message,/Reconhecimento concluído/);
+    assert.deepEqual(h.c.snapshot().currentWordSegment.glosses,['谢谢']);
+  }finally{setLanguage(language);}
 });
 
 test('disconnect before the first ACK still publishes the final sent-frame count',async()=>{

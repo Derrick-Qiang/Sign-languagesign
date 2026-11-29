@@ -10,20 +10,28 @@ from urllib.parse import urlsplit
 import httpx
 
 
-class RecognitionUnavailable(RuntimeError):
+class _ProductError(RuntimeError):
+    def __init__(self, code: str):
+        super().__init__(code)
+        self.code = code
+
+
+class RecognitionUnavailable(_ProductError):
     pass
 
 
-class RecognitionContractChanged(RuntimeError):
+class RecognitionContractChanged(_ProductError):
     pass
 
 
-class RecognitionBusy(RuntimeError):
+class RecognitionBusy(_ProductError):
     pass
 
 
 class VideoInputError(ValueError):
-    pass
+    def __init__(self, code: str):
+        super().__init__(code)
+        self.code = code
 
 
 class RecognitionGateway:
@@ -62,16 +70,16 @@ class RecognitionGateway:
                 except (ValueError, AttributeError):
                     error = {}
                 if response.status_code == 429 or error.get('code') in {'runtime_busy', 'request_capacity'}:
-                    raise RecognitionBusy('上一段还在识别，请稍后再试。')
+                    raise RecognitionBusy('recognition_busy')
             if response.status_code == 409:
-                raise RecognitionContractChanged('识别服务已更新，请重新识别这段视频。')
+                raise RecognitionContractChanged('recognition_service_updated')
             if response.status_code in {400, 413, 422}:
-                raise VideoInputError('这段视频无法识别。请使用15秒以内、双手清楚可见的视频。')
+                raise VideoInputError('video_unrecognizable')
             if not response.is_success:
-                raise RecognitionUnavailable('识别服务暂不可用，请稍后重试。')
+                raise RecognitionUnavailable('recognition_unavailable')
             return response.json()
         except (httpx.HTTPError, json.JSONDecodeError) as exc:
-            raise RecognitionUnavailable('无法连接识别服务。文字回复仍可使用。') from exc
+            raise RecognitionUnavailable('recognition_unreachable') from exc
 
     async def status(self):
         async with self.client() as client:
@@ -85,10 +93,15 @@ class RecognitionGateway:
                 continue
             state = data.get('status', {})
             state = state.get(language, state)
-            languages.append({'id': language, 'label': '中国手语' if language == 'csl' else '巴西手语 Libras',
+            task_type = cap.get('task_type')
+            scope_key = ('lang.scope.gloss' if task_type == 'gloss_sequence'
+                         else 'lang.scope.libras' if language == 'libras' else 'lang.scope.text')
+            languages.append({'id': language, 'label_key': 'c.language.csl' if language == 'csl' else 'c.language.libras',
+                              'label': '中国手语' if language == 'csl' else '巴西手语 Libras',
                               'ready': state.get('state') in {'ready', 'inferencing'},
-                              'busy': state.get('state') == 'inferencing', 'task_type': cap.get('task_type'),
-                              'scope': '中文手语词识别，请核对后使用' if cap.get('task_type') == 'gloss_sequence'
+                              'busy': state.get('state') == 'inferencing', 'task_type': task_type,
+                              'scope_key': scope_key,
+                              'scope': '中文手语词识别，请核对后使用' if task_type == 'gloss_sequence'
                               else '现有12词试点，中葡释义需核对' if language == 'libras' else '中文句子识别，请核对后使用'})
         return {'enabled': True, 'ready': any(x['ready'] for x in languages), 'languages': languages,
                 'max_upload_bytes': self.max_upload_bytes, 'max_recording_seconds': 12,
@@ -98,7 +111,7 @@ class RecognitionGateway:
         if source.suffix.lower() != '.webm':
             return source
         if not self.ffmpeg:
-            raise RecognitionUnavailable('浏览器录制暂不可识别，请上传MP4视频。')
+            raise RecognitionUnavailable('recording_unsupported')
         output = source.with_suffix('.mp4')
         # Bound decoding and reject the over-limit output; never publish a
         # truncated recording as if the complete utterance had been recognized.
@@ -111,9 +124,9 @@ class RecognitionGateway:
         try:
             duration = float(json.loads(result)['format']['duration'])
         except (ValueError, KeyError, TypeError) as exc:
-            raise VideoInputError('无法读取录制视频，请重新录制。') from exc
+            raise VideoInputError('recording_unreadable') from exc
         if not 0 < duration <= 15:
-            raise VideoInputError('请将这段视频缩短到15秒以内。')
+            raise VideoInputError('recording_too_long')
         return output
 
     @staticmethod
@@ -122,7 +135,7 @@ class RecognitionGateway:
             process = await asyncio.create_subprocess_exec(*args, stdout=asyncio.subprocess.PIPE,
                                                            stderr=asyncio.subprocess.PIPE)
         except OSError as exc:
-            raise RecognitionUnavailable('录制视频处理暂不可用，请上传MP4视频。') from exc
+            raise RecognitionUnavailable('recording_processing_unavailable') from exc
         try:
             stdout, _ = await asyncio.wait_for(process.communicate(), 30)
         except BaseException as exc:
@@ -130,10 +143,10 @@ class RecognitionGateway:
                 process.kill()
                 await process.wait()
             if isinstance(exc, TimeoutError):
-                raise VideoInputError('处理视频用时过长，请换一段更短的视频。') from exc
+                raise VideoInputError('recording_processing_timeout') from exc
             raise
         if process.returncode:
-            raise VideoInputError('录制视频无法读取，请重新录制或上传MP4。')
+            raise VideoInputError('recording_invalid')
         return stdout
 
     async def recognize(self, source, language, request_id, filename):
@@ -143,7 +156,7 @@ class RecognitionGateway:
             cap, contract = negotiation.get('capabilities', {}), negotiation.get('input_contract', {})
             generation = negotiation.get('model_generation')
             if cap.get('sign_language') != language or not contract.get('representation_id') or type(generation) is not int:
-                raise RecognitionContractChanged('识别能力已变化，请刷新后重试。')
+                raise RecognitionContractChanged('capability_changed')
             fields = {'sign_language': language, 'mode': 'clip', 'request_id': request_id,
                       'representation_id': contract['representation_id'],
                       'preprocessing_version': contract['preprocessing_version'],
@@ -158,7 +171,7 @@ class RecognitionGateway:
                 or data.get('preprocessing_version') != contract['preprocessing_version']
                 or result.get('sign_language') != language or result.get('task_type') != cap['task_type']
                 or data.get('model_id') != cap['model_id']):
-            raise RecognitionContractChanged('识别结果与本次输入不一致，请重新识别。')
+            raise RecognitionContractChanged('recognition_result_mismatch')
         text, translations, review = '', {}, 'unverified'
         prediction = result.get('prediction')
         if result.get('status') == 'recognized' and isinstance(prediction, dict):
@@ -174,7 +187,7 @@ class RecognitionGateway:
                     review = entry['review_status']
                 text = translations.get('zh-CN') or translations.get('pt-BR') or ''
         if not isinstance(text, str):
-            raise RecognitionContractChanged('识别返回格式已变化，请重新识别。')
+            raise RecognitionContractChanged('recognition_result_format')
         return {'request_id': request_id, 'recognized': bool(text.strip()), 'text': text,
                 'translations': translations, 'output_kind': cap['task_type'], 'sign_language': language,
                 'review_status': review, 'media': {'source_format': original_suffix, 'inference_format': source.suffix,

@@ -1,5 +1,5 @@
 // Versioned live session controller; inference stays in the model service.
-import {t} from './i18n.mjs';
+import {t,getLanguage} from './i18n.mjs';
 
 export const LIVE_PROTOCOL='csl-realtime-v1';
 const ASSISTANCE_WAIT_SECONDS=15;
@@ -17,7 +17,7 @@ export class RealtimeClient{
   constructor({url,makeSocket=value=>new WebSocket(value),now=()=>performance.now(),onUpdate=()=>{},
     fetcher=(...args)=>globalThis.fetch(...args),onMetrics=()=>{},onSampling=()=>{}}={}){
     this.url=url;this.makeSocket=makeSocket;this.now=now;this.onUpdate=onUpdate;
-    this.epoch=0;this.socket=null;this.status='idle';this.message='';this.words=[];this.captions=[];
+    this.epoch=0;this.socket=null;this.status='idle';this.messageKey=null;this.messageText='';this.words=[];this.captions=[];
     this.sentenceTranslation=null;this.wordSegments=[];
     this.draft=null;this.advice=null;this.sessionId=null;this.lastSequence=-1;
     this.versions=new Map();this.utterance=-1;this.lastFrameRoundTripMs=null;this.firstWordMs=null;this.captureStartedAt=null;
@@ -28,6 +28,11 @@ export class RealtimeClient{
     this.source=localSource(null);
     this.framesSent=0;this.framesProcessed=0;this.summaryReceived=false;
     this.boundaryAcks=false;this.boundaryId=0;this.boundaryAck=null;
+  }
+  get message(){return this.messageKey?t(this.messageKey):this.messageText;}
+  setMessage(key,text=''){
+    this.messageKey=text?null:key;
+    this.messageText=text;
   }
   get currentCaption(){return this.draft?.epoch===this.epoch?this.draft:this.captions.filter(item=>item.epoch===this.epoch).at(-1)||null;}
   get currentWordSegment(){
@@ -57,10 +62,10 @@ export class RealtimeClient{
     this.framesSent=this.framesProcessed=0;this.summaryReceived=false;
     this.boundaryAcks=false;this.boundaryId=0;this.boundaryAck=null;
     this.lastQueueMs=this.lastProcessingMs=this.lastFrameRoundTripMs=null;this.lastMetricsAt=-Infinity;
-    this.status='connecting';this.message=t('rtc.preparing');this.words=[];this.draft=null;this.advice=null;
+    this.status='connecting';this.setMessage('rtc.preparing');this.words=[];this.draft=null;this.advice=null;
     this.sentenceTranslation=null;
     this.sessionId=null;this.lastSequence=-1;this.utterance=-1;this.versions.clear();this.firstWordMs=null;this.captureStartedAt=null;
-    const url=this.url||`${location.protocol==='https:'?'wss:':'ws:'}//${location.host}/v1/communication/realtime`;
+    const url=this.url||`${location.protocol==='https:'?'wss:':'ws:'}//${location.host}/v1/communication/realtime?lang=${getLanguage()}`;
     const socket=this.makeSocket(url);this.socket=socket;this.emit();this.emitMetrics(true);
     return new Promise((resolve,reject)=>{
       this.pending={resolve,reject};
@@ -96,8 +101,8 @@ export class RealtimeClient{
       this.boundaryAcks=data.capabilities?.boundary_ack===true;
       this.assistanceWait=data.capabilities?.assistance_wait===true;
       this.sentenceTranslation=data.capabilities?.sentence_translation!==false;
-      this.sessionId=data.session_id;this.lastSequence=data.sequence;this.status='running';this.message=t('rtc.started');
-      if(data.capabilities?.idle_gating===true)this.message=t('r.words.waitingMotion');
+      this.sessionId=data.session_id;this.lastSequence=data.sequence;this.status='running';
+      this.setMessage(data.capabilities?.idle_gating===true?'r.words.waitingMotion':'rtc.started');
       this.recordSampling('ws_ready',{session_id:this.sessionId,source_epoch:this.epoch,ready_ms:this.readyMs,
         server_trace_file:data.capabilities?.sampling_trace_file??null});
       clearTimeout(this.timer);this.pending?.resolve(data);this.pending=null;this.emit();this.emitMetrics(true);return;
@@ -137,7 +142,8 @@ export class RealtimeClient{
         return [...new Set(evidence.candidates.slice(0,10).map(item=>item?.gloss)
           .filter(value=>typeof value==='string'&&value.trim()&&value.length<=128&&value!==gloss))];
       });
-      this.wordSegments.push({id,epoch:this.epoch,glosses:[...data.glosses],alternatives,interrupted:data.interrupted===true});
+      this.wordSegments.push({id,epoch:this.epoch,utterance_id:data.utterance_id,
+        glosses:[...data.glosses],alternatives,interrupted:data.interrupted===true});
       if(this.wordSegments.length>200)this.wordSegments.shift();
       if(data.utterance_id>this.utterance){this.words=[];this.utterance=data.utterance_id;}
     }else if(data.type==='sentence'){
@@ -168,7 +174,7 @@ export class RealtimeClient{
       // caption; it is still kept in history below.
       const stale=data.utterance_id<this.utterance;
       if(!stale){this.draft=entry;this.advice=null;}
-      if(data.status==='rejected'&&!stale)this.message=data.message||t('rtc.sentenceFailed');
+      if(data.status==='rejected'&&!stale)this.setMessage('rtc.sentenceFailed',data.message);
       if(data.status==='committed'&&data.text.trim()){
         if(!found){this.captions.push({...entry,original_text:data.text,edited:false});if(this.captions.length>200)this.captions.shift();}
         else if(!found.edited)Object.assign(found,entry,{original_text:data.text});
@@ -198,11 +204,11 @@ export class RealtimeClient{
       }
     }else if(data.type==='activity'){
       if(this.sentenceTranslation!==false||this.status!=='running')return;
-      if(data.state==='active')this.message=t('r.status.wordsRunning');
-      else if(data.state==='idle')this.message=t('r.words.waitingMotion');
+      if(data.state==='active')this.setMessage('r.status.wordsRunning');
+      else if(data.state==='idle')this.setMessage('r.words.waitingMotion');
       else return;
     }else if(data.type==='utterance_reset'){
-      this.words=[];this.draft=null;this.advice=null;this.message=data.message||t('rtc.inputInterrupted');
+      this.words=[];this.draft=null;this.advice=null;this.setMessage('rtc.inputInterrupted',data.message);
       if(this.sentenceTranslation===false&&Number.isInteger(data.utterance_id)){
         this.utterance=Math.max(this.utterance,data.utterance_id+1);
       }
@@ -210,7 +216,7 @@ export class RealtimeClient{
       if(!this.boundaryAcks||data.request_id!==this.boundaryId||this.boundaryId===0||
         !['processed','rejected'].includes(data.status))return;
       this.boundaryAck={id:data.request_id,status:data.status,outcome:data.outcome};
-      if(data.status==='rejected'&&this.status==='running')this.message=t('rtc.boundaryRetry');
+      if(data.status==='rejected'&&this.status==='running')this.setMessage('rtc.boundaryRetry');
     }else if(data.type==='ack'){
       ++this.framesProcessed;
       const elapsed=this.now()-data.capture_ms;if(Number.isFinite(elapsed)&&elapsed>=0)this.lastFrameRoundTripMs=elapsed;
@@ -232,9 +238,9 @@ export class RealtimeClient{
       const empty=this.summaryReceived?this.framesProcessed===0:
         this.framesSent===0&&this.framesProcessed===0&&!this.currentCaption&&!this.words.length;
       this.status=data.type==='finished'&&empty?'error':'stopped';
-      this.message=data.type!=='finished'?t('rtc.stopped'):empty?t('rtc.stoppedEmpty'):
-        this.currentCaption?.text?t('rtc.stoppedWithText'):
-        (this.words.length||this.wordSegments.some(item=>item.epoch===this.epoch))?t('rtc.stoppedWithWords'):t('rtc.stoppedNothing');
+      this.setMessage(data.type!=='finished'?'rtc.stopped':empty?'rtc.stoppedEmpty':
+        this.currentCaption?.text?'rtc.stoppedWithText':
+        (this.words.length||this.wordSegments.some(item=>item.epoch===this.epoch))?'rtc.stoppedWithWords':'rtc.stoppedNothing');
       this.emitMetrics(true);
       this.emit();this.socket?.close();return;
     }
@@ -345,7 +351,7 @@ export class RealtimeClient{
     try{this.socket.send(JSON.stringify({type:'finish'}));}
     catch{this.fail(t('rtc.socketDead'));return;}
     this.recordSampling('control_sent',{command:'finish'});
-    this.status='finishing';this.message=t(this.sentenceTranslation===false?'r.status.wordsFinishing':'rtc.finishing');this.emit();
+    this.status='finishing';this.setMessage(this.sentenceTranslation===false?'r.status.wordsFinishing':'rtc.finishing');this.emit();
   }
   stop(samplingStatus='client_stopped'){
     this.recordSampling('ws_end',{status:samplingStatus});
@@ -360,7 +366,7 @@ export class RealtimeClient{
     this.pending?.reject(new Error(t('rtc.cancelled')));this.pending=null;
     this.status='stopped';this.words=[];this.draft=null;this.advice=null;this.emit();this.emitMetrics(true);
   }
-  fail(message){const pending=this.pending;this.pending=null;this.stop('client_failed');this.status='error';this.message=message;pending?.reject(new Error(message));this.emit();this.emitMetrics(true);}
+  fail(message){const pending=this.pending;this.pending=null;this.stop('client_failed');this.status='error';this.setMessage(null,message);pending?.reject(new Error(message));this.emit();this.emitMetrics(true);}
   confirm(id){
     const item=this.captions.find(x=>x.id===id);if(!item)return;
     item.confirmed=true;if(this.draft?.id===id)this.draft={...item};this.emit();
@@ -378,5 +384,5 @@ export class RealtimeClient{
     }
     this.wordSegments=[];this.emit();
   }
-  clear(){this.stop();this.captions=[];this.wordSegments=[];this.versions.clear();this.message=t('rtc.cleared');this.emit();}
+  clear(){this.stop();this.captions=[];this.wordSegments=[];this.versions.clear();this.setMessage('rtc.cleared');this.emit();}
 }

@@ -1,5 +1,5 @@
 import {requestId as createRequestId} from './request-id.mjs';
-import {t} from './i18n.mjs';
+import {t,localeTag} from './i18n.mjs';
 
 export class RecognitionController {
   constructor({fetcher=globalThis.fetch,onState=()=>{},uid=createRequestId,maxBytes=128*1024*1024}={}){
@@ -20,7 +20,7 @@ export class RecognitionController {
     try{
       const requestId=this.uid();
       const params=new URLSearchParams({sign_language:language,request_id:requestId,filename:file.name});
-      const response=await this.fetcher('/v1/communication/recognitions?'+params,{method:'POST',body:file,headers:{'Content-Type':file.type||'application/octet-stream'},signal:abort.signal});
+      const response=await this.fetcher('/v1/communication/recognitions?'+params,{method:'POST',body:file,headers:{'Content-Type':file.type||'application/octet-stream','Accept-Language':localeTag()},signal:abort.signal});
       if(!current())return;
       let data;try{data=await response.json();}catch{throw new Error(t('rec.unreadable'));}if(!current())return;
       if(!response.ok)throw new Error(typeof data.detail==='string'?data.detail:t('rec.failed'));

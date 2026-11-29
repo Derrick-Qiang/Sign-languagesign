@@ -178,9 +178,7 @@ function renderWordSegment(item,index){
     draft.className='gloss-draft';
     draft.dataset.state=value.status;
     if(value.status==='draft'&&value.text){
-      draft.textContent=t(value.candidateUsed?'r.words.draftWithCandidate':'r.words.draft',{text:value.text});
-    }else if(value.status==='needs_review'){
-      draft.textContent=t('r.words.draftReviewHint',{hint:value.reviewHint||t('r.words.draftReview')});
+      draft.textContent=t('r.words.draft',{text:value.text});
     }else{
       draft.textContent=draftStatusText(value.status);
     }
@@ -198,30 +196,39 @@ function draftStatusText(status){
 function renderRecognition(state){
   const segment=state.currentWordSegment,value=segment?.draft;
   const words=segment?segment.glosses.map(text=>({text,status:'final'})):state.words;
-  const signature=JSON.stringify([getLanguage(),words,value,!!segment]);
+  const revised=state.wordSegments.filter(item=>item.epoch===state.epoch&&!item.interrupted&&
+    item.draft?.status==='draft'&&item.draft.text);
+  const latest=revised.reduce((current,item)=>!current||item.utterance_id>current.utterance_id?item:current,null);
+  const segmentNumber=latest?state.wordSegments.indexOf(latest)+1:null;
+  const signature=JSON.stringify([getLanguage(),words,value,!!segment,latest,segmentNumber]);
   if(signature===wordsSignature)return;
   wordsSignature=signature;
-  const polished=value?.status==='draft'&&value.text;
-  const review=value?.status==='needs_review';
   const pending=['pending','running'].includes(value?.status);
-  const mode=polished?'polished':review?'review':pending?'pending':segment?'original':words.length?'live':'empty';
+  const mode=pending?'pending':segment?'original':words.length?'live':'empty';
   const result=$('word-result'),label=$('recognition-state'),note=$('recognition-note');
+  const labelKey=({pending:'original',original:'original',live:'live'})[mode];
   result.dataset.state=mode;
   label.hidden=mode==='empty';
-  label.textContent=({
-    polished:t('r.words.polished'),review:t('r.words.review'),pending:t('r.words.draftPending'),
-    original:t('r.words.original'),live:t('r.words.live'),
-  })[mode]??'';
-  note.textContent=review?value.reviewHint||t('r.words.draftReview'):
-    polished?value.candidateUsed?t('r.words.candidateNote'):'':value&&!pending?draftStatusText(value.status):'';
-  note.lang=review&&value.reviewHint?'zh-CN':'';
+  label.textContent=labelKey?t('r.words.'+labelKey):'';
+  let noteText='';
+  if(pending)noteText=t('r.words.draftPending');
+  else if(mode==='original'&&value&&value.status!=='draft')noteText=draftStatusText(value.status);
+  note.textContent=noteText;
+  note.lang='';
   note.hidden=!note.textContent;
   $('word-progress-note').hidden=!words.some(word=>word.status==='partial');
-  if(polished){
-    const sentence=document.createElement('p');
-    sentence.className='polished-result';sentence.lang='zh-CN';sentence.textContent=value.text;
-    $('words').replaceChildren(sentence);
-    return;
+
+  const output=$('polished-output');
+  output.hidden=!latest;
+  if(latest){
+    const draft=latest.draft;
+    $('polished-label').textContent=t('r.words.segmentPolished',{n:segmentNumber});
+    $('polished-text').textContent=draft.text;
+    $('polished-text').lang='zh-CN';
+    const source=$('polished-source');
+    source.hidden=segment?.id===latest.id;
+    source.textContent=source.hidden?'':t('r.words.segmentSource',{words:latest.glosses.join(' · ')});
+    source.lang='';
   }
   const nodes=words.map(word=>{
     const span=document.createElement('span');span.className='word '+word.status;

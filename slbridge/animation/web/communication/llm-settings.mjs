@@ -1,11 +1,11 @@
 // LLM 设置页：读取服务端配置，提交时只在用户实际填写时发送 API Key。
-import {t, initLanguage, applyTranslations} from './i18n.mjs';
+import {t, localeTag, initLanguage, applyTranslations} from './i18n.mjs';
 import './embed.mjs';
 
 const $ = id => document.getElementById(id);
 
 const request = async (url, options) => {
-  const response = await fetch(url, options);
+  const response = await fetch(url, {...options, headers: {...(options?.headers || {}), 'Accept-Language': localeTag()}});
   const data = await response.json().catch(() => null);
   if (!response.ok) throw new Error(data?.detail || ('HTTP ' + response.status));
   return data;

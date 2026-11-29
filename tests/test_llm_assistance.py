@@ -38,12 +38,16 @@ def test_gloss_draft_sends_only_the_words_and_displays_a_natural_rewrite(monkeyp
 
     words = ['这', '公司', '著名', '好', '工作', '环境', '好']
     text = '这家著名公司的工作环境很好。'
+    prompts = []
 
     def respond(request):
         body = json.loads(request.content)
-        assert json.loads(body['messages'][-1]['content']) == {'words': words}
+        system, user = body['messages']
+        prompts.append(system['content'])
+        assert json.loads(user['content']) == {'words': words}
+        result = {'status': 'draft', 'text': text}
         return httpx.Response(200, json={'model': 'deepseek-flash', 'choices': [
-            {'finish_reason': 'stop', 'message': {'content': json.dumps({'status': 'draft', 'text': text})}}]})
+            {'finish_reason': 'stop', 'message': {'content': json.dumps(result)}}]})
 
     client = httpx.AsyncClient
     monkeypatch.setattr(httpx, 'AsyncClient', lambda **kwargs: client(transport=httpx.MockTransport(respond), **kwargs))
@@ -54,24 +58,66 @@ def test_gloss_draft_sends_only_the_words_and_displays_a_natural_rewrite(monkeyp
         assert out['kind'] == 'gloss_draft'
         assert out['status'] == 'draft' and out['text'] == text
         assert 'word_evidence' not in out
+        assert prompts == [a.DRAFT_PROMPT]
     finally:
         assert queue.close()
 
 
-@pytest.mark.parametrize('words,text,reason,term', [
-    ([word('护照'), word('给'), word('警察'), word('要')], '把护照给警察。', 'incomplete_phrase', '要'),
-    ([word('房子'), dict(word('多少', '1'), soft_blank=True), word('人')],
-     '房子里有多少人？', 'protected_fact', '多少'),
+@pytest.mark.parametrize('words,text', [
+    (['热', '好了', '西瓜', '便宜', '可以', '做', '果汁'], '天气热，西瓜便宜，可以做果汁。'),
+    (['交给', '再', '打电话'], '交给之后再打电话。'),
 ])
-def test_gloss_draft_can_flag_uncertain_evidence_even_when_the_provider_writes_a_sentence(words, text, reason, term):
+def test_ambiguous_glosses_go_directly_to_sentence_composition(monkeypatch, words, text):
+    prompts = []
+
+    async def request(self, prompt, payload):
+        prompts.append(prompt)
+        assert payload == {'words': words}
+        return {'status': 'draft', 'text': text}
+
+    monkeypatch.setattr(a, '_credentials', lambda config: 'private')
+    monkeypatch.setattr(a.AdviceQueue, '_request', request)
+    queue = a.AdviceQueue(a.LLMConfig(enabled=True))
+    try:
+        out = wait(queue, gloss_job(queue, [word(gloss) for gloss in words]))
+        assert prompts == [a.DRAFT_PROMPT]
+        assert out['status'] == 'draft' and out['text'] == text
+    finally:
+        assert queue.close()
+
+
+def test_gloss_sentence_composition_obeys_the_job_deadline(monkeypatch):
+    prompts = []
+
+    async def request(self, prompt, payload):
+        prompts.append(prompt)
+        await asyncio.sleep(1.1)
+        return {'status': 'draft', 'text': '谢谢。'}
+
+    monkeypatch.setattr(a, '_credentials', lambda config: 'private')
+    monkeypatch.setattr(a.AdviceQueue, '_request', request)
+    queue = a.AdviceQueue(a.LLMConfig(enabled=True, timeout_seconds=1))
+    try:
+        out = wait(queue, gloss_job(queue, [word('谢谢')]))
+        assert prompts == [a.DRAFT_PROMPT]
+        assert out['status'] == 'timeout' and out['text'] == ''
+    finally:
+        assert queue.close()
+
+
+@pytest.mark.parametrize('words,text', [
+    ([word('护照'), word('给'), word('警察'), word('要')], '把护照交给警察，要……'),
+    ([word('房子'), dict(word('多少', '1'), soft_blank=True), word('人')],
+     '房子里有多少人？'),
+])
+def test_valid_sentence_is_not_replaced_by_an_automatic_review_hint(words, text):
     async def backend(_):
         return {'status': 'draft', 'text': text}
 
     queue = a.AdviceQueue(a.LLMConfig(enabled=True), backend=backend)
     try:
         out = wait(queue, gloss_job(queue, words))
-        assert out['status'] == 'needs_review' and out['text'] == ''
-        assert out['reason'] == reason and term in out['review_hint']
+        assert out['status'] == 'draft' and out['text'] == text
     finally:
         assert queue.close()
 
@@ -81,6 +127,7 @@ def test_gloss_draft_can_flag_uncertain_evidence_even_when_the_provider_writes_a
     {'status': 'draft', 'text': '词' * 1025},
     {'status': 'draft', 'parts': []},
     {'status': 'needs_review', 'review_hint': 1},
+    {'status': 'needs_review', 'review_hint': ' '},
 ])
 def test_gloss_draft_rejects_malformed_text_or_hint(payload):
     async def backend(_):
@@ -94,15 +141,15 @@ def test_gloss_draft_rejects_malformed_text_or_hint(payload):
         assert queue.close()
 
 
-def test_gloss_draft_preserves_the_providers_review_hint():
+def test_gloss_draft_does_not_mistake_a_review_hint_for_a_sentence():
     async def backend(_):
         return {'status': 'needs_review', 'review_hint': '请核对句尾的动作。', 'text': '推测句子'}
 
     queue = a.AdviceQueue(a.LLMConfig(enabled=True), backend=backend)
     try:
         out = wait(queue, gloss_job(queue, [word('电话'), word('给')]))
-        assert out['status'] == 'needs_review' and out['text'] == ''
-        assert out['review_hint'] == '请核对句尾的动作。'
+        assert out['status'] == 'error' and out['text'] == ''
+        assert 'review_hint' not in out
     finally:
         assert queue.close()
 
