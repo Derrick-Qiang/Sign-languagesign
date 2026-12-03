@@ -211,10 +211,13 @@ class RtmposeExtractor:
 
     def __init__(self, *, mode: str, backend: str, device: str, cache_dir: Path,
                  dll_dirs: tuple[str, ...] = (), strict_cuda: bool = False,
-                 warmup_image: Path | None = None, detect_stride: int = 1):
+                 warmup_image: Path | None = None, detect_stride: int = 1,
+                 reject_multiple_people: bool = False, verify_multiple_people: bool = False):
         if type(detect_stride) is not int or not 1 <= detect_stride <= 30:
             raise ValueError("detect_stride must be an integer in [1, 30]")
         self._detect_stride = detect_stride
+        self._reject_multiple_people = reject_multiple_people
+        self._verify_multiple_people = verify_multiple_people
         self._frames_seen = 0
         self._last_boxes = None
         cache_dir.mkdir(parents=True, exist_ok=True)
@@ -297,7 +300,7 @@ class RtmposeExtractor:
             self.warmup_error = f"{type(error).__name__}: {error}"
 
     def extract(self, frame: Any):
-        if self._detect_stride <= 1:
+        if self._detect_stride <= 1 and not self._reject_multiple_people:
             return self._wholebody(frame)
         # Reuse the last person box for `detect_stride - 1` frames. This trades a
         # small amount of box staleness for a large detection saving on static,
@@ -305,15 +308,43 @@ class RtmposeExtractor:
         self._frames_seen += 1
         if self._last_boxes is None or (self._frames_seen - 1) % self._detect_stride == 0:
             self._last_boxes = self._wholebody.det_model(frame)
+        # Pass through zero boxes to retain RTMLib's full-image pose fallback.
+        if self._reject_multiple_people and len(self._last_boxes) > 1:
+            if not self._verify_multiple_people:
+                return (), ()
+            return self._verify_single_person(frame)
         keypoints, scores = self._wholebody.pose_model(frame, bboxes=self._last_boxes)
         return keypoints, scores
+
+    def _verify_single_person(self, frame):
+        import numpy as np
+
+        boxes = np.asarray(self._last_boxes)
+        keypoints, scores = self._wholebody.pose_model(frame, bboxes=boxes)
+        if len(keypoints) != len(boxes) or len(scores) != len(boxes):
+            return (), ()
+
+        # A room object can trigger YOLOX and score two close shoulder points.
+        # Keep a possible second person even with their face obscured when the
+        # shoulders are distinct and plausible for the size of their box.
+        visible_face = scores[:, :5].mean(axis=1) >= .2
+        box_width = boxes[:, 2] - boxes[:, 0]
+        shoulder_span = np.linalg.norm(keypoints[:, 5] - keypoints[:, 6], axis=1)
+        visible_shoulders = ((scores[:, 5:7] >= .2).all(axis=1) & (box_width > 0)
+                             & (shoulder_span >= .15 * box_width))
+        candidates = np.flatnonzero(visible_face | visible_shoulders)
+        if len(candidates) != 1:
+            return (), ()
+
+        index = int(candidates[0])
+        self._last_boxes = boxes[index:index + 1]
+        return keypoints[index:index + 1], scores[index:index + 1]
 
     def warmup_live(self) -> dict[str, float | int]:
         """Warm both existing ORT graphs on their owning live worker.
 
-        An empty detector result skips pose inference in RTMLib. Supply a
-        synthetic box explicitly so readiness covers that graph too. Synthetic
-        observations never enter detection reuse or the live word stream.
+        The fixed synthetic box warms RTMPose independently of the detector.
+        Synthetic observations never enter detection reuse or the live word stream.
         """
         import numpy as np
         image = np.zeros((320, 320, 3), dtype=np.uint8)

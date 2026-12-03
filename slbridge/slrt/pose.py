@@ -76,7 +76,7 @@ class RTMPoseExperimentalFrontend:
                           coordinate_system='coco_wholebody_133_xyc_512_v1', shared_extractor=True)
         return value
 
-    def __init__(self, config):
+    def __init__(self, config, *, verify_multiple_people=False):
         if config.device_id != 0:
             raise SLRTResourceError('Experimental RTMLib frontend currently supports device_id=0 only')
         cache = Path(config.rtmpose_cache_dir).resolve()
@@ -93,7 +93,8 @@ class RTMPoseExperimentalFrontend:
             # The existing wrapper handles native DLL ordering and verifies providers.
             self.extractor = RtmposeExtractor(mode='lightweight', backend='onnxruntime', device=device,
                                               cache_dir=cache, strict_cuda=config.pose_device == 'cuda',
-                                              detect_stride=config.pose_detect_stride)
+                                              detect_stride=config.pose_detect_stride, reject_multiple_people=True,
+                                              verify_multiple_people=verify_multiple_people)
         except (ImportError, OSError, RuntimeError) as e:
             raise SLRTResourceError(f'Experimental RTMPose frontend failed: {e}') from e
         self.info = dict(frontend='rtmpose-experimental', experimental=True,

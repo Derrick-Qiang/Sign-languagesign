@@ -108,7 +108,7 @@ def test_words_only_realtime_works_without_an_offline_model(tmp_path, monkeypatc
     class Frontend:
         info = {}
 
-        def __init__(self, config):
+        def __init__(self, config, *, verify_multiple_people=False):
             self.extractor = SimpleNamespace(reset_detection=lambda: None)
 
         @classmethod

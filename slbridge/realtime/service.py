@@ -111,7 +111,7 @@ class RealtimeService:
         if not self.config.sentence_translation:
             from slbridge.slrt.pose import RTMPoseExperimentalFrontend
 
-            self._standalone_frontend = RTMPoseExperimentalFrontend(self.config.slrt)
+            self._standalone_frontend = RTMPoseExperimentalFrontend(self.config.slrt, verify_multiple_people=True)
             self._load_runtime()
             self._prepare_live_worker(self._standalone_frontend.extractor)
         else:
