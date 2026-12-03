@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {webcrypto} from 'node:crypto';
-import {Conversation as ActualConversation,readableTranscript} from '../slbridge/animation/web/communication/conversation.mjs';
-import {RealtimeHandoffReceiver as ActualReceiver,createRealtimeTransfer,TRANSFER_PROTOCOL} from '../slbridge/animation/web/communication/conversation-transfer.mjs';
-import {requestId} from '../slbridge/animation/web/communication/request-id.mjs';
-import {t as uiText,getLanguage,initLanguage,localeTag} from '../slbridge/animation/web/communication/i18n.mjs';
+import {Conversation as ActualConversation,readableTranscript} from '../slbridge/web/communication/conversation.mjs';
+import {RealtimeHandoffReceiver as ActualReceiver,createRealtimeTransfer,TRANSFER_PROTOCOL} from '../slbridge/web/communication/conversation-transfer.mjs';
+import {requestId} from '../slbridge/web/communication/request-id.mjs';
+import {t as uiText,getLanguage,initLanguage,localeTag} from '../slbridge/web/communication/i18n.mjs';
 
 const origin='http://127.0.0.1:8879';
 const caption=()=>({id:'session:0',revision:1,status:'committed',confirmed:true,text:'人工核对的句子。',original_text:'机器原译文。',
@@ -14,7 +14,7 @@ const caption=()=>({id:'session:0',revision:1,status:'committed',confirmed:true,
 const allText=node=>[node.textContent,...node.children.map(allText)].join('\n');
 
 async function page({hash='#realtime-dialogue',hasOpener=true}={}){
-  const source=await readFile(process.env.SLBRIDGE_APP_TEST_SOURCE||new URL('../slbridge/animation/web/communication/app.js',import.meta.url),'utf8');
+  const source=await readFile(process.env.SLBRIDGE_APP_TEST_SOURCE||new URL('../slbridge/web/communication/app.js',import.meta.url),'utf8');
   const nodes=new Map(),windowEvents={},generated=[],posted=[],exports=[];let conversation,receiver;
   const node=()=>({value:'',dataset:{},children:[],events:{},attributes:{},lastChild:{textContent:''},textContent:'',
     classList:{toggle(){},remove(){}},hidden:false,disabled:false,scrollHeight:0,

@@ -1,0 +1,27 @@
+﻿batch,current_path,proposed_path,action,compatibility,risk,status
+A,PROJECT_STRUCTURE.md,PROJECT_STRUCTURE.md,更新当前目录职责与入口,原文保存在本报告目录,仅文档,已整理
+B,artifacts/linux-runtime/server.py,slbridge/product/app.py,提取产品应用工厂与明确参数,旧入口薄转发；机器状态原地,高：路由装配/默认路径,已完成：新源码+旧入口兼容；Linux实机待验
+B,artifacts/linux-runtime/manage.py,scripts/runtime/manage_linux.py,提取Linux进程管理源码,旧CLI转发；profile/PID/log不迁,高：Linux专用进程身份校验,已完成：新源码+旧入口兼容；Linux实机待验
+C,docs/product-prototype/SignBridge_Bilingual_Preview/serve.py,prototypes/learning/serve.py,先显式资源和输出路径再搬迁,旧serve.py兼容转发,高：当前运行服务,已完成：源码/输出分离及兼容入口
+C,docs/product-prototype/SignBridge_Bilingual_Preview/prepare.py,prototypes/learning/prepare.py,先分清输入/手写源/输出,旧prepare.py兼容转发,高：生成链及源素材,已完成：源码/输出分离及兼容入口
+C,docs/product-prototype/SignBridge_Bilingual_Preview/libras_live.py,prototypes/learning/libras_live.py,独立worker与配置解释器路径,接口与模型标签不变,高：固定解释器/模型路径,已完成：源码/输出分离及兼容入口
+C,docs/product-prototype/SignBridge_Bilingual_Preview/手写JS与CSS,prototypes/learning/frontend/,只迁手写源；生成部分留构建器,更新测试与静态挂载,中：相对ES module路径,已完成：源码/输出分离及兼容入口
+C,docs/product-prototype/SignBridge_Bilingual_Preview/index.html与发布资源,artifacts/learning-preview/,可重建输出；登记来源,先验证新发布目录再切服务,高：不能漏配套assets/API,已完成：源码/输出分离及兼容入口
+C,docs/product-prototype/SignBridge_Integrated_Delivery(1)_副本/,prototypes/learning/sources/csl-eight-chapters/,重命名为构建输入,更新prepare输入；旧链接索引,高：仍是活跃构建源,已完成：源码/输出分离及兼容入口
+C,docs/product-prototype/SignBridge_Journey_2.5D.html及Multilingual,prototypes/archive/,历史原型归档；保留版本状态,旧learning_demo入口先保留直到显式切换,中：仍被现有CLI使用,后续批次：旧原型归档
+C,docs/product-prototype/产品需求与开发规范,原位置,文档保持docs；补当前/历史标签,保持历史相对链接,低：文档导航,保持
+C,docs/product-prototype/vendor/mediapipe/,原位置,先通过配置引用,不移动模型/WASM,中：摄像头同源资源,保持
+D,slbridge/api*.py,slbridge/transport/http/,拆分HTTP装配和业务,旧create_app及CLI公开接口兼容,高：v1/v2/v3契约,已完成：旧导入或公开 URL 兼容
+D,slbridge/runtime*.py与model_adapters.py,slbridge/recognition/,生命周期与适配注册归组,新包__init__保留旧接口；避免同名文件冲突,高：租约/动态导入/序列化,已完成：旧导入或公开 URL 兼容
+D,slbridge/uni_sign*.py及tfnet*.py等,slbridge/recognition/,模型实现按适配器隔离,旧导入与序列化类路径兼容,高：资源定位及上游依赖,已完成：旧导入或公开 URL 兼容
+D,slbridge/realtime_*.py及相关协调,slbridge/realtime/,分句/调度/协议按职责归组,WS契约与旧导入兼容,高：实时状态与取消,已完成：旧导入或公开 URL 兼容
+D,slbridge/communication*.py及review_routes.py,slbridge/product/,产品网关/审核归组,RecognitionGateway只走loopback,高：页面路由与资源,已完成：旧导入或公开 URL 兼容
+D,slbridge/desktop*.py,slbridge/clients/desktop/,GUI与模型/采集分离,CLI和app兼容wrapper,中：Qt可选环境,已完成：旧导入或公开 URL 兼容
+D,slbridge/animation/web/,slbridge/web/animation/、slbridge/web/communication/,集中包内前端；更新package-data,保持公开URL与包内资源分发,高：约48处引用/相对模块路径,已完成：旧导入或公开 URL 兼容
+D,slbridge/slrt/及animation业务源码,原位置,保持已有模块边界,调整调用者导入但不改协议,中：业务模块边界,保持
+E,scripts/平铺工具,scripts/recognition、diagnostics、data/,统一根解析后按用途分组,旧脚本wrapper；冻结P1不搬,高：parents层级与测试runpy,待批准
+E,app/早期实现,legacy/app/,归档旧Tk/采集/训练,app/desktop_app.py保留兼容,中：历史命令,待批准
+保持,SignLanguageBridge_P-1_实验计划包/及experiments/p1/,原位置,冻结证据；不为目录整理改hash,原命令/GT隔离/manifest不变,高：证据与来源完整性,保持
+保持,models/、external/、libras-course运行输入,原位置,先索引所有者和依赖环境,固定解释器与绝对符号链接继续有效,高：实际运行依赖,保持
+保持,libras-course/上传用_Libras课程资料/,原位置；后续单独归档,交付副本已核对；不自动去重,5文件来源摘要与交付台账,中：用户交付材料,保持
+保持,question/、evidence/、manifests/及历史报告,原位置,证据索引保留原路径,新迁移只新增记录不覆盖旧清单,高：审计可追溯,保持

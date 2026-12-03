@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as module from '../slbridge/animation/web/communication/realtime-client.mjs';
-import {getLanguage,setLanguage} from '../slbridge/animation/web/communication/i18n.mjs';
+import * as module from '../slbridge/web/communication/realtime-client.mjs';
+import {getLanguage,setLanguage} from '../slbridge/web/communication/i18n.mjs';
 
 function harness({fetcher,now=()=>200,onUpdate}={}){
   const sockets=[];

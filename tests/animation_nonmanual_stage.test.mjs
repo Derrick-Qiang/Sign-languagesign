@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {PlaybackClock} from '../slbridge/animation/web/player-core.mjs';
-import {applyExpression} from '../slbridge/animation/web/expression.mjs';
-import * as jaw from '../slbridge/animation/web/nonmanual.mjs';
+import {PlaybackClock} from '../slbridge/web/animation/player-core.mjs';
+import {applyExpression} from '../slbridge/web/animation/expression.mjs';
+import * as jaw from '../slbridge/web/animation/nonmanual.mjs';
 
-const source=fs.readFileSync(new URL('../slbridge/animation/web/stage.js',import.meta.url),'utf8')
+const source=fs.readFileSync(new URL('../slbridge/web/animation/stage.js',import.meta.url),'utf8')
   .replace(/^import .*;\r?\n/gm,'').replace('export class MotionStage','class MotionStage')+'\nMotionStage;';
 const Stage=vm.runInNewContext(source,{performance:{now:()=>1000},PlaybackClock,applyExpression,...jaw});
 function harness(){

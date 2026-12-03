@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { GenerationController } from '../slbridge/animation/web/generate-controller.mjs';
+import { GenerationController } from '../slbridge/web/animation/generate-controller.mjs';
 
 const response = data => ({ok:true,json:async()=>data});
 const job = (state='complete', extra={}) => ({job_id:'new-1',text:'明天我们去公园散步。',generation_text:'明天我们去公园散步。',state,phase:'body',quality_warning:'手形与语义待核对',language_review:'NOT_RUN',...extra});

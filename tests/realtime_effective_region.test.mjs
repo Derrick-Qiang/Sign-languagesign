@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {effectiveRegionRect,EFFECTIVE_SIDE_RATIO} from '../slbridge/animation/web/communication/selection.mjs';
+import {effectiveRegionRect,EFFECTIVE_SIDE_RATIO} from '../slbridge/web/communication/selection.mjs';
 
 test('effective_region_is_centred_432_of_512_inside_a_square_host',()=>{
   assert.equal(EFFECTIVE_SIDE_RATIO,432/512);

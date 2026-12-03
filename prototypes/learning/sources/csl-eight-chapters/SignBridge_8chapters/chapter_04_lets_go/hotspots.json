@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "chapter": 4,
+  "chapter_title": "出发吧",
+  "image": {
+    "path": "scene.png",
+    "width_px": 1254,
+    "height_px": 1254,
+    "sha256": "dc940de2af54fc6473b93ba0ffe87a5455a84f7882a856c78c03e3a735c05320"
+  },
+  "coordinate_system": {
+    "origin": "top-left",
+    "bbox_format": "xywh",
+    "pixel_units": "original image pixels",
+    "normalized_units": "fractions of original image dimensions",
+    "normalized_range": [
+      0,
+      1
+    ]
+  },
+  "hotspots": [
+    {
+      "level": 1,
+      "hotspot_id": "ch04_lv01",
+      "sentence_id": "S000111",
+      "sentence_zh": "今天会下雨吗？",
+      "gloss": "今天 下雨 会",
+      "label": "雨景与雨伞",
+      "region_type": "情景",
+      "region_description": "左上带雨滴的窗户与黄色雨伞；用于天气询问。",
+      "bbox_px": {
+        "x": 65,
+        "y": 97,
+        "width": 370,
+        "height": 376
+      },
+      "bbox_normalized": {
+        "x": 0.05183413,
+        "y": 0.07735247,
+        "width": 0.29505582,
+        "height": 0.29984051
+      },
+      "anchor_px": {
+        "x": 372,
+        "y": 165
+      },
+      "anchor_normalized": {
+        "x": 0.29665072,
+        "y": 0.13157895
+      }
+    },
+    {
+      "level": 2,
+      "hotspot_id": "ch04_lv02",
+      "sentence_id": "S000150",
+      "sentence_zh": "我去电影院了。",
+      "gloss": "我 电影 房子 去",
+      "label": "电影院与电影票",
+      "region_type": "物品",
+      "region_description": "上方电影院入口前的独立电影票展台；将电影票作为实际点击目标。",
+      "bbox_px": {
+        "x": 608,
+        "y": 351,
+        "width": 180,
+        "height": 176
+      },
+      "bbox_normalized": {
+        "x": 0.48484848,
+        "y": 0.27990431,
+        "width": 0.14354067,
+        "height": 0.14035088
+      },
+      "anchor_px": {
+        "x": 757,
+        "y": 383
+      },
+      "anchor_normalized": {
+        "x": 0.60366826,
+        "y": 0.30542265
+      }
+    },
+    {
+      "level": 3,
+      "hotspot_id": "ch04_lv03",
+      "sentence_id": "S000321",
+      "sentence_zh": "你想看什么电影？",
+      "gloss": "电影 你 想 看 什么",
+      "label": "电影海报",
+      "region_type": "物品",
+      "region_description": "右上电影放映机图案的海报；与电影票区分。",
+      "bbox_px": {
+        "x": 840,
+        "y": 228,
+        "width": 307,
+        "height": 261
+      },
+      "bbox_normalized": {
+        "x": 0.66985646,
+        "y": 0.18181818,
+        "width": 0.24481659,
+        "height": 0.20813397
+      },
+      "anchor_px": {
+        "x": 1095,
+        "y": 275
+      },
+      "anchor_normalized": {
+        "x": 0.87320574,
+        "y": 0.21929825
+      }
+    },
+    {
+      "level": 4,
+      "hotspot_id": "ch04_lv04",
+      "sentence_id": "S000411",
+      "sentence_zh": "我想去北京旅游。",
+      "gloss": "北京 旅游 我 想 去",
+      "label": "北京旅行展板",
+      "region_type": "物品",
+      "region_description": "左侧中部天坛、长城图案展板；不框入旁边游客。",
+      "bbox_px": {
+        "x": 257,
+        "y": 483,
+        "width": 345,
+        "height": 257
+      },
+      "bbox_normalized": {
+        "x": 0.20494418,
+        "y": 0.38516746,
+        "width": 0.27511962,
+        "height": 0.20494418
+      },
+      "anchor_px": {
+        "x": 543,
+        "y": 529
+      },
+      "anchor_normalized": {
+        "x": 0.43301435,
+        "y": 0.42185008
+      }
+    },
+    {
+      "level": 5,
+      "hotspot_id": "ch04_lv05",
+      "sentence_id": "S000191",
+      "sentence_zh": "你最想去哪里旅游？",
+      "gloss": "旅游 你 想 去 什么",
+      "label": "地图与地球仪",
+      "region_type": "物品",
+      "region_description": "前方圆桌上的折叠地图与地球仪；两者合为一个旅行目的地热点。",
+      "bbox_px": {
+        "x": 376,
+        "y": 746,
+        "width": 412,
+        "height": 205
+      },
+      "bbox_normalized": {
+        "x": 0.29984051,
+        "y": 0.59489633,
+        "width": 0.32854864,
+        "height": 0.16347687
+      },
+      "anchor_px": {
+        "x": 718,
+        "y": 783
+      },
+      "anchor_normalized": {
+        "x": 0.57256778,
+        "y": 0.62440191
+      }
+    },
+    {
+      "level": 6,
+      "hotspot_id": "ch04_lv06",
+      "sentence_id": "S000749",
+      "sentence_zh": "地铁里不能吃东西。",
+      "gloss": "地铁 这 东西 吃 不行",
+      "label": "地铁禁食标识",
+      "region_type": "区域",
+      "region_description": "右下地铁出入口及禁止饮食标志；作为一组独立情景。",
+      "bbox_px": {
+        "x": 809,
+        "y": 564,
+        "width": 395,
+        "height": 409
+      },
+      "bbox_normalized": {
+        "x": 0.64513557,
+        "y": 0.44976077,
+        "width": 0.31499203,
+        "height": 0.3261563
+      },
+      "anchor_px": {
+        "x": 1137,
+        "y": 638
+      },
+      "anchor_normalized": {
+        "x": 0.90669856,
+        "y": 0.50877193
+      }
+    }
+  ]
+}

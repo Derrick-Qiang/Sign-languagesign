@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-const expression = await import('../slbridge/animation/web/expression.mjs').catch(() => ({}));
+const expression = await import('../slbridge/web/animation/expression.mjs').catch(() => ({}));
 
 test('missing facial data stays neutral instead of deriving an emotion from text', () => {
   assert.equal(typeof expression.sampleExpression, 'function');

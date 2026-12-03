@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
-import {t as uiText, initLanguage, applyTranslations} from '../slbridge/animation/web/communication/i18n.mjs';
+import {t as uiText, localeTag, initLanguage, applyTranslations} from '../slbridge/web/communication/i18n.mjs';
 
 const STORED_SECRET = 'sk-very-private-secret';
 
@@ -12,7 +12,7 @@ const config = {enabled: false, base_url: 'https://api.deepseek.com', model: 'de
   timeout_seconds: 8, max_tokens: 1024, max_jobs: 64, job_ttl_seconds: 120};
 
 async function page(initial = config, putExtra = {}) {
-  const source = await readFile(new URL('../slbridge/animation/web/communication/llm-settings.mjs', import.meta.url), 'utf8');
+  const source = await readFile(new URL('../slbridge/web/communication/llm-settings.mjs', import.meta.url), 'utf8');
   const handlers = new Map();
   const nodes = new Map();
   const node = () => ({value: '', checked: false, hidden: false, dataset: {}, textContent: '',
@@ -37,7 +37,7 @@ async function page(initial = config, putExtra = {}) {
     documentElement: {dataset: {}, setAttribute() {}}};
   vm.runInNewContext(source.replace(/^import .*;\r?\n/gm, ''), {
     document, fetch, window: {parent: null}, setTimeout, console, URL,
-    t: uiText, initLanguage, applyTranslations});
+    t: uiText, localeTag, initLanguage, applyTranslations});
   await new Promise(resolve => setTimeout(resolve, 0));
   return {get, puts, submit: () => handlers.get(get('llm-form')).submit({preventDefault() {}})};
 }

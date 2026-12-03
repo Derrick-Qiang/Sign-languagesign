@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "chapter": 8,
+  "chapter_title": "朋友与心情",
+  "image": {
+    "path": "scene.png",
+    "width_px": 1254,
+    "height_px": 1254,
+    "sha256": "b9845c4f3d0dd9a5ba03db1d730cdf6bd863d304147f6ebc85e4a3f692dbade5"
+  },
+  "coordinate_system": {
+    "origin": "top-left",
+    "bbox_format": "xywh",
+    "pixel_units": "original image pixels",
+    "normalized_units": "fractions of original image dimensions",
+    "normalized_range": [
+      0,
+      1
+    ]
+  },
+  "hotspots": [
+    {
+      "level": 1,
+      "hotspot_id": "ch08_lv01",
+      "sentence_id": "S000360",
+      "sentence_zh": "他是我的朋友。",
+      "gloss": "他 我 朋友",
+      "label": "朋友合照",
+      "region_type": "物品",
+      "region_description": "左上桌面相框中的两位朋友合照。",
+      "bbox_px": {
+        "x": 166,
+        "y": 345,
+        "width": 242,
+        "height": 217
+      },
+      "bbox_normalized": {
+        "x": 0.1323764,
+        "y": 0.27511962,
+        "width": 0.19298246,
+        "height": 0.17304625
+      },
+      "anchor_px": {
+        "x": 367,
+        "y": 384
+      },
+      "anchor_normalized": {
+        "x": 0.29266348,
+        "y": 0.3062201
+      }
+    },
+    {
+      "level": 2,
+      "hotspot_id": "ch08_lv02",
+      "sentence_id": "S000159",
+      "sentence_zh": "很高兴认识你。",
+      "gloss": "认识 你 高兴",
+      "label": "见面握手",
+      "region_type": "情景",
+      "region_description": "上方中间两位初次见面、微笑握手的人物组合。",
+      "bbox_px": {
+        "x": 439,
+        "y": 293,
+        "width": 326,
+        "height": 337
+      },
+      "bbox_normalized": {
+        "x": 0.35007974,
+        "y": 0.23365231,
+        "width": 0.2599681,
+        "height": 0.26874003
+      },
+      "anchor_px": {
+        "x": 710,
+        "y": 354
+      },
+      "anchor_normalized": {
+        "x": 0.5661882,
+        "y": 0.28229665
+      }
+    },
+    {
+      "level": 3,
+      "hotspot_id": "ch08_lv03",
+      "sentence_id": "S000541",
+      "sentence_zh": "我有点害怕。",
+      "gloss": "我 小 害怕",
+      "label": "害怕的人",
+      "region_type": "情景",
+      "region_description": "右上紫色座椅上抱膝害怕的男孩与后方阴影；不要与下方病床区域混淆。",
+      "bbox_px": {
+        "x": 903,
+        "y": 228,
+        "width": 282,
+        "height": 371
+      },
+      "bbox_normalized": {
+        "x": 0.72009569,
+        "y": 0.18181818,
+        "width": 0.22488038,
+        "height": 0.29585327
+      },
+      "anchor_px": {
+        "x": 1137,
+        "y": 295
+      },
+      "anchor_normalized": {
+        "x": 0.90669856,
+        "y": 0.23524721
+      }
+    },
+    {
+      "level": 4,
+      "hotspot_id": "ch08_lv04",
+      "sentence_id": "S006427",
+      "sentence_zh": "我喜欢他。",
+      "gloss": "他 我 喜欢",
+      "label": "喜欢与爱心",
+      "region_type": "情景",
+      "region_description": "左下粉色椅上的女孩及上方带人物和爱心的思考气泡。",
+      "bbox_px": {
+        "x": 63,
+        "y": 609,
+        "width": 309,
+        "height": 451
+      },
+      "bbox_normalized": {
+        "x": 0.05023923,
+        "y": 0.48564593,
+        "width": 0.24641148,
+        "height": 0.35964912
+      },
+      "anchor_px": {
+        "x": 319,
+        "y": 690
+      },
+      "anchor_normalized": {
+        "x": 0.25438596,
+        "y": 0.55023923
+      }
+    },
+    {
+      "level": 5,
+      "hotspot_id": "ch08_lv05",
+      "sentence_id": "S000499",
+      "sentence_zh": "你怎么有点不高兴？",
+      "gloss": "你 怎么 小 不 高兴",
+      "label": "不开心的人",
+      "region_type": "情景",
+      "region_description": "中下紫色沙发上抱臂、皱眉的男孩及上方情绪符号。",
+      "bbox_px": {
+        "x": 385,
+        "y": 640,
+        "width": 377,
+        "height": 322
+      },
+      "bbox_normalized": {
+        "x": 0.30701754,
+        "y": 0.51036683,
+        "width": 0.30063796,
+        "height": 0.25677831
+      },
+      "anchor_px": {
+        "x": 698,
+        "y": 698
+      },
+      "anchor_normalized": {
+        "x": 0.55661882,
+        "y": 0.55661882
+      }
+    },
+    {
+      "level": 6,
+      "hotspot_id": "ch08_lv06",
+      "sentence_id": "S001544",
+      "sentence_zh": "我的儿子生病了，我很担心他。",
+      "gloss": "我 儿子 病 我 担心 他",
+      "label": "担心生病孩子的家长",
+      "region_type": "情景",
+      "region_description": "右下床边担心孩子的家长与躺在床上的生病孩子，整组作为一个热点。",
+      "bbox_px": {
+        "x": 790,
+        "y": 627,
+        "width": 414,
+        "height": 426
+      },
+      "bbox_normalized": {
+        "x": 0.62998405,
+        "y": 0.5,
+        "width": 0.33014354,
+        "height": 0.33971292
+      },
+      "anchor_px": {
+        "x": 1134,
+        "y": 704
+      },
+      "anchor_normalized": {
+        "x": 0.90430622,
+        "y": 0.56140351
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+.llm-panel { max-width: 920px; }
+.llm-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 340px); gap: 18px; align-items: start; padding: 16px 0; border-bottom: 1px solid #edf1f7; }
+.llm-row:first-of-type { padding-top: 4px; }
+.llm-row span { display: block; }
+.llm-row strong { display: block; font-weight: 650; font-size: 14px; color: var(--ink); }
+.llm-row small { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; line-height: 1.55; }
+.llm-row input, .llm-row select { width: 100%; }
+#llm-form input:not([type=checkbox]), #llm-form select { font: inherit; font-size: 13px; border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; min-height: 38px; background: var(--white); color: var(--ink); transition: border-color .15s ease; }
+#llm-form input:not([type=checkbox]):hover, #llm-form select:hover { border-color: #b4c4dd; }
+#llm-form input[type=checkbox] { width: 20px; height: 20px; margin-top: 4px; justify-self: end; accent-color: var(--blue); cursor: pointer; }
+#llm-form input:focus-visible, #llm-form select:focus-visible { outline: 3px solid #6b8ef5; outline-offset: 2px; }
+#llm-key-state { font-weight: 550; }
+#llm-key-state[data-configured=true] { color: var(--success); }
+#llm-key-state[data-configured=false] { color: var(--danger); }
+#llm-state { font-weight: 550; }
+#llm-state[data-error=true] { color: var(--danger); }
+#llm-state[data-ok=true] { color: var(--success); }
+.llm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; margin-top: 12px; }
+.llm-grid label span { display: block; font-size: 12px; font-weight: 550; color: var(--muted); margin-bottom: 5px; }
+.llm-grid input { width: 100%; font: inherit; font-size: 13px; border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; min-height: 38px; background: var(--white); color: var(--ink); }
+.llm-actions { margin: 18px 0 0; align-items: center; }
+.llm-actions button { min-height: 40px; }
+.llm-notes { max-width: 920px; margin-top: 22px; }
+.llm-notes p { max-width: 82ch; color: var(--muted); font-size: 13px; line-height: 1.7; }
+@media (max-width: 760px) {
+  .llm-row { grid-template-columns: 1fr; gap: 8px; }
+  #llm-form input[type=checkbox] { justify-self: start; margin-top: 2px; }
+  .llm-grid { grid-template-columns: 1fr; }
+}

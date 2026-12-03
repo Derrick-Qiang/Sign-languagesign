@@ -51,6 +51,7 @@ def make_extractor(stride):
     extractor = RtmposeExtractor.__new__(RtmposeExtractor)
     extractor._wholebody = FakeWholebody()
     extractor._detect_stride = stride
+    extractor._reject_multiple_people = False
     extractor._frames_seen = 0
     extractor._last_boxes = None
     return extractor

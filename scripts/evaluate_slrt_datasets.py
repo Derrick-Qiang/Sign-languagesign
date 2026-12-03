@@ -135,7 +135,7 @@ def run_protocol(args, config, items, table):
     root=Path(__file__).resolve().parents[1]
     sources=[Path(__file__).resolve()]+[root/'slbridge/slrt'/name for name in
         ('assets.py','pose.py','preprocess.py','network.py','_s3d_base.py','runtime.py','stream.py','decoder.py','backend.py','cli.py')]
-    sources.append(root/'slbridge/uni_sign.py')
+    sources.append(root/'slbridge/recognition/uni_sign.py')
     return dict(schema_version=2,config=config.to_dict(),split=args.split,
                 checkpoint_sha256=sha256(config.checkpoint_path),vocabulary_sha256=sha256(config.vocabulary_path),
                 label_sha256=sha256(LABEL_DIR/f'{args.split}.csv'),

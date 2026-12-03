@@ -264,27 +264,26 @@ Takeaways: Uni-Sign is a whole-sentence re-estimation model, so offline latency 
 ## Repository layout
 
 ```text
-slbridge/                  core package
-  api*.py                  FastAPI, model lifecycle, v1/v2/v3 contracts
-  realtime_*.py            WebSocket realtime session, engine, protocol, segment, worker, trace, review
-  communication*.py        product pages, gateway, demo catalog, realtime bridge
-  config_routes.py         server-owned LLM settings (GET/PUT /v1/config/llm)
-  gloss_draft.py           async LLM draft jobs for finalized word segments
-  run_manifest.py          run version manifest collection and CLI
-  review_routes.py         review page backend
-  uni_sign*.py             Uni-Sign adapter, pose preprocessing, RGB/pose front ends
-  slrt/                    SLRT dual-stream S3D model and CLI
-  animation/               motion registry, SOKE corpus, word composition, SignSparK, presentation, web sources
-  desktop*.py              PySide6 desktop (optional, not the current main entry)
-configs/                   model/realtime/animation config and examples
-tests/                     pytest and Node front-end tests (186 files, 46 .test.mjs)
-scripts/                   evaluation, probes, self-checks, animation and realtime tools
-experiments/p1/            P-1 experiment infrastructure, run records, evaluators
-docs/                      design, integration, pitfall notes, reports and experiment index
-assets/                    action archive, Godette avatar and previews
-app/                       legacy desktop wrappers and historical collection/training scripts
-.github/workflows/ci.yml   CPU-only CI gate
+slbridge/
+  transport/http/          HTTP APIs, contracts and asynchronous jobs
+  recognition/             model adapters, inference and model lifecycle
+  realtime/                realtime sessions, segmentation and LLM drafts
+  product/                 product app, gateways, review and settings
+  capture/                 media, keypoints, captions and sessions
+  datasets/                data preparation, features and training
+  clients/desktop/         PySide6 desktop and keypoint workbench
+  animation/               motion registry, generation and avatar tooling
+  slrt/                    SLRT dual-stream S3D and CLI
+  web/{animation,communication}/  packaged production frontend
+prototypes/learning/       bilingual learning app and release builder
+configs/                   configuration templates
+tests/                     Python and Node regression tests
+scripts/                   evaluation, diagnostics and runtime tools
+experiments/p1/            frozen experiment infrastructure and records
+docs/                      design, integration guides and reports
 ```
+
+See [the module and entrypoint guide](PROJECT_STRUCTURE.md). Existing Python imports keep resolving through compatibility modules.
 
 ## Testing
 
@@ -300,7 +299,7 @@ node --test tests/*.test.mjs
 - `pytest` is configured with `testpaths=["tests"]` and `pythonpath=["."]`.
 - Real-model/video tests are mostly opt-in: GPU reproduction only runs with `SLBRIDGE_RGB_POSE_GPU=1`; missing `torch`/`cv2`/`rtmlib` or real videos cause `importorskip`/`skip`.
 - Recognition service on a non-loopback address needs `SLBRIDGE_API_TOKEN`; `SLBRIDGE_ENV` controls model default resolution.
-- Front-end tests declare ESM through `slbridge/animation/web/package.json`, so Node imports `.js` directly.
+- Front-end tests declare ESM through `slbridge/web/package.json`, so Node imports `.js` directly.
 - CI (`.github/workflows/ci.yml`) installs numpy/pillow/fastapi/httpx/pytest/opencv-headless, runs realtime pytest plus the Node client tests, and downloads no model weights.
 
 Realtime-specific regression used for the 2026-11-28/29 work:

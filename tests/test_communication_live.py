@@ -55,6 +55,8 @@ def test_live_bridge_forwards_frames_to_only_configured_backend_and_keeps_token_
             ws.send_json({'type':'start'})
             result=ws.receive_json();assert result['type']=='ready'
             assert 'private-token' not in json.dumps(result)
+            ws.close()
+            assert ws.receive()['type'] == 'websocket.close'
     assert received==[{'type':'start'}]
     assert calls[0][0]=='ws://127.0.0.1:8765/v3/realtime'
     assert calls[0][1]['additional_headers']['Authorization']=='Bearer private-token'

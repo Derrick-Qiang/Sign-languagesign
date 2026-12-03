@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {videoRect,selectRegion,cropRect,encodeSize,upperBodyRegion} from '../slbridge/animation/web/communication/selection.mjs';
+import {videoRect,selectRegion,cropRect,encodeSize,upperBodyRegion} from '../slbridge/web/communication/selection.mjs';
 
 test('a letterboxed 16:9 meeting frame maps a reverse drag to real source pixels',()=>{
   assert.deepEqual(videoRect(1920,1080,800,600),{x:0,y:75,width:800,height:450});

@@ -1,5 +1,15 @@
 # 文档入口
 
+2026-12-02 工具、历史原型与合作方后端已归位，见 [E 批迁移与验收](reports/project-structure-e-2026-12-02.md)。
+
+2026-12-02 核心后端与生产前端已归位，见[目录与兼容性验收](reports/project-structure-d-2026-12-02.md)。
+
+2026-12-02 首批部署入口与双语应用已迁移：[迁移结果与验收](reports/project-structure-bc-2026-12-02.md) · [新产品入口](../slbridge/product/README.md) · [局域网启动](../scripts/runtime/README.md)。
+
+2026-12-02 目录与应用入口：[当前目录导航](../PROJECT_STRUCTURE.md) · [全盘扫描与整理台账](reports/project-structure-audit-2026-12-02/README.md) · [已批准迁移设计](superpowers/specs/2026-12-02-project-structure-design.md)。双语应用参见[启动说明](../prototypes/learning/README.md)和[运行交接](../prototypes/learning/HANDOFF.md)。
+
+中文课程实时识别与相机取景见[本机配对验证](reports/csl-square-camera-2026-12-03.md)。
+
 2026-11-12 当前数字人与实时识别工作入口：[当前入口与验证范围](animation-current-status.md) · [数字人当前缺陷、证据与改进计划](superpowers/plans/2026-11-12-avatar-motion-quality.md) · [基于训练姿态的最近一轮迭代](reports/avatar-retarget-iteration-2026-11-12.md)。数字人由动作数据实时渲染，最近回认测试使用画布录像后按视频节奏回放；候选动作、手语语义与直接实时采集仍未通过完整验收。缺陷编号、后续依赖、交付物及验收条件以改进计划为准。
 
 下列条目保留各自日期的历史状态，不应将其中的“尚未实现”“当前模型”直接解释为 2026-11-12 的最新状态。

@@ -1,0 +1,1 @@
+../../../../../slbridge/web/communication/realtime-capture.mjs

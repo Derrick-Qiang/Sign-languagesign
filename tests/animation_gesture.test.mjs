@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as geometry from '../slbridge/animation/web/motion-geometry.mjs';
+import * as geometry from '../slbridge/web/animation/motion-geometry.mjs';
 
 const pose=()=>Array.from({length:55},()=>[0,0,0]);
 const clip=()=>({fps:30,poses:[pose(),pose(),pose()],refined_poses:[pose(),pose(),pose()],gesture_refinement:{profile:'soke-gesture-refinement-v1'}});

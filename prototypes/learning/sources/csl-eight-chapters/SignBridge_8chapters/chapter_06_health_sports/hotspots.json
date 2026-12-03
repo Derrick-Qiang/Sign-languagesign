@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "chapter": 6,
+  "chapter_title": "健康与运动",
+  "image": {
+    "path": "scene.png",
+    "width_px": 1254,
+    "height_px": 1254,
+    "sha256": "8a62a3253b90d4defd7dac02975cd002e5b33c3e92aefe2645d9a008a0c0550a"
+  },
+  "coordinate_system": {
+    "origin": "top-left",
+    "bbox_format": "xywh",
+    "pixel_units": "original image pixels",
+    "normalized_units": "fractions of original image dimensions",
+    "normalized_range": [
+      0,
+      1
+    ]
+  },
+  "hotspots": [
+    {
+      "level": 1,
+      "hotspot_id": "ch06_lv01",
+      "sentence_id": "S000072",
+      "sentence_zh": "他在医院。",
+      "gloss": "他 医院 在",
+      "label": "医院接待处",
+      "region_type": "区域",
+      "region_description": "右上绿色医疗十字标志与接待护士上半身，代表医院场景。",
+      "bbox_px": {
+        "x": 721,
+        "y": 201,
+        "width": 314,
+        "height": 297
+      },
+      "bbox_normalized": {
+        "x": 0.57496013,
+        "y": 0.16028708,
+        "width": 0.25039872,
+        "height": 0.23684211
+      },
+      "anchor_px": {
+        "x": 982,
+        "y": 254
+      },
+      "anchor_normalized": {
+        "x": 0.7830941,
+        "y": 0.20255183
+      }
+    },
+    {
+      "level": 2,
+      "hotspot_id": "ch06_lv02",
+      "sentence_id": "S000268",
+      "sentence_zh": "今天去跑步吗？",
+      "gloss": "今天 跑步 去",
+      "label": "跑步的人",
+      "region_type": "情景",
+      "region_description": "右下跑道上的运动人物；框选人物和附近跑道。",
+      "bbox_px": {
+        "x": 884,
+        "y": 596,
+        "width": 230,
+        "height": 413
+      },
+      "bbox_normalized": {
+        "x": 0.70494418,
+        "y": 0.47527911,
+        "width": 0.18341308,
+        "height": 0.32934609
+      },
+      "anchor_px": {
+        "x": 1075,
+        "y": 670
+      },
+      "anchor_normalized": {
+        "x": 0.85725678,
+        "y": 0.53429027
+      }
+    },
+    {
+      "level": 3,
+      "hotspot_id": "ch06_lv03",
+      "sentence_id": "S000170",
+      "sentence_zh": "你喜欢什么运动？",
+      "gloss": "你 喜欢 运动 什么",
+      "label": "运动器材架",
+      "region_type": "物品",
+      "region_description": "左下篮球、足球、球拍和哑铃所在的器材架。",
+      "bbox_px": {
+        "x": 76,
+        "y": 821,
+        "width": 342,
+        "height": 278
+      },
+      "bbox_normalized": {
+        "x": 0.06060606,
+        "y": 0.65470494,
+        "width": 0.27272727,
+        "height": 0.22169059
+      },
+      "anchor_px": {
+        "x": 360,
+        "y": 871
+      },
+      "anchor_normalized": {
+        "x": 0.28708134,
+        "y": 0.69457735
+      }
+    },
+    {
+      "level": 4,
+      "hotspot_id": "ch06_lv04",
+      "sentence_id": "S000649",
+      "sentence_zh": "我身体不舒服，想去医院。",
+      "gloss": "身体 舒服 不 想 去 医院",
+      "label": "医生问诊",
+      "region_type": "情景",
+      "region_description": "左上问诊桌旁的医生和患者；与右侧医院接待区分开。",
+      "bbox_px": {
+        "x": 367,
+        "y": 251,
+        "width": 301,
+        "height": 320
+      },
+      "bbox_normalized": {
+        "x": 0.29266348,
+        "y": 0.20015949,
+        "width": 0.2400319,
+        "height": 0.25518341
+      },
+      "anchor_px": {
+        "x": 617,
+        "y": 309
+      },
+      "anchor_normalized": {
+        "x": 0.49202552,
+        "y": 0.24641148
+      }
+    },
+    {
+      "level": 5,
+      "hotspot_id": "ch06_lv05",
+      "sentence_id": "S000650",
+      "sentence_zh": "他感冒了，今天没去学校。",
+      "gloss": "他 感冒 今天 去 学校 没有",
+      "label": "感冒休息的人",
+      "region_type": "情景",
+      "region_description": "左中裹着毯子、用纸巾擦鼻子的人；附近体温计为辅助线索。未直接呈现缺席学校的行为。",
+      "bbox_px": {
+        "x": 103,
+        "y": 490,
+        "width": 258,
+        "height": 308
+      },
+      "bbox_normalized": {
+        "x": 0.08213716,
+        "y": 0.3907496,
+        "width": 0.20574163,
+        "height": 0.24561404
+      },
+      "anchor_px": {
+        "x": 317,
+        "y": 545
+      },
+      "anchor_normalized": {
+        "x": 0.25279107,
+        "y": 0.43460925
+      }
+    },
+    {
+      "level": 6,
+      "hotspot_id": "ch06_lv06",
+      "sentence_id": "S001366",
+      "sentence_zh": "我没生病，我不想吃药。",
+      "gloss": "我 病 没有 我 药 想 不",
+      "label": "药瓶与药片",
+      "region_type": "物品",
+      "region_description": "前方圆桌上的药瓶和药片；代表用药话题，图中未呈现拒绝动作。",
+      "bbox_px": {
+        "x": 527,
+        "y": 710,
+        "width": 194,
+        "height": 173
+      },
+      "bbox_normalized": {
+        "x": 0.42025518,
+        "y": 0.5661882,
+        "width": 0.15470494,
+        "height": 0.13795853
+      },
+      "anchor_px": {
+        "x": 688,
+        "y": 741
+      },
+      "anchor_normalized": {
+        "x": 0.54864434,
+        "y": 0.59090909
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {webcrypto} from 'node:crypto';
-import {RecognitionController} from '../slbridge/animation/web/communication/recognition-controller.mjs';
+import {RecognitionController} from '../slbridge/web/communication/recognition-controller.mjs';
 
 test('HTTP upload obtains a valid unique request ID without the secure-context UUID API',async()=>{
   const descriptor=Object.getOwnPropertyDescriptor(globalThis,'crypto');
@@ -25,4 +25,20 @@ test('request preparation failures become a visible recognition error without an
   await assert.doesNotReject(()=>controller.recognize(new File(['video'],'clip.mp4',{type:'video/mp4'}),'csl'));
   assert.equal(fetched,false);assert.equal(states.at(-1).status,'error');
   assert.match(states.at(-1).message,/无法准备识别请求/);assert.equal(controller.abort,null);
+});
+
+test('recognition preserves empty-result provenance and the status of a rejected HTTP request',async()=>{
+  const states=[],file=new File(['video'],'clip.mp4',{type:'video/mp4'});
+  const empty={request_id:'r1',sign_language:'csl',recognized:false,text:'',
+    output_kind:'gloss_sequence',provenance:{model_id:'slrt-emnlp24-csl-daily'}};
+  let response={ok:true,json:async()=>empty};
+  const controller=new RecognitionController({uid:()=> 'r1',
+    onState:state=>states.push(state),fetcher:async()=>response});
+  await controller.recognize(file,'csl');
+  assert.equal(states.at(-1).status,'empty');
+  assert.deepEqual(states.at(-1).result,empty);
+  response={ok:false,status:429,json:async()=>({detail:'busy'})};
+  await controller.recognize(file,'csl');
+  assert.equal(states.at(-1).status,'error');
+  assert.equal(states.at(-1).httpStatus,429);
 });

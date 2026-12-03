@@ -5,8 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {pathToFileURL} from 'node:url';
-import {createHumanoidRig} from '../slbridge/animation/web/rig.js';
-import {applyExpression} from '../slbridge/animation/web/expression.mjs';
+import {createHumanoidRig} from '../slbridge/web/animation/rig.js';
+import {applyExpression} from '../slbridge/web/animation/expression.mjs';
 const V12_SHA='a7942f7a69e8fb078d50767e85944c0e59b47dc20b40479ab86d8c16513717c4';
 const enabled=process.env.ANIMATION_THREE_MODULE&&process.env.ANIMATION_GLTF_LOADER&&process.env.ANIMATION_V12_AVATAR_GLB;
 

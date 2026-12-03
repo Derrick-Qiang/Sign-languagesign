@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "chapter": 3,
+  "chapter_title": "吃吃喝喝",
+  "image": {
+    "path": "scene.png",
+    "width_px": 1254,
+    "height_px": 1254,
+    "sha256": "387cfdfad0b00523a185dd190fd28d84351253cce7160544d1572d751b23b8c5"
+  },
+  "coordinate_system": {
+    "origin": "top-left",
+    "bbox_format": "xywh",
+    "pixel_units": "original image pixels",
+    "normalized_units": "fractions of original image dimensions",
+    "normalized_range": [
+      0,
+      1
+    ]
+  },
+  "hotspots": [
+    {
+      "level": 1,
+      "hotspot_id": "ch03_lv01",
+      "sentence_id": "S000050",
+      "sentence_zh": "你想喝什么？",
+      "gloss": "你 想 喝 什么",
+      "label": "饮品菜单",
+      "region_type": "物品",
+      "region_description": "后墙左侧饮品图板，包含饮料、咖啡等图案。",
+      "bbox_px": {
+        "x": 382,
+        "y": 184,
+        "width": 237,
+        "height": 270
+      },
+      "bbox_normalized": {
+        "x": 0.3046252,
+        "y": 0.14673046,
+        "width": 0.18899522,
+        "height": 0.215311
+      },
+      "anchor_px": {
+        "x": 579,
+        "y": 233
+      },
+      "anchor_normalized": {
+        "x": 0.46172249,
+        "y": 0.18580542
+      }
+    },
+    {
+      "level": 2,
+      "hotspot_id": "ch03_lv02",
+      "sentence_id": "S000052",
+      "sentence_zh": "你想吃什么？",
+      "gloss": "你 想 吃 什么",
+      "label": "食物菜单",
+      "region_type": "物品",
+      "region_description": "后墙右侧食物图板，与饮品图板独立。",
+      "bbox_px": {
+        "x": 628,
+        "y": 202,
+        "width": 247,
+        "height": 271
+      },
+      "bbox_normalized": {
+        "x": 0.50079745,
+        "y": 0.16108453,
+        "width": 0.1969697,
+        "height": 0.21610845
+      },
+      "anchor_px": {
+        "x": 833,
+        "y": 251
+      },
+      "anchor_normalized": {
+        "x": 0.66427432,
+        "y": 0.20015949
+      }
+    },
+    {
+      "level": 3,
+      "hotspot_id": "ch03_lv03",
+      "sentence_id": "S000660",
+      "sentence_zh": "我想喝牛奶。",
+      "gloss": "我 想 喝 牛奶",
+      "label": "牛奶瓶和杯子",
+      "region_type": "物品",
+      "region_description": "右上柜台上的牛奶瓶与玻璃杯；整组作为一个目标。",
+      "bbox_px": {
+        "x": 922,
+        "y": 364,
+        "width": 233,
+        "height": 219
+      },
+      "bbox_normalized": {
+        "x": 0.73524721,
+        "y": 0.29027113,
+        "width": 0.18580542,
+        "height": 0.17464115
+      },
+      "anchor_px": {
+        "x": 1115,
+        "y": 403
+      },
+      "anchor_normalized": {
+        "x": 0.8891547,
+        "y": 0.32137161
+      }
+    },
+    {
+      "level": 4,
+      "hotspot_id": "ch03_lv04",
+      "sentence_id": "S000716",
+      "sentence_zh": "早饭吃了吗？",
+      "gloss": "早 吃 吃 好了",
+      "label": "早餐托盘",
+      "region_type": "物品",
+      "region_description": "餐桌左侧托盘，包含粥、包子和饮品；不要选到中间米饭。",
+      "bbox_px": {
+        "x": 362,
+        "y": 730,
+        "width": 240,
+        "height": 173
+      },
+      "bbox_normalized": {
+        "x": 0.28867624,
+        "y": 0.58213716,
+        "width": 0.19138756,
+        "height": 0.13795853
+      },
+      "anchor_px": {
+        "x": 561,
+        "y": 761
+      },
+      "anchor_normalized": {
+        "x": 0.44736842,
+        "y": 0.60685805
+      }
+    },
+    {
+      "level": 5,
+      "hotspot_id": "ch03_lv05",
+      "sentence_id": "S000183",
+      "sentence_zh": "你要吃米饭吗？",
+      "gloss": "饭 你 要 吃",
+      "label": "米饭",
+      "region_type": "物品",
+      "region_description": "餐桌后部居中的红色米饭碗；与面条分开。",
+      "bbox_px": {
+        "x": 607,
+        "y": 640,
+        "width": 148,
+        "height": 135
+      },
+      "bbox_normalized": {
+        "x": 0.48405104,
+        "y": 0.51036683,
+        "width": 0.11802233,
+        "height": 0.1076555
+      },
+      "anchor_px": {
+        "x": 730,
+        "y": 664
+      },
+      "anchor_normalized": {
+        "x": 0.58213716,
+        "y": 0.52950558
+      }
+    },
+    {
+      "level": 6,
+      "hotspot_id": "ch03_lv06",
+      "sentence_id": "S000287",
+      "sentence_zh": "我想吃一点面条。",
+      "gloss": "我 想 面 小",
+      "label": "面条",
+      "region_type": "物品",
+      "region_description": "餐桌右侧红色面碗，包含面条与配菜；蒸汽不要求完整框入。",
+      "bbox_px": {
+        "x": 735,
+        "y": 779,
+        "width": 182,
+        "height": 126
+      },
+      "bbox_normalized": {
+        "x": 0.5861244,
+        "y": 0.62121212,
+        "width": 0.14513557,
+        "height": 0.10047847
+      },
+      "anchor_px": {
+        "x": 886,
+        "y": 802
+      },
+      "anchor_normalized": {
+        "x": 0.70653907,
+        "y": 0.63955343
+      }
+    }
+  ]
+}

@@ -1,13 +1,14 @@
 """Free-text generation transport; runtime paths remain server-owned."""
 from contextlib import asynccontextmanager
-from pathlib import Path
 from typing import Annotated
 
 from fastapi import HTTPException, Path as ApiPath
 from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
 
-_WEB=Path(__file__).with_name('web')
+from ..web import ANIMATION_WEB
+
+_WEB=ANIMATION_WEB
 _STATIC={'generate.html','generate.js','generate.css','generate-controller.mjs','fast-composition-controller.mjs'}
 
 

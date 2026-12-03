@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {setImmediate} from 'node:timers/promises';
-import {PlaybackGeneration} from '../slbridge/animation/web/player-core.mjs';
+import {PlaybackGeneration} from '../slbridge/web/animation/player-core.mjs';
 
-const source=fs.readFileSync(new URL('../slbridge/animation/web/workspace.js',import.meta.url),'utf8')
+const source=fs.readFileSync(new URL('../slbridge/web/animation/workspace.js',import.meta.url),'utf8')
   .replace(/^import .*;\r?\n/gm,'').replace(/\binit\(\);\s*$/,'');
 const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r;});return {promise,resolve};};
 const entry=(sample,text='今天开会')=>({id:'soke-full-'+sample+'-signature',sample_id:sample,text,

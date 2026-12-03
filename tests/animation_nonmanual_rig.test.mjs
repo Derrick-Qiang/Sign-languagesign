@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import {pathToFileURL} from 'node:url';
-import {createHumanoidRig} from '../slbridge/animation/web/rig.js';
-import {applyExpression} from '../slbridge/animation/web/expression.mjs';
-import {JAW_AVATAR_SHA256} from '../slbridge/animation/web/nonmanual.mjs';
+import {createHumanoidRig} from '../slbridge/web/animation/rig.js';
+import {applyExpression} from '../slbridge/web/animation/expression.mjs';
+import {JAW_AVATAR_SHA256} from '../slbridge/web/animation/nonmanual.mjs';
 
 test('calibrated real jaw opens downward with its sibling lower lip and resets without drift',
   {skip:!(process.env.ANIMATION_THREE_MODULE&&process.env.ANIMATION_AVATAR_GLB)},async()=>{

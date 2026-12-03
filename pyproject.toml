@@ -56,11 +56,13 @@ slbridge-slrt = "slbridge.slrt.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["slbridge*"]
+exclude = ["slbridge.animation.web", "slbridge.animation.web.*", "slbridge.web.animation.communication", "slbridge.web.animation.communication.*"]
 
 [tool.setuptools.package-data]
 slbridge = ["resources/*.json"]
 "slbridge.slrt" = ["NOTICE.md"]
-"slbridge.animation" = ["basic_scenes_v1.json", "godette_v11_manifest.json", "godette_v11_attribution.md", "godette_v12_manifest.json", "godette_v12_attribution.md", "godette_v13_manifest.json", "godette_v13_attribution.md", "godette_v14a_manifest.json", "godette_v14a_attribution.md", "web/*.html", "web/*.css", "web/*.js", "web/*.mjs", "web/communication/*.html", "web/communication/*.css", "web/communication/*.js", "web/communication/*.mjs", "web/NOTICE.md"]
+"slbridge.animation" = ["basic_scenes_v1.json", "godette_v11_manifest.json", "godette_v11_attribution.md", "godette_v12_manifest.json", "godette_v12_attribution.md", "godette_v13_manifest.json", "godette_v13_attribution.md", "godette_v14a_manifest.json", "godette_v14a_attribution.md"]
+"slbridge.web" = ["package.json", "animation/*.html", "animation/*.css", "animation/*.js", "animation/*.mjs", "animation/NOTICE.md", "communication/*.html", "communication/*.css", "communication/*.js", "communication/*.mjs"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

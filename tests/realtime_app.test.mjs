@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
-import {fullRegion,videoRect,effectiveRegionRect} from '../slbridge/animation/web/communication/selection.mjs';
-import {demoItems} from '../slbridge/animation/web/communication/realtime-demo.mjs';
-import {t as uiText,getLanguage,initLanguage} from '../slbridge/animation/web/communication/i18n.mjs';
+import {fullRegion,videoRect,effectiveRegionRect} from '../slbridge/web/communication/selection.mjs';
+import {demoItems} from '../slbridge/web/communication/realtime-demo.mjs';
+import {t as uiText,getLanguage,initLanguage} from '../slbridge/web/communication/i18n.mjs';
 
 // Exercise the real page handler with isolated device/network collaborators.
 test('page start forwards the current assistance opt-in',async()=>{
-  const source=await readFile(new URL('../slbridge/animation/web/communication/realtime-app.mjs',import.meta.url),'utf8');
+  const source=await readFile(new URL('../slbridge/web/communication/realtime-app.mjs',import.meta.url),'utf8');
   const nodes=new Map(),calls=[];let connected=true;
   const node=()=>({dataset:{},style:{},classList:{toggle(){}},videoWidth:640,videoHeight:480,
     clientWidth:640,clientHeight:480,checked:false,handlers:{},addEventListener(type,fn){this.handlers[type]=fn;},replaceChildren(){},pause(){},
@@ -41,7 +41,7 @@ test('page start forwards the current assistance opt-in',async()=>{
 });
 
 test('the real resize callback hides selection through a zero-size layout and restores it',async()=>{
-  const source=await readFile(new URL('../slbridge/animation/web/communication/realtime-app.mjs',import.meta.url),'utf8');
+  const source=await readFile(new URL('../slbridge/web/communication/realtime-app.mjs',import.meta.url),'utf8');
   const nodes=new Map();let resize;
   const node=()=>({dataset:{},style:{},classList:{toggle(){}},videoWidth:640,videoHeight:480,
     clientWidth:640,clientHeight:480,checked:false,addEventListener(){},replaceChildren(){},pause(){},
@@ -66,7 +66,7 @@ test('the real resize callback hides selection through a zero-size layout and re
 });
 
 test('demo starts at zero and a late old playback cannot cancel a newer file source',async()=>{
-  const source=await readFile(new URL('../slbridge/animation/web/communication/realtime-app.mjs',import.meta.url),'utf8');
+  const source=await readFile(new URL('../slbridge/web/communication/realtime-app.mjs',import.meta.url),'utf8');
   const nodes=new Map(),calls=[],playbacks=[],captures=[];let stops=0;
   const node=key=>({dataset:{},style:{},classList:{toggle(){}},videoWidth:512,videoHeight:512,
     clientWidth:640,clientHeight:480,checked:false,currentTime:0,addEventListener(){},
@@ -101,7 +101,7 @@ test('demo starts at zero and a late old playback cannot cancel a newer file sou
   oldMetadata();assert.match(get('source-label').textContent,/本地视频/);
 });
 test('mirror flips only the camera preview class and never the capture source',async()=>{
-  const source=await readFile(new URL('../slbridge/animation/web/communication/realtime-app.mjs',import.meta.url),'utf8');
+  const source=await readFile(new URL('../slbridge/web/communication/realtime-app.mjs',import.meta.url),'utf8');
   const nodes=new Map(),captures=[];
   const node=key=>{
     const classes=new Set();

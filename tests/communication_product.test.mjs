@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Conversation,readableTranscript} from '../slbridge/animation/web/communication/conversation.mjs';
-import {RecognitionController} from '../slbridge/animation/web/communication/recognition-controller.mjs';
-import {CameraCapture} from '../slbridge/animation/web/communication/capture.mjs';
+import {Conversation,readableTranscript} from '../slbridge/web/communication/conversation.mjs';
+import {RecognitionController} from '../slbridge/web/communication/recognition-controller.mjs';
+import {CameraCapture} from '../slbridge/web/communication/capture.mjs';
 
 const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve};};
 const recognized=(id='r1')=>({request_id:id,recognized:true,text:'你 好',sign_language:'csl',output_kind:'gloss_sequence',review_status:'unverified',provenance:{model_generation:1}});
@@ -66,6 +66,30 @@ test('closing during recording discards its output and stops the owned camera',a
   const s=stream(),states=[];const camera=new CameraCapture({getUserMedia:async()=>s,Recorder,onState:s=>states.push(s)});
   await camera.open();camera.start();camera.close();
   assert.equal(states.some(x=>x.status==='recorded'),false);assert.deepEqual(s.tracks.map(x=>x.stops),[1,1]);
+});
+
+test('recording the existing preview uses the requested format and leaves its tracks with the preview owner',()=>{
+  const preview=stream(),states=[];
+  class Recorder {
+    static isTypeSupported(type){return type==='video/mp4';}
+    constructor(input,options){
+      assert.equal(input,preview);
+      this.state='inactive';this.mimeType=options.mimeType;
+    }
+    start(){this.state='recording';}
+    stop(){
+      this.state='inactive';
+      this.ondataavailable({data:new Blob(['frames'],{type:'video/mp4'})});
+      this.onstop();
+    }
+  }
+  const camera=new CameraCapture({Recorder,onState:value=>states.push(value)});
+  assert.equal(camera.start({stream:preview,mimeTypes:['video/mp4']}),true);
+  camera.finish();
+  assert.equal(states.at(-1).file.type,'video/mp4');
+  assert.match(states.at(-1).file.name,/\.mp4$/);
+  camera.close();
+  assert.deepEqual(preview.tracks.map(track=>track.stops),[0,0]);
 });
 
 test('an old recorder stop callback cannot clear a new recorder time limit or tracks',async()=>{

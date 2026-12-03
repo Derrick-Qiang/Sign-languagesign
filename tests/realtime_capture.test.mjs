@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as module from '../slbridge/animation/web/communication/realtime-capture.mjs';
+import * as module from '../slbridge/web/communication/realtime-capture.mjs';
+import {observeVideoFrames} from '../slbridge/web/communication/video-frame-observer.mjs';
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
 function harness({contextMissing=false,observeMedia=false}={}){
@@ -18,6 +19,7 @@ function harness({contextMissing=false,observeMedia=false}={}){
     onSampling:(stage,data)=>samples.push({stage,...data}),onError:value=>errors.push(value),
     setTimer:fn=>{timers.set(++timerId,fn);return timerId;},clearTimer:id=>timers.delete(id)});
   return {capture,canvas,sent,draws,metrics,errors,samples,cancelledMedia,callback:()=>blobCallback,
+    mediaCallback:()=>mediaCallback,
     present(time,count,now){video.currentTime=time;mediaCallback(now,{mediaTime:time,presentedFrames:count});},
     mediaRequests:()=>mediaRequests,
     step(time){clock=time;next?.();},watch(time){clock=time;const jobs=[...timers.values()];timers.clear();for(const fn of jobs)fn();},
@@ -127,4 +129,47 @@ test('sampling diagnostics observe media identity and busy slots without changin
   assert.equal(captured.observation_age_ms,50);
   assert.equal(h.samples.at(-1).stage,'capture_end');
   assert.deepEqual(h.cancelledMedia,[2]);
+});
+
+test('finishing cancels native observation while draining the current JPEG',async()=>{
+  const h=harness({observeMedia:true}),region={x:0,y:0,width:1,height:1};
+  h.capture.start({fps:30,region,samplingTrace:true});
+  const late=h.mediaCallback(),ending=h.capture.finish();
+  late(15,{mediaTime:.04,presentedFrames:4});
+  assert.deepEqual(h.cancelledMedia,[1]);
+  assert.equal(h.mediaRequests(),1);
+  h.deliver();assert.equal(await ending,true);assert.equal(h.sent.length,1);
+});
+
+test('native observation ignores a callback delivered after cancellation',()=>{
+  const callbacks=[],cancelled=[],observations=[];
+  const video={
+    requestVideoFrameCallback(callback){assert.equal(this,video);callbacks.push(callback);return callbacks.length;},
+    cancelVideoFrameCallback(id){assert.equal(this,video);cancelled.push(id);},
+  };
+  const stop=observeVideoFrames(video,frame=>observations.push(frame));
+  callbacks[0](15,{mediaTime:.04,presentedFrames:4});
+  stop();stop();
+  callbacks[1](30,{mediaTime:.08,presentedFrames:5});
+  assert.deepEqual(observations,[{time:.04,count:4,observedAt:15}]);
+  assert.deepEqual(cancelled,[2]);
+  assert.equal(callbacks.length,2);
+});
+
+test('native observation can be stopped from its listener without rearming',()=>{
+  const callbacks=[];
+  const video={
+    requestVideoFrameCallback(callback){callbacks.push(callback);return callbacks.length;},
+    cancelVideoFrameCallback(){assert.fail('Current callback was already delivered');},
+  };
+  const stop=observeVideoFrames(video,()=>stop());
+  callbacks[0](15,{mediaTime:.04,presentedFrames:4});
+  assert.equal(callbacks.length,1);
+});
+
+test('native observation reports unavailable or failed first scheduling to its caller',()=>{
+  const listener=()=>assert.fail('No observation should be published');
+  assert.equal(observeVideoFrames({requestVideoFrameCallback(){assert.fail('No cancel API');}},listener),null);
+  const video={requestVideoFrameCallback(){throw new Error('Detached video');},cancelVideoFrameCallback(){}};
+  assert.equal(observeVideoFrames(video,listener),null);
 });

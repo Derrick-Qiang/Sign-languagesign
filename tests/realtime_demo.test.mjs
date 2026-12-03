@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {demoItems} from '../slbridge/animation/web/communication/realtime-demo.mjs';
+import {demoItems} from '../slbridge/web/communication/realtime-demo.mjs';
 
 const item=()=>({id:'school',title:'校园交流',annotation:'明天我想去学校看书。',kind:'training_replay',
   source_split:'train',sample_id:'S000062_P0000_T00',sha256:'a'.repeat(64),fps:30,frames:85,width:512,height:512,

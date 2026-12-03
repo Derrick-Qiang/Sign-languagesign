@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
-import {createHumanoidRig} from '../slbridge/animation/web/rig.js';
+import {createHumanoidRig} from '../slbridge/web/animation/rig.js';
 
 const THREE = process.env.ANIMATION_THREE_MODULE
   ? await import(pathToFileURL(process.env.ANIMATION_THREE_MODULE)) : null;

@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "chapter": 7,
+  "chapter_title": "校园与职场",
+  "image": {
+    "path": "scene.png",
+    "width_px": 1254,
+    "height_px": 1254,
+    "sha256": "bae5d7097d9ce130744b17b909d16baa117e7f1ffb9774bd43dd57f0f74ec887"
+  },
+  "coordinate_system": {
+    "origin": "top-left",
+    "bbox_format": "xywh",
+    "pixel_units": "original image pixels",
+    "normalized_units": "fractions of original image dimensions",
+    "normalized_range": [
+      0,
+      1
+    ]
+  },
+  "hotspots": [
+    {
+      "level": 1,
+      "hotspot_id": "ch07_lv01",
+      "sentence_id": "S000009",
+      "sentence_zh": "你是老师吗？",
+      "gloss": "你 老师 是",
+      "label": "讲台上的老师",
+      "region_type": "人物",
+      "region_description": "左上黑板前持书、指示教学的老师；选择老师上半身。",
+      "bbox_px": {
+        "x": 420,
+        "y": 213,
+        "width": 216,
+        "height": 225
+      },
+      "bbox_normalized": {
+        "x": 0.33492823,
+        "y": 0.16985646,
+        "width": 0.1722488,
+        "height": 0.17942584
+      },
+      "anchor_px": {
+        "x": 599,
+        "y": 254
+      },
+      "anchor_normalized": {
+        "x": 0.47767145,
+        "y": 0.20255183
+      }
+    },
+    {
+      "level": 2,
+      "hotspot_id": "ch07_lv02",
+      "sentence_id": "S000014",
+      "sentence_zh": "他是我的同学。",
+      "gloss": "他 我 同学",
+      "label": "课桌旁的同学",
+      "region_type": "人物",
+      "region_description": "左中坐在课桌旁的男学生；不要与老师或书架重叠。",
+      "bbox_px": {
+        "x": 232,
+        "y": 398,
+        "width": 182,
+        "height": 322
+      },
+      "bbox_normalized": {
+        "x": 0.18500797,
+        "y": 0.31738437,
+        "width": 0.14513557,
+        "height": 0.25677831
+      },
+      "anchor_px": {
+        "x": 383,
+        "y": 456
+      },
+      "anchor_normalized": {
+        "x": 0.30542265,
+        "y": 0.36363636
+      }
+    },
+    {
+      "level": 3,
+      "hotspot_id": "ch07_lv03",
+      "sentence_id": "S000074",
+      "sentence_zh": "我在学校工作。",
+      "gloss": "我 学校 工作",
+      "label": "办公桌和电脑",
+      "region_type": "区域",
+      "region_description": "右上办公桌上笔记本电脑及文件区域，避开右侧日历。",
+      "bbox_px": {
+        "x": 627,
+        "y": 448,
+        "width": 232,
+        "height": 210
+      },
+      "bbox_normalized": {
+        "x": 0.5,
+        "y": 0.35725678,
+        "width": 0.18500797,
+        "height": 0.16746411
+      },
+      "anchor_px": {
+        "x": 820,
+        "y": 486
+      },
+      "anchor_normalized": {
+        "x": 0.6539075,
+        "y": 0.38755981
+      }
+    },
+    {
+      "level": 4,
+      "hotspot_id": "ch07_lv04",
+      "sentence_id": "S000430",
+      "sentence_zh": "我的作业都写完了。",
+      "gloss": "我 写 好了",
+      "label": "已完成的作业本",
+      "region_type": "物品",
+      "region_description": "前方圆桌上带勾选记号的打开作业本与笔。",
+      "bbox_px": {
+        "x": 579,
+        "y": 814,
+        "width": 305,
+        "height": 169
+      },
+      "bbox_normalized": {
+        "x": 0.46172249,
+        "y": 0.64912281,
+        "width": 0.24322169,
+        "height": 0.13476874
+      },
+      "anchor_px": {
+        "x": 832,
+        "y": 844
+      },
+      "anchor_normalized": {
+        "x": 0.66347687,
+        "y": 0.67304625
+      }
+    },
+    {
+      "level": 5,
+      "hotspot_id": "ch07_lv05",
+      "sentence_id": "S000049",
+      "sentence_zh": "我去学校看书。",
+      "gloss": "我 学校 看 书 1",
+      "label": "书架与阅读角",
+      "region_type": "区域",
+      "region_description": "左下蓝色书架作为点击目标；旁边阅读座椅仅为背景。",
+      "bbox_px": {
+        "x": 21,
+        "y": 577,
+        "width": 205,
+        "height": 440
+      },
+      "bbox_normalized": {
+        "x": 0.01674641,
+        "y": 0.46012759,
+        "width": 0.16347687,
+        "height": 0.35087719
+      },
+      "anchor_px": {
+        "x": 191,
+        "y": 656
+      },
+      "anchor_normalized": {
+        "x": 0.1523126,
+        "y": 0.523126
+      }
+    },
+    {
+      "level": 6,
+      "hotspot_id": "ch07_lv06",
+      "sentence_id": "S000244",
+      "sentence_zh": "你在这里工作多久了？",
+      "gloss": "你 这 工作 时间 多",
+      "label": "办公桌日历",
+      "region_type": "物品",
+      "region_description": "办公桌右侧的翻页日历，独立于电脑区域；用于询问工作时长。",
+      "bbox_px": {
+        "x": 865,
+        "y": 469,
+        "width": 138,
+        "height": 140
+      },
+      "bbox_normalized": {
+        "x": 0.68979266,
+        "y": 0.37400319,
+        "width": 0.11004785,
+        "height": 0.11164274
+      },
+      "anchor_px": {
+        "x": 980,
+        "y": 494
+      },
+      "anchor_normalized": {
+        "x": 0.7814992,
+        "y": 0.39393939
+      }
+    }
+  ]
+}

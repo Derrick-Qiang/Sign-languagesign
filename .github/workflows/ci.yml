@@ -35,8 +35,12 @@ jobs:
             tests/test_realtime_routes.py \
             tests/test_realtime_trace.py \
             tests/test_communication_live.py \
+            tests/test_learning_layout.py \
+            tests/test_learning_csl_live_routes.py \
+            tests/test_learning_csl_practice.py \
             tests/test_run_manifest.py
       - name: Node realtime client and page tests
         run: |
           node --test tests/realtime_client.test.mjs tests/realtime_app.test.mjs \
-            tests/realtime_capture.test.mjs tests/realtime_page_recovery.test.mjs
+            tests/realtime_capture.test.mjs tests/realtime_page_recovery.test.mjs \
+            tests/csl_practice_live.test.mjs tests/followalong_capture.test.mjs tests/libras_demo_practice.test.mjs

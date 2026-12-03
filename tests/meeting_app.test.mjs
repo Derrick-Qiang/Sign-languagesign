@@ -35,7 +35,7 @@ async function pageHarness({deferPlay=false,cryptoApi=globalThis.crypto}={}){
     }};
   const saved=new Map(Object.keys(replacements).map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));
   for(const [key,value] of Object.entries(replacements))Object.defineProperty(globalThis,key,{configurable:true,writable:true,value});
-  await import('../slbridge/animation/web/communication/meeting-app.js?scenario='+Math.random());await tick();
+  await import('../slbridge/web/communication/meeting-app.js?scenario='+Math.random());await tick();
   el('source-file').files=[new File(['source'],'meeting.mp4')];await el('source-file').fire('change');video.onloadeddata();
   return {el,video,recorders,requests,resolvePlay:()=>resolvePlay(),hide:()=>{document.hidden=true;handlers['document:visibilitychange']?.();},step:time=>{video.currentTime=time;nextFrame?.(time*1000);},
     cleanup(){handlers.pagehide?.();for(const [key,descriptor] of saved){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}}};

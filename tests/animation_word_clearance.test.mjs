@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {createHumanoidRig} from '../slbridge/animation/web/rig.js';
-import {createT08Retarget} from '../slbridge/animation/web/retarget.js';
-import {selectContactTrack} from '../slbridge/animation/web/body-clearance.js';
+import {createHumanoidRig} from '../slbridge/web/animation/rig.js';
+import {createT08Retarget} from '../slbridge/web/animation/retarget.js';
+import {selectContactTrack} from '../slbridge/web/animation/body-clearance.js';
 
 const enabled=process.env.ANIMATION_THREE_MODULE&&process.env.ANIMATION_GLTF_LOADER&&process.env.ANIMATION_V14A_AVATAR_GLB&&process.env.ANIMATION_WORD_MOTION_DIR;
 const options={skip:!enabled&&'configure deployed Three.js, frozen v14A and real word motion files'};

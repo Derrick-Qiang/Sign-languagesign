@@ -136,8 +136,9 @@ async def run(output):
         models=(await client.get('http://127.0.0.1:8765/v3/models')).json()
         assert models['capabilities']['csl']['model_version']==UNI_SHA
         save(output/'runtime.json',dict(live=status,uni_checkpoint_sha256=UNI_SHA,script_sha256=sha(__file__),
-            code_sha256={str(p.relative_to(ROOT)):sha(p) for p in list((ROOT/'slbridge').glob('realtime_*.py'))+
-              [ROOT/'slbridge/uni_sign.py',ROOT/'slbridge/slrt/runtime.py',ROOT/'slbridge/slrt/pose.py'] }))
+            code_sha256={str(p.relative_to(ROOT)):sha(p) for p in [ROOT/'slbridge/realtime'/f'{name}.py' for name in
+              ('engine','protocol','review','routes','segment','service','trace','worker')]+
+              [ROOT/'slbridge/recognition/uni_sign.py',ROOT/'slbridge/slrt/runtime.py',ROOT/'slbridge/slrt/pose.py'] }))
         for index,sample in enumerate(manifest['crop_probes']+manifest['samples']):
             path=output/'outputs'/f"{sample['case_id']}.json"
             if path.exists():raise ValueError('Refusing to overwrite a sample result')

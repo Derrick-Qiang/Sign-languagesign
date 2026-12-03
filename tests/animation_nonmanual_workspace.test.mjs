@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {PlaybackGeneration} from '../slbridge/animation/web/player-core.mjs';
+import {PlaybackGeneration} from '../slbridge/web/animation/player-core.mjs';
 
 test('brow/eyelid inputs never synthesize a manual jaw override; reset releases it',()=>{
   const nodes=new Map();
@@ -17,7 +17,7 @@ test('brow/eyelid inputs never synthesize a manual jaw override; reset releases 
   }
   const context=vm.createContext({PlaybackGeneration,MotionStage,AbortController,
     document:{getElementById:element,querySelectorAll:()=>[]},window:{addEventListener(){}}});
-  const source=fs.readFileSync(new URL('../slbridge/animation/web/workspace.js',import.meta.url),'utf8')
+  const source=fs.readFileSync(new URL('../slbridge/web/animation/workspace.js',import.meta.url),'utf8')
     .replace(/^import .*;\r?\n/gm,'').replace(/\binit\(\);\s*$/,'');
   vm.runInContext(source+'\nglobalThis.stageReview=stage;',context);
   element('face-brow').value='0.5';element('face-brow').listeners.input();
