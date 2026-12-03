@@ -1,0 +1,1 @@
+../../../prototypes/learning/frontend/vlibras-player.mjs

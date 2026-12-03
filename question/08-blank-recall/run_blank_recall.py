@@ -102,8 +102,8 @@ def main():
         "live_config": live,
         "code_sha256": {name: sha_file(ROOT / name) for name in (
             "slbridge/slrt/decoder.py", "slbridge/slrt/stream.py",
-            "slbridge/slrt/runtime.py", "slbridge/realtime_engine.py",
-            "slbridge/realtime_segment.py", "question/08-blank-recall/run_blank_recall.py")},
+            "slbridge/slrt/runtime.py", "slbridge/realtime/engine.py",
+            "slbridge/realtime/segment.py", "question/08-blank-recall/run_blank_recall.py")},
         "protocol": "Current RealtimeEngine; imported frozen RGB/poses; real checkpoint scores computed once per unique window and reused exactly across profiles; unchanged activity gates; natural EOF; no translator; adaptive stride disabled; no input queue debt.",
         "scope": "Exploratory comparison on previously inspected inputs; not a held-out webcam acceptance test. The original RTMW extraction is imported, not rerun. No reference is read by inference. Timings include score reuse and are not performance benchmarks.",
         "profile_selection": "The 0.25 candidate follows an initial exploratory re-decode of saved scores. This is a follow-up verification, not independent calibration or blind validation.",

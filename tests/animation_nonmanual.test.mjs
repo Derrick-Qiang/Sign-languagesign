@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-const jaw = await import('../slbridge/animation/web/nonmanual.mjs').catch(() => ({}));
+const jaw = await import('../slbridge/web/animation/nonmanual.mjs').catch(() => ({}));
 const poses = values => values.map(v => Array.from({length:55},(_,i)=>i===22?[...v]:[0,0,0]));
 
 test('jaw candidate follows measured positive X opening without mutating source poses', () => {

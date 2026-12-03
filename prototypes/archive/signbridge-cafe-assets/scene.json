@@ -1,0 +1,529 @@
+{
+  "id": "corner-cafe",
+  "version": 2,
+  "coordinateSystem": "normalized to the original, uncropped image, from the top-left",
+  "room": {
+    "width": 1122,
+    "height": 1402,
+    "asset": "room.webp"
+  },
+  "layers": [
+    "room",
+    "barista",
+    "counter-mask",
+    "menu",
+    "cup",
+    "hotspots"
+  ],
+  "counterMask": [
+    [
+      0.398,
+      0.477
+    ],
+    [
+      0.455,
+      0.448
+    ],
+    [
+      0.791,
+      0.522
+    ],
+    [
+      0.887,
+      0.458
+    ],
+    [
+      0.93,
+      0.478
+    ],
+    [
+      0.941,
+      0.697
+    ],
+    [
+      0.4,
+      0.665
+    ]
+  ],
+  "objects": {
+    "menu": {
+      "asset": "menu.webp",
+      "art": {
+        "x": 0.274,
+        "y": 0.732,
+        "width": 0.157
+      },
+      "hit": [
+        0.13,
+        0.518,
+        0.27,
+        0.234
+      ],
+      "pin": [
+        0.5,
+        0.155
+      ],
+      "sourceId": "S001216_P0000_T00.mp4",
+      "term": "菜单",
+      "glossTokens": [
+        "菜",
+        "单"
+      ],
+      "translation": {
+        "en": "Excuse me, could you bring the menu? We’d like to order.",
+        "pt-BR": "Por favor, traga o cardápio. Queremos fazer o pedido."
+      }
+    },
+    "cup": {
+      "asset": "cup.webp",
+      "counter": {
+        "art": {
+          "x": 0.777,
+          "y": 0.542,
+          "width": 0.128
+        },
+        "hit": [
+          0.7,
+          0.461,
+          0.22,
+          0.146
+        ],
+        "pin": [
+          0.69,
+          0.73
+        ]
+      },
+      "table": {
+        "art": {
+          "x": 0.653,
+          "y": 0.664,
+          "width": 0.147
+        },
+        "hit": [
+          0.55,
+          0.548,
+          0.258,
+          0.152
+        ],
+        "pin": [
+          0.79,
+          0.83
+        ]
+      },
+      "liquid": {
+        "x": 0.186,
+        "y": 0.083,
+        "width": 0.57,
+        "height": 0.3
+      },
+      "sourceId": "S000080_P0000_T00.mp4",
+      "term": "杯子",
+      "glossTokens": [
+        "杯子"
+      ],
+      "translation": {
+        "en": "Where is my cup?",
+        "pt-BR": "Onde está a minha xícara?"
+      }
+    },
+    "barista": {
+      "asset": "barista.webp",
+      "art": {
+        "x": 0.629,
+        "y": 0.553,
+        "width": 0.18
+      },
+      "hit": [
+        0.531,
+        0.235,
+        0.27,
+        0.218
+      ],
+      "pin": [
+        0.918,
+        0.106
+      ],
+      "sourceId": "S000932_P0000_T00.mp4",
+      "term": "服务员",
+      "glossTokens": [
+        "服务",
+        "员工"
+      ],
+      "translation": {
+        "en": "Excuse me, I’d like to order a coffee.",
+        "pt-BR": "Por favor, quero pedir um café."
+      }
+    },
+    "window": {
+      "term": "窗户",
+      "glossTokens": [
+        "窗"
+      ],
+      "sourceId": "S000981_P0000_T00.mp4",
+      "hit": [
+        0.13,
+        0.259,
+        0.204,
+        0.19
+      ],
+      "pin": [
+        0.5,
+        0.52
+      ],
+      "thumbnail": [
+        0.219,
+        0.345,
+        4.2
+      ],
+      "translation": {
+        "en": "I’d like to sit by the window.",
+        "pt-BR": "Gostaria de me sentar perto da janela."
+      }
+    },
+    "books": {
+      "term": "书",
+      "glossTokens": [
+        "书"
+      ],
+      "sourceId": "S000126_P0000_T00.mp4",
+      "hit": [
+        0.34,
+        0.291,
+        0.184,
+        0.153
+      ],
+      "pin": [
+        0.53,
+        0.526
+      ],
+      "thumbnail": [
+        0.447,
+        0.365,
+        6.9
+      ],
+      "translation": {
+        "en": "I’m reading a book.",
+        "pt-BR": "Estou lendo um livro."
+      }
+    },
+    "coffee": {
+      "term": "咖啡",
+      "glossTokens": [
+        "咖啡"
+      ],
+      "sourceId": "S000635_P0000_T00.mp4",
+      "hit": [
+        0.81,
+        0.304,
+        0.18,
+        0.149
+      ],
+      "pin": [
+        0.28,
+        0.727
+      ],
+      "thumbnail": [
+        0.857,
+        0.418,
+        7.9
+      ],
+      "translation": {
+        "en": "Please pour me a cup of coffee.",
+        "pt-BR": "Pode me servir uma xícara de café, por favor?"
+      }
+    },
+    "seat": {
+      "term": "坐",
+      "glossTokens": [
+        "坐"
+      ],
+      "sourceId": "S000445_P0000_T00.mp4",
+      "hit": [
+        0.404,
+        0.706,
+        0.183,
+        0.147
+      ],
+      "pin": [
+        0.65,
+        0.31
+      ],
+      "thumbnail": [
+        0.523,
+        0.731,
+        6.85
+      ],
+      "translation": {
+        "en": "All right, there are plenty of chairs over there. Let’s go sit down.",
+        "pt-BR": "Está bem, há muitas cadeiras ali. Vamos nos sentar lá um pouco."
+      }
+    },
+    "table": {
+      "term": "桌子",
+      "glossTokens": [
+        "桌子"
+      ],
+      "sourceId": "S000085_P0000_T00.mp4",
+      "hit": [
+        0.59,
+        0.708,
+        0.204,
+        0.155
+      ],
+      "pin": [
+        0.335,
+        0.215
+      ],
+      "thumbnail": [
+        0.652,
+        0.711,
+        4.8
+      ],
+      "translation": {
+        "en": "What is on the table?",
+        "pt-BR": "O que tem em cima da mesa?"
+      }
+    }
+  },
+  "drinks": {
+    "coffee": {
+      "sourceId": "S000635_P0000_T00.mp4"
+    },
+    "water": {
+      "sourceId": "S000482_P0000_T00.mp4"
+    }
+  },
+  "artSource": {
+    "generator": "Built-in image generation",
+    "masters": [
+      "source/room.png",
+      "source/barista.png",
+      "source/menu.png",
+      "source/cup.png"
+    ],
+    "prompts": {
+      "room": "Create an ORIGINAL 4:5 portrait art asset for a mobile interactive language-learning café. The attached 3D miniature is a reference for the fixed isometric camera, warm side lighting, believable materials, and cutaway presentation. Design a different café with a distinctive floor plan and decor.\n\nArt direction: considered artisanal scale model, matte ivory plaster with softened corners, subdued orange-clay tiles, pale timber, dusky olive cabinetry, and a little cobalt glazed ceramic accent. Warm morning sunlight falls diagonally from a deep rectangular multi-pane window in the left rear wall. Fine realistic bounce lighting and contact shadows, wide orthographic camera looking down about 35 degrees, clear faceted shapes. The camera sees the two rear walls, full floor and the substantial thin ivory display plinth. The ceiling and near walls are open. All components look like physical 3D objects built at the same scale, in a calm low-saturation warm apricot studio field. No horizon. Make the room occupy 92% of the width with compact framing, near the bottom of the portrait. Begin upper wall near 14% down. Present the entire room and plinth within the frame, generous composed atmosphere but no giant blank sky. Protect legibility at mobile size.\n\nAssets will be added later. Design precisely these visual zones for a composition that works with separate overlay sprites:\n- At roughly x=64%, y=49%, a simple olive-green/ivory service counter runs diagonally across the center-right of the room with a long, visible straight back edge and pale wooden top. Keep a visibly empty standing space behind its left-to-middle section for a character's head and torso. Set one unobtrusive small espresso apparatus well to the far right on a rear shelf, away from this opening.\n- At x=28%, y=66%, leave a decently lit, empty open section of floor under the sunny window on the front-left, big enough for a small freestanding menu board added in another pass.\n- At x=70%, y=70%, put a foreground round pale oak table with a single nearby stool pushed a little outward, clearly separated visually from the counter. The top is completely bare and fully visible, prepared for a cup to be composited.\nBooks, plants and decorative objects are quiet, sparse and kept at far edges. Include subtle blue tiles under the window, no large roof beams, storefront sign or strings of tiny objects. Leave scene artwork entirely free of characters, menu boards, cups, letters, glyphs, logos, or UI. One original room environment for use as a game background.",
+      "barista": "Match the material and left-side warm daylight of the attached miniature café environment. Create one isolated transparent PNG character sprite for layering into that café. Render an original friendly adult barista with short curly dark hair, warm medium-brown skin, a cream cotton shirt with sleeves rolled to elbow, and a rich indigo canvas apron with a simple pocket. Polished handcrafted 3D miniature, matte materials, slightly simplified features and a cheerful approachable expression. Pose body and face three-quarters toward the camera, turned just slightly toward the left of the frame; hands relaxed near their waist, each clearly separate. Standing from head through upper thighs, lower half will be behind the cafe counter; tall portrait canvas, complete hair, shoulders and hands visible and centered. Look down from the same mild isometric height, about 30–35 degrees, but keep the face readable. Soft sunlight from upper left. Object only with a clean genuine transparent alpha background. No floor, counter, coffee, physical prop, text, or extra figure.",
+      "menu": "Create one isolated transparent sprite asset for the attached ORIGINAL 3D miniature café. One small freestanding A-frame menu board, warm honey-colored timber supports and a nearly black deep olive chalkboard rectangle with a shallow bevel and copper hinges. The broad front faces the viewer at a gentle three-quarter angle, enough to see the board's side and support. The slate is entirely blank to allow design overlay. Warm left window daylight, realistic matte physical material, fixed orthographic slightly elevated view about 35 degrees, at the authentic scale and warm color temperature of the provided image. Complete silhouette down to both feet, centered, 4:5 portrait. Clean actual alpha background, precisely cut out, no floor, lettering, marks, logos, or other objects. The wood and slate should have crisp silhouettes for mobile.",
+      "cup": "Create one isolated transparent reusable 3D cup sprite that can sit on the empty foreground oak table in this reference café. It is a single glazed dusky cobalt-blue coffee cup with a simple ring handle on the right and a broad white-ivory enamel interior resting on a matching very pale cream saucer. The cup is empty. Render from an orthographic 35-degree elevated camera with the axis arranged so the inside of the top rim appears as an unrotated horizontal ellipse (clearly visible for adding different drinks later). Thick ivory rim, visible dark blue wall and handle, high legibility at small size, restrained rich ceramic highlights and warm upper-left window glow. The entire object is centered and large with depth and crisp silhouette. True transparent alpha background, no floor, text, foam, drink, annotation, shadow beyond the saucer, or other prop. Square or compact landscape. Inspired by the blue pots in the attached image."
+    },
+    "reference": "User-supplied café cutaway for visual style"
+  },
+  "corpus": {
+    "file": "raw-video-index.csv",
+    "examples": {
+      "S001216_P0000_T00.mp4": {
+        "text": "服务员，请拿菜单过来，我们要点餐。",
+        "gloss": "服务 员工 请 拿 菜 单 我 要 点 菜",
+        "split": "train",
+        "variants": [
+          {
+            "sample": "S001216_P0000_T00.mp4",
+            "signer": 0,
+            "frames": 125,
+            "gloss": "服务 员工 请 拿 菜 单 我 要 点 菜"
+          },
+          {
+            "sample": "S001216_P0008_T00.mp4",
+            "signer": 8,
+            "frames": 180,
+            "gloss": "服务 员工 请 拿 菜 单 我 要 点 菜"
+          }
+        ]
+      },
+      "S000080_P0000_T00.mp4": {
+        "text": "我的杯子在哪里？",
+        "gloss": "我 喝 杯子 去 哪",
+        "split": "train",
+        "variants": [
+          {
+            "sample": "S000080_P0000_T00.mp4",
+            "signer": 0,
+            "frames": 30,
+            "gloss": "我 喝 杯子 去 哪"
+          },
+          {
+            "sample": "S000080_P0004_T00.mp4",
+            "signer": 4,
+            "frames": 49,
+            "gloss": "我 喝 杯子 去 哪"
+          },
+          {
+            "sample": "S000080_P0008_T00.mp4",
+            "signer": 8,
+            "frames": 74,
+            "gloss": "我 喝 杯子 去 哪"
+          }
+        ]
+      },
+      "S000932_P0000_T00.mp4": {
+        "text": "服务员，我要点一杯咖啡。",
+        "gloss": "服务 员工 我 点 1 咖啡",
+        "split": "train",
+        "variants": [
+          {
+            "sample": "S000932_P0000_T00.mp4",
+            "signer": 0,
+            "frames": 70,
+            "gloss": "服务 员工 我 点 1 咖啡"
+          },
+          {
+            "sample": "S000932_P0008_T00.mp4",
+            "signer": 8,
+            "frames": 133,
+            "gloss": "服务 员工 我 点 1 咖啡"
+          }
+        ]
+      },
+      "S000981_P0000_T00.mp4": {
+        "text": "我想坐靠近窗户的位置。",
+        "gloss": "窗 这 坐 我 想 坐",
+        "split": "train",
+        "variants": [
+          {
+            "sample": "S000981_P0000_T00.mp4",
+            "signer": 0,
+            "frames": 88,
+            "gloss": "窗 这 坐 我 想 坐"
+          },
+          {
+            "sample": "S000981_P0008_T00.mp4",
+            "signer": 8,
+            "frames": 100,
+            "gloss": "窗 这 坐 我 想 坐"
+          }
+        ]
+      },
+      "S000126_P0000_T00.mp4": {
+        "text": "我在看书。",
+        "gloss": "我 看 书",
+        "split": "train",
+        "variants": [
+          {
+            "sample": "S000126_P0000_T00.mp4",
+            "signer": 0,
+            "frames": 38,
+            "gloss": "我 看 书"
+          },
+          {
+            "sample": "S000126_P0004_T00.mp4",
+            "signer": 4,
+            "frames": 38,
+            "gloss": "我 看 书"
+          },
+          {
+            "sample": "S000126_P0008_T00.mp4",
+            "signer": 8,
+            "frames": 52,
+            "gloss": "我 看 书"
+          }
+        ]
+      },
+      "S000635_P0000_T00.mp4": {
+        "text": "请帮我倒一杯咖啡。",
+        "gloss": "请 帮助 我 倒 咖啡 1",
+        "split": "train",
+        "variants": [
+          {
+            "sample": "S000635_P0000_T00.mp4",
+            "signer": 0,
+            "frames": 148,
+            "gloss": "请 帮助 我 倒 咖啡 1"
+          },
+          {
+            "sample": "S000635_P0004_T00.mp4",
+            "signer": 4,
+            "frames": 97,
+            "gloss": "请 帮助 我 倒 咖啡 1"
+          },
+          {
+            "sample": "S000635_P0008_T00.mp4",
+            "signer": 8,
+            "frames": 129,
+            "gloss": "请 帮助 我 倒 咖啡 1"
+          }
+        ]
+      },
+      "S000445_P0000_T00.mp4": {
+        "text": "好，那边椅子多，我们过去坐一下。",
+        "gloss": "这 椅子 多 我们 去 坐",
+        "split": "train",
+        "variants": [
+          {
+            "sample": "S000445_P0000_T00.mp4",
+            "signer": 0,
+            "frames": 106,
+            "gloss": "这 椅子 多 我们 去 坐"
+          },
+          {
+            "sample": "S000445_P0004_T00.mp4",
+            "signer": 4,
+            "frames": 102,
+            "gloss": "这 椅子 多 我们 去 坐"
+          },
+          {
+            "sample": "S000445_P0008_T00.mp4",
+            "signer": 8,
+            "frames": 139,
+            "gloss": "这 椅子 多 我们 去 坐"
+          }
+        ]
+      },
+      "S000085_P0000_T00.mp4": {
+        "text": "桌子上有什么？",
+        "gloss": "桌子 有 什么",
+        "split": "train",
+        "variants": [
+          {
+            "sample": "S000085_P0000_T00.mp4",
+            "signer": 0,
+            "frames": 48,
+            "gloss": "桌子 有 什么"
+          },
+          {
+            "sample": "S000085_P0004_T00.mp4",
+            "signer": 4,
+            "frames": 48,
+            "gloss": "桌子 有 什么"
+          },
+          {
+            "sample": "S000085_P0008_T00.mp4",
+            "signer": 8,
+            "frames": 66,
+            "gloss": "桌子 有 什么"
+          }
+        ]
+      },
+      "S000482_P0000_T00.mp4": {
+        "text": "那喝杯水吧。",
+        "gloss": "水 喝",
+        "split": "train",
+        "variants": [
+          {
+            "sample": "S000482_P0000_T00.mp4",
+            "signer": 0,
+            "frames": 36,
+            "gloss": "水 喝"
+          },
+          {
+            "sample": "S000482_P0004_T00.mp4",
+            "signer": 4,
+            "frames": 38,
+            "gloss": "水 喝"
+          },
+          {
+            "sample": "S000482_P0008_T00.mp4",
+            "signer": 8,
+            "frames": 53,
+            "gloss": "水 喝"
+          }
+        ]
+      }
+    }
+  },
+  "featuredHotspots": [
+    "menu",
+    "cup",
+    "barista"
+  ]
+}

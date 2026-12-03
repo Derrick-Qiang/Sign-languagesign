@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as player from '../slbridge/animation/web/player-core.mjs';
+import * as player from '../slbridge/web/animation/player-core.mjs';
 
 test('split comparison preserves both panes and stacks them on a narrow stage', () => {
   assert.equal(typeof player.comparisonViewports,'function');

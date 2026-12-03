@@ -7,8 +7,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { setImmediate } from 'node:timers/promises';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const { PlaybackGeneration } = await import(pathToFileURL(path.join(root, 'slbridge/animation/web/player-core.mjs')));
-const source = fs.readFileSync(path.join(root, 'slbridge/animation/web/workspace.js'), 'utf8')
+const { PlaybackGeneration } = await import(pathToFileURL(path.join(root, 'slbridge/web/animation/player-core.mjs')));
+const source = fs.readFileSync(path.join(root, 'slbridge/web/animation/workspace.js'), 'utf8')
   .replace(/^import .*;\r?\n/gm, '').replace(/\binit\(\);\s*$/, '');
 const deferred = () => { let resolve; const promise = new Promise(r => { resolve = r; }); return { promise, resolve }; };
 const plan = { can_play: true, items: [{ asset_id: 'hello' }] };

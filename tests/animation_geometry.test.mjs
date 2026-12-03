@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-const geometry = await import('../slbridge/animation/web/motion-geometry.mjs').catch(() => ({}));
+const geometry = await import('../slbridge/web/animation/motion-geometry.mjs').catch(() => ({}));
 const near = (a, b) => a.forEach((x, i) => assert.ok(Math.abs(x - b[i]) < 1e-7, `${a} != ${b}`));
 const length = (a, b) => Math.hypot(...a.map((x, i) => x - b[i]));
 

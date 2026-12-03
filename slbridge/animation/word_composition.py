@@ -208,11 +208,14 @@ class WordLibrary:
     def has_word(self, label):
         return label in self._words
 
-    def compose(self, text, glosses):
+    def compose(self, text, glosses, *, unit_ids=None):
         text = normalize_text(text)
         if (not isinstance(glosses, list) or not 1 <= len(glosses) <= MAX_WORDS
                 or any(not isinstance(g, str) or not g.strip() or len(g) > 100 for g in glosses)):
             raise ValueError('Expected 1–32 explicit glosses')
+        if unit_ids is not None and (not isinstance(unit_ids, list) or len(unit_ids) != len(glosses)
+                                     or any(not isinstance(value, str) or not value for value in unit_ids)):
+            raise ValueError('Expected one pinned word asset ID per gloss')
         with self._lock:
             self._verify_index()
             result = {'input_text': text, 'generation_text': text, 'glosses': list(glosses),
@@ -222,13 +225,19 @@ class WordLibrary:
                 return {**result, 'status': 'blocked', 'missing_glosses': missing}
             pieces, items, transitions = [], [], []
             count = 0
-            for gloss in glosses:
+            for position, gloss in enumerate(glosses):
                 candidates = [(unit, self._load(unit)) for unit in self._words[gloss]]
                 complete = [pair for pair in candidates if pair[0].get('complete_expression')]
                 if complete:
                     candidates = complete
                 if pieces:
                     left = _quaternions(pieces[-1][-1])
+                if unit_ids is not None:
+                    pinned = next((pair for pair in candidates if pair[0]['id'] == unit_ids[position]), None)
+                    if pinned is None:
+                        raise ValueError(f'Pinned word asset does not match gloss at position {position}')
+                    unit, poses = pinned
+                elif pieces:
                     def score(pair):
                         dot = np.sum(left * _quaternions(pair[1][0]), axis=-1)
                         return (float(np.mean(2 * np.arccos(np.clip(np.abs(dot), 0, 1)))), pair[0]['id'])

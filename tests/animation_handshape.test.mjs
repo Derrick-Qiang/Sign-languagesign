@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
-import {createHumanoidRig} from '../slbridge/animation/web/rig.js';
-import {createT08Retarget} from '../slbridge/animation/web/retarget.js';
+import {createHumanoidRig} from '../slbridge/web/animation/rig.js';
+import {createT08Retarget} from '../slbridge/web/animation/retarget.js';
 
 const enabled=process.env.ANIMATION_THREE_MODULE&&process.env.ANIMATION_GLTF_LOADER&&process.env.ANIMATION_V14A_AVATAR_GLB&&process.env.ANIMATION_HAND_MOTION_JSON;
 const options={skip:!enabled&&'configure deployed Three.js, v14A and a real source motion'};

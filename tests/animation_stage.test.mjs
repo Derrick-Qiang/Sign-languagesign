@@ -2,10 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
-import { PlaybackClock, comparisonViewports } from "../slbridge/animation/web/player-core.mjs";
+import { PlaybackClock, comparisonViewports } from "../slbridge/web/animation/player-core.mjs";
 
 // Exercise the real stage controls without WebGL or requestAnimationFrame ticks.
-const source = (await readFile(new URL("../slbridge/animation/web/stage.js", import.meta.url), "utf8"))
+const source = (await readFile(new URL("../slbridge/web/animation/stage.js", import.meta.url), "utf8"))
   .replace(/^import .*;\r?\n/gm, "").replace("export class MotionStage", "class MotionStage") + "\nMotionStage;";
 const Stage = vm.runInNewContext(source, { performance: { now: () => 1000 }, PlaybackClock, comparisonViewports });
 test("scrubbing and pausing publish a rendered frame even when RAF is throttled", () => {

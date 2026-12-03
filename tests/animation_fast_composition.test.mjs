@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FastCompositionController } from '../slbridge/animation/web/fast-composition-controller.mjs';
+import { FastCompositionController } from '../slbridge/web/animation/fast-composition-controller.mjs';
 
 const text='明天我去医院。';
 const digest='a'.repeat(64);

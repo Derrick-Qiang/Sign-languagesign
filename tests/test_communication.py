@@ -23,11 +23,40 @@ def test_meeting_is_the_main_product_and_avatar_remains_an_auxiliary_page():
         auxiliary=client.get('/communicate/assist.html')
         assert auxiliary.status_code==200 and '写下你想说的话' in auxiliary.text
         for name in ['meeting.css','meeting-app.js','selection.mjs','screen-capture.mjs','caption-session.mjs','request-id.mjs',
-                     'realtime.html','realtime-app.mjs','conversation-transfer.mjs','conversation.mjs','app.js','i18n.mjs',
+                     'realtime.html','realtime-app.mjs','realtime-capture.mjs','video-frame-observer.mjs','conversation-transfer.mjs','conversation.mjs','app.js','i18n.mjs',
                      'embed.mjs','shell.html','shell.js']:
             resource=client.get('/communicate/'+name)
             assert resource.status_code==200 and resource.headers['x-content-type-options']=='nosniff'
         assert client.get('/communicate/not-a-resource.mjs').status_code==404
+
+
+def test_learning_demo_is_opt_in_and_serves_only_its_page_and_browser_assets(tmp_path, monkeypatch):
+    monkeypatch.delenv('SLBRIDGE_LEARNING_DEMO_HTML', raising=False)
+    app = FastAPI()
+    mount_communication_routes(app, None)
+    with TestClient(app) as client:
+        assert client.get('/learning-demo/').status_code == 404
+
+    prototype = tmp_path / 'prototype.html'
+    prototype.write_text('<!doctype html><title>SignBridge Journey</title>', encoding='utf-8')
+    (tmp_path / 'unrelated.html').write_text('private', encoding='utf-8')
+    wasm_path = tmp_path / 'vendor/mediapipe/wasm/vision_wasm_internal.wasm'
+    wasm_path.parent.mkdir(parents=True)
+    wasm_path.write_bytes(b'\0asm')
+    monkeypatch.setenv('SLBRIDGE_LEARNING_DEMO_HTML', str(prototype))
+    app = FastAPI()
+    mount_communication_routes(app, None)
+    with TestClient(app) as client:
+        page = client.get('/learning-demo/')
+        assert page.status_code == 200
+        assert page.headers['content-type'].startswith('text/html')
+        assert 'SignBridge Journey' in page.text
+        asset = client.get('/learning-demo/vendor/mediapipe/wasm/vision_wasm_internal.wasm')
+        assert asset.status_code == 200
+        assert asset.headers['content-type'] == 'application/wasm'
+        assert asset.content == b'\0asm'
+        assert client.get('/learning-demo/unrelated.html').status_code == 404
+        assert client.get('/v1/communication/recognition').json()['ready'] is False
 
 
 def backend(*, wrong_generation=False, wrong_language=False, task='gloss_sequence'):
@@ -108,6 +137,20 @@ def test_sentence_adapter_preserves_text_without_rewriting_gloss(tmp_path):
     assert response.status_code==200
     assert response.json()['text']=='你好'
     assert response.json()['output_kind']=='text'
+
+
+def test_webm_transcode_preserves_variable_frame_timing(tmp_path, monkeypatch):
+    gateway = RecognitionGateway('http://127.0.0.1:8765', ffmpeg=tmp_path / 'ffmpeg')
+    calls = []
+
+    async def command(args):
+        calls.append(args)
+        return b'{"format":{"duration":"6.2"}}' if len(calls) == 2 else b''
+
+    monkeypatch.setattr(gateway, 'command', command)
+    converted = asyncio.run(gateway.convert_recording(tmp_path / 'camera.webm'))
+    assert converted == tmp_path / 'camera.mp4'
+    assert '-vsync' in calls[0] and calls[0][calls[0].index('-vsync') + 1] == 'vfr'
 
 
 @pytest.mark.parametrize('status,code',[(429,'request_capacity'),(409,'runtime_busy')])

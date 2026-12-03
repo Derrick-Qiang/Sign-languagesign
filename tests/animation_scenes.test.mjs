@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ScenePreview, appendExpression, renderSource } from '../slbridge/animation/web/scenes-controller.mjs';
+import { ScenePreview, appendExpression, renderSource } from '../slbridge/web/animation/scenes-controller.mjs';
 
 const deferred = () => { let resolve, reject; const promise = new Promise((a,b) => {resolve=a;reject=b;}); return {promise,resolve,reject}; };
 const plan = {plan_id:'p',can_play:true,items:[{text:'真实原句',sample_id:'train/1',frames:30}],unmatched:[]};

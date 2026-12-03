@@ -1,7 +1,6 @@
 """Local scene browsing and server-owned full-expression preview plans."""
 from collections import OrderedDict
 from copy import deepcopy
-from pathlib import Path
 import sqlite3
 from threading import RLock
 from typing import Annotated
@@ -10,9 +9,10 @@ from fastapi import HTTPException, Path as ApiPath, Query
 from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
+from ..web import ANIMATION_WEB
 from .corpus_store import CorpusIntegrityError
 
-_WEB = Path(__file__).with_name("web")
+_WEB = ANIMATION_WEB
 _STATIC = {"scenes.html", "scenes.js", "scenes.css", "scenes-controller.mjs"}
 
 

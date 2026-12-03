@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {getLanguage,setLanguage} from '../slbridge/animation/web/communication/i18n.mjs';
+import {getLanguage,setLanguage} from '../slbridge/web/communication/i18n.mjs';
 
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -36,7 +36,7 @@ async function shellHarness({hash=''}={}){
   const saved=Object.keys(replacements).map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]);
   for(const [key,value] of Object.entries(replacements))Object.defineProperty(globalThis,key,{configurable:true,writable:true,value});
   try{
-    await import('../slbridge/animation/web/communication/shell.js?shell='+Math.random());await tick();
+    await import('../slbridge/web/communication/shell.js?shell='+Math.random());await tick();
     return {el,posted,handlers,location:locationShim,
       fireWindow:(name,event)=>handlers[name]?.(event),
       cleanup(){setLanguage('zh');

@@ -1,5 +1,5 @@
 param(
-    [string]$Launcher = (Join-Path $PSScriptRoot '../scripts/communication_product.ps1')
+    [string]$Launcher = (Join-Path $PSScriptRoot '../scripts/runtime/communication_product.ps1')
 )
 
 $ErrorActionPreference = 'Stop'

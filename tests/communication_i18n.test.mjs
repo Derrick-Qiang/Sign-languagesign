@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {webcrypto} from 'node:crypto';
-import {STRINGS,t as uiText,getLanguage,setLanguage} from '../slbridge/animation/web/communication/i18n.mjs';
+import {STRINGS,t as uiText,getLanguage,setLanguage} from '../slbridge/web/communication/i18n.mjs';
 
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
@@ -60,7 +60,7 @@ async function harness({stored=null}={}){
     fetch:async()=>({ok:true,json:async()=>({ready:true,languages:[{id:'csl',ready:true,label:'中国手语',scope:'句子识别'}]})})};
   const saved=Object.keys(replacements).map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]);
   for(const [key,value] of Object.entries(replacements))Object.defineProperty(globalThis,key,{configurable:true,writable:true,value});
-  await import('../slbridge/animation/web/communication/meeting-app.js?i18n='+Math.random());await tick();
+  await import('../slbridge/web/communication/meeting-app.js?i18n='+Math.random());await tick();
   return {el,storage,language:getLanguage(),
     cleanup(){handlers.pagehide?.();setLanguage('zh');
       for(const [key,descriptor] of saved){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}}};

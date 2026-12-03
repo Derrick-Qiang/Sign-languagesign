@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PlaybackClock, PlaybackGeneration, signingCamera } from "../slbridge/animation/web/player-core.mjs";
+import { PlaybackClock, PlaybackGeneration, signingCamera } from "../slbridge/web/animation/player-core.mjs";
 
 test("pause, speed changes and seeking preserve the same timeline", () => {
   const clock = new PlaybackClock();

@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
-import {createHumanoidRig, GODETTE_PROFILE} from '../slbridge/animation/web/rig.js';
-import {applyExpression} from '../slbridge/animation/web/expression.mjs';
-import {JAW_AVATAR_SHA256, JAW_TEMPLATE_SHA256, JAW_PROFILE, jawCandidateForClip} from '../slbridge/animation/web/nonmanual.mjs';
+import {createHumanoidRig, GODETTE_PROFILE} from '../slbridge/web/animation/rig.js';
+import {applyExpression} from '../slbridge/web/animation/expression.mjs';
+import {JAW_AVATAR_SHA256, JAW_TEMPLATE_SHA256, JAW_PROFILE, jawCandidateForClip} from '../slbridge/web/animation/nonmanual.mjs';
 const V11_SHA='e4a5766d98ab53871415da3ef4609c4848386c8b4de2958d5e420a8d7524d476';
 const THREE=process.env.ANIMATION_THREE_MODULE?await import(pathToFileURL(process.env.ANIMATION_THREE_MODULE)):null;
 const options={skip:!THREE&&'set ANIMATION_THREE_MODULE to the deployed Three.js module'};

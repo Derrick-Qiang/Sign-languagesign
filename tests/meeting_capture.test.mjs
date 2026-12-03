@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ScreenSource,PauseSegmenter,RegionRecorder} from '../slbridge/animation/web/communication/screen-capture.mjs';
-import {CameraCapture} from '../slbridge/animation/web/communication/capture.mjs';
+import {ScreenSource,PauseSegmenter,RegionRecorder} from '../slbridge/web/communication/screen-capture.mjs';
+import {CameraCapture} from '../slbridge/web/communication/capture.mjs';
 
 test('closing a pending screen chooser releases a late stream without enabling audio',async()=>{
   let finish,constraints,stopped=0;const states=[];

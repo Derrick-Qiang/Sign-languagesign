@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CaptionSession} from '../slbridge/animation/web/communication/caption-session.mjs';
+import {CaptionSession} from '../slbridge/web/communication/caption-session.mjs';
 
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 const clip=()=>new File(['real-encoded-clip-placeholder'],'segment.webm',{type:'video/webm'});

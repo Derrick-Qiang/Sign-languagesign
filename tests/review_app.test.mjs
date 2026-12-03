@@ -1,7 +1,7 @@
 // 人工核对页前端行为测试（Node DOM shim，仿 communication_shell.test.mjs 范式）。
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {setLanguage, getLanguage} from '../slbridge/animation/web/communication/i18n.mjs';
+import {setLanguage, getLanguage} from '../slbridge/web/communication/i18n.mjs';
 
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 const MP4='data:video/mp4;base64,';
@@ -82,7 +82,7 @@ async function reviewHarness(){
   for(const [key,value] of Object.entries(replacements))
     Object.defineProperty(globalThis,key,{configurable:true,writable:true,value});
   try{
-    await import('../slbridge/animation/web/communication/review-app.mjs?review='+Math.random());
+    await import('../slbridge/web/communication/review-app.mjs?review='+Math.random());
     await tick();await tick();await tick();
     return {el,puts,fetchCalls,
       cleanup(){setLanguage('zh');

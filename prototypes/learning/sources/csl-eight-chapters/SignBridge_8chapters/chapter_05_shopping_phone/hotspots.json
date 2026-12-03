@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "chapter": 5,
+  "chapter_title": "购物与手机",
+  "image": {
+    "path": "scene.png",
+    "width_px": 1254,
+    "height_px": 1254,
+    "sha256": "d7b2d45e630018b54d2250d6124887873b3ab8155417e06f42478f4239cd1fc8"
+  },
+  "coordinate_system": {
+    "origin": "top-left",
+    "bbox_format": "xywh",
+    "pixel_units": "original image pixels",
+    "normalized_units": "fractions of original image dimensions",
+    "normalized_range": [
+      0,
+      1
+    ]
+  },
+  "hotspots": [
+    {
+      "level": 1,
+      "hotspot_id": "ch05_lv01",
+      "sentence_id": "S000636",
+      "sentence_zh": "一共多少钱？",
+      "gloss": "钱 多少 一起",
+      "label": "收银机",
+      "region_type": "物品",
+      "region_description": "右上柜台上的收银设备，不含柜台左侧遗落手机。",
+      "bbox_px": {
+        "x": 865,
+        "y": 420,
+        "width": 216,
+        "height": 213
+      },
+      "bbox_normalized": {
+        "x": 0.68979266,
+        "y": 0.33492823,
+        "width": 0.1722488,
+        "height": 0.16985646
+      },
+      "anchor_px": {
+        "x": 1044,
+        "y": 458
+      },
+      "anchor_normalized": {
+        "x": 0.83253589,
+        "y": 0.36523126
+      }
+    },
+    {
+      "level": 2,
+      "hotspot_id": "ch05_lv02",
+      "sentence_id": "S000058",
+      "sentence_zh": "你想买什么？",
+      "gloss": "你 想 买 什么",
+      "label": "购物清单和篮子",
+      "region_type": "物品",
+      "region_description": "右下圆桌上的空购物篮和清单；作为一个选购热点。",
+      "bbox_px": {
+        "x": 608,
+        "y": 709,
+        "width": 383,
+        "height": 213
+      },
+      "bbox_normalized": {
+        "x": 0.48484848,
+        "y": 0.56539075,
+        "width": 0.30542265,
+        "height": 0.16985646
+      },
+      "anchor_px": {
+        "x": 926,
+        "y": 747
+      },
+      "anchor_normalized": {
+        "x": 0.738437,
+        "y": 0.59569378
+      }
+    },
+    {
+      "level": 3,
+      "hotspot_id": "ch05_lv03",
+      "sentence_id": "S000133",
+      "sentence_zh": "我现在给他发微信。",
+      "gloss": "我 微信 今天 发送",
+      "label": "正在聊天的手机",
+      "region_type": "情景",
+      "region_description": "左侧顾客手持的、显示绿色聊天气泡的手机及手部；与遗落手机分开。",
+      "bbox_px": {
+        "x": 188,
+        "y": 547,
+        "width": 221,
+        "height": 165
+      },
+      "bbox_normalized": {
+        "x": 0.14992026,
+        "y": 0.43620415,
+        "width": 0.17623604,
+        "height": 0.13157895
+      },
+      "anchor_px": {
+        "x": 371,
+        "y": 577
+      },
+      "anchor_normalized": {
+        "x": 0.29585327,
+        "y": 0.46012759
+      }
+    },
+    {
+      "level": 4,
+      "hotspot_id": "ch05_lv04",
+      "sentence_id": "S000145",
+      "sentence_zh": "你去超市买什么了？",
+      "gloss": "超市 你 买 什么",
+      "label": "装满商品的购物车",
+      "region_type": "物品",
+      "region_description": "左下装有面包、水果等商品的购物车；单独框选。",
+      "bbox_px": {
+        "x": 251,
+        "y": 721,
+        "width": 301,
+        "height": 383
+      },
+      "bbox_normalized": {
+        "x": 0.20015949,
+        "y": 0.57496013,
+        "width": 0.2400319,
+        "height": 0.30542265
+      },
+      "anchor_px": {
+        "x": 501,
+        "y": 790
+      },
+      "anchor_normalized": {
+        "x": 0.39952153,
+        "y": 0.62998405
+      }
+    },
+    {
+      "level": 5,
+      "hotspot_id": "ch05_lv05",
+      "sentence_id": "S000366",
+      "sentence_zh": "今天的水果很便宜。",
+      "gloss": "今天 水果 多 便宜",
+      "label": "促销水果摊",
+      "region_type": "区域",
+      "region_description": "左上水果展架和百分号促销标志；选择展架上部。",
+      "bbox_px": {
+        "x": 298,
+        "y": 163,
+        "width": 383,
+        "height": 319
+      },
+      "bbox_normalized": {
+        "x": 0.23763955,
+        "y": 0.12998405,
+        "width": 0.30542265,
+        "height": 0.25438596
+      },
+      "anchor_px": {
+        "x": 616,
+        "y": 220
+      },
+      "anchor_normalized": {
+        "x": 0.49122807,
+        "y": 0.1754386
+      }
+    },
+    {
+      "level": 6,
+      "hotspot_id": "ch05_lv06",
+      "sentence_id": "S000355",
+      "sentence_zh": "你看见我的手机了吗？",
+      "gloss": "我 手机 你 看",
+      "label": "遗落在柜台上的手机",
+      "region_type": "物品",
+      "region_description": "柜台左侧平放的紫边黑屏手机；与顾客正在使用的手机明确区分。",
+      "bbox_px": {
+        "x": 628,
+        "y": 487,
+        "width": 171,
+        "height": 153
+      },
+      "bbox_normalized": {
+        "x": 0.50079745,
+        "y": 0.38835726,
+        "width": 0.13636364,
+        "height": 0.12200957
+      },
+      "anchor_px": {
+        "x": 770,
+        "y": 515
+      },
+      "anchor_normalized": {
+        "x": 0.61403509,
+        "y": 0.41068581
+      }
+    }
+  ]
+}

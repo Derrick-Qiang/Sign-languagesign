@@ -1,0 +1,869 @@
+{
+  "chapters": [
+    {
+      "id": "libras-market",
+      "image": "market.webp",
+      "bg": "#f7e8ce",
+      "labels": {
+        "zh-CN": [
+          "街坊市集",
+          "招呼、点单与数量",
+          "在街坊市集回应摊主、点饮品和比较水果数量。"
+        ],
+        "en": [
+          "Neighborhood market",
+          "Responses, orders and quantities",
+          "Respond to a vendor, order drinks and compare quantities at the market."
+        ],
+        "pt-BR": [
+          "Feira do bairro",
+          "Respostas, pedidos e quantidades",
+          "Responda ao feirante, peça uma bebida e compare quantidades na feira."
+        ]
+      },
+      "hotspots": [
+        {
+          "word": 2,
+          "vlibrasGloss": "SIM",
+          "names": [
+            "确认牌",
+            "Confirmation sign",
+            "Placa de confirmação"
+          ],
+          "clues": [
+            "表示肯定或同意。",
+            "An affirmative answer or a way to agree.",
+            "Uma resposta afirmativa ou de concordância."
+          ],
+          "bbox": [
+            0.246,
+            0.245,
+            0.173,
+            0.163
+          ],
+          "en": "Yes",
+          "titles": [
+            "接受、拒绝与道谢",
+            "Accepting, declining and thanking",
+            "Aceitar, recusar e agradecer"
+          ],
+          "scenarios": [
+            "摊主问你要不要袋子。你可以接受、礼貌拒绝，或在接过东西时道谢。",
+            "The vendor offers a bag. You can accept, politely decline, or thank them when they hand something over.",
+            "O feirante oferece uma sacola. Você pode aceitar, recusar com educação ou agradecer ao receber algo."
+          ],
+          "observations": [
+            "先正面看三个动作，再放慢对比手形和表情。",
+            "Watch all three signs from the front, then slow them down to compare the handshapes and expressions.",
+            "Veja os três sinais de frente e depois compare as configurações de mão e as expressões em velocidade mais baixa."
+          ],
+          "vocabulary": [
+            {
+              "id": "nao",
+              "pt": "Não",
+              "zh": "不；不用",
+              "en": "No",
+              "vlibrasGloss": "NÃO",
+              "clues": [
+                "摊主递来袋子，但你已经带了一个。你想拒绝。",
+                "The vendor offers a bag, but you’ve brought your own and want to decline.",
+                "O feirante oferece uma sacola, mas você já trouxe a sua e quer recusar."
+              ]
+            },
+            {
+              "id": "obrigado",
+              "pt": "Obrigado",
+              "zh": "谢谢",
+              "en": "Thank you",
+              "vlibrasGloss": "OBRIGADO",
+              "clues": [
+                "摊主帮你捡起掉下来的东西，你想表达感谢。",
+                "The vendor picks up something you dropped, and you want to thank them.",
+                "O feirante apanha algo que você deixou cair, e você quer agradecer."
+              ]
+            }
+          ],
+          "anchor": [
+            0.332,
+            0.323
+          ]
+        },
+        {
+          "word": 7,
+          "vlibrasGloss": "QUERER",
+          "names": [
+            "饮品柜台",
+            "Drinks counter",
+            "Balcão de bebidas"
+          ],
+          "clues": [
+            "表达自己想要某样东西。",
+            "Saying you would like something.",
+            "Expressar o desejo de ter alguma coisa."
+          ],
+          "bbox": [
+            0.625,
+            0.458,
+            0.188,
+            0.128
+          ],
+          "anchor": [
+            0.712,
+            0.515
+          ],
+          "en": "I want",
+          "titles": [
+            "在柜台点饮品",
+            "Ordering a drink",
+            "Pedir uma bebida"
+          ],
+          "scenarios": [
+            "想在柜台点喝的。先练习表达自己想要，再分别认出咖啡和水。",
+            "At the counter, practice stating what you want, then learn to recognize coffee and water.",
+            "No balcão, pratique como expressar o que você quer e depois aprenda a reconhecer café e água."
+          ],
+          "observations": [
+            "先看原画面里手靠近身体的哪个部位，再用手部放大对比咖啡和水的手形。",
+            "Notice where the hands are in relation to the body, then zoom in to compare coffee and water.",
+            "Observe onde as mãos ficam em relação ao corpo e depois amplie para comparar café e água."
+          ],
+          "vocabulary": [
+            {
+              "id": "cafe",
+              "pt": "Café",
+              "zh": "咖啡",
+              "en": "Coffee",
+              "vlibrasGloss": "CAFÉ",
+              "clues": [
+                "你想点一杯刚煮好的黑色热饮。",
+                "You want a freshly brewed, hot, dark drink.",
+                "Você quer uma xícara de uma bebida escura, quente e recém-passada."
+              ]
+            },
+            {
+              "id": "agua",
+              "pt": "Água",
+              "zh": "水",
+              "en": "Water",
+              "vlibrasGloss": "ÁGUA",
+              "clues": [
+                "你口渴了，想要一杯透明、无糖的饮品。",
+                "You’re thirsty and want a clear, unsweetened drink.",
+                "Você está com sede e quer uma bebida transparente e sem açúcar."
+              ]
+            }
+          ]
+        },
+        {
+          "word": 110,
+          "vlibrasGloss": "MENOS",
+          "names": [
+            "少量水果",
+            "Crate with fewer oranges",
+            "Caixote com poucas laranjas"
+          ],
+          "clues": [
+            "想把数量减小。",
+            "You want the smaller amount.",
+            "Indica uma quantidade menor."
+          ],
+          "bbox": [
+            0.191,
+            0.611,
+            0.201,
+            0.151
+          ],
+          "anchor": [
+            0.286,
+            0.679
+          ],
+          "en": "Less",
+          "titles": [
+            "少拿一点",
+            "Asking for a smaller amount",
+            "Pedir uma quantidade menor"
+          ],
+          "scenarios": [
+            "摊主准备装水果。你可以让对方少拿一点，也可以给出确切数量。",
+            "The vendor is packing fruit. Ask for less or give an exact quantity.",
+            "O feirante está colocando as frutas na sacola. Você pode pedir menos ou indicar a quantidade exata."
+          ],
+          "observations": [
+            "比较表示数量少和具体数字的动作。放大手部，看清手指的位置。",
+            "Compare the signs for a small amount and an exact number. Zoom in to see the finger positions.",
+            "Compare os sinais de quantidade pequena e de número exato. Amplie para observar a posição dos dedos."
+          ],
+          "vocabulary": [
+            {
+              "id": "pouco",
+              "pt": "Pouco",
+              "zh": "少量；一点",
+              "en": "A little",
+              "vlibrasGloss": "POUCO",
+              "clues": [
+                "袋里水果的量很小，你只是想描述这个量。",
+                "The bag contains a small amount of fruit, and you want to describe that amount.",
+                "Há uma quantidade pequena de frutas na sacola, e você quer descrever essa quantidade."
+              ]
+            },
+            {
+              "id": "dois",
+              "pt": "Dois",
+              "zh": "两个；二",
+              "en": "Two",
+              "vlibrasGloss": "DOIS",
+              "clues": [
+                "你想买一对橙子，告诉摊主确切数量。",
+                "You want a pair of oranges and need to tell the vendor the exact number.",
+                "Você quer um par de laranjas e precisa indicar o número exato ao feirante."
+              ]
+            }
+          ]
+        },
+        {
+          "word": 111,
+          "vlibrasGloss": "MAIS",
+          "names": [
+            "满筐水果",
+            "Crate with more oranges",
+            "Caixote cheio de laranjas"
+          ],
+          "clues": [
+            "想把数量增加。",
+            "You want the larger amount.",
+            "Indica uma quantidade maior."
+          ],
+          "bbox": [
+            0.46,
+            0.625,
+            0.291,
+            0.208
+          ],
+          "anchor": [
+            0.599,
+            0.714
+          ],
+          "en": "More",
+          "titles": [
+            "多拿一点",
+            "Asking for more",
+            "Pedir mais"
+          ],
+          "scenarios": [
+            "看看装满水果的箱子。练习区分要更多、数量很多和已经装满。",
+            "Look at the fruit crate. Practice asking for more and distinguishing a large quantity from a full container.",
+            "Olhe para o caixote de frutas. Pratique pedir mais e diferenciar uma grande quantidade de um recipiente cheio."
+          ],
+          "observations": [
+            "放慢三个动作，对比起手位置和运动方向。",
+            "Slow the three signs down and compare starting positions and directions of movement.",
+            "Reduza a velocidade dos três sinais e compare as posições iniciais e as direções dos movimentos."
+          ],
+          "vocabulary": [
+            {
+              "id": "muito",
+              "pt": "Muito",
+              "zh": "很多",
+              "en": "A lot",
+              "vlibrasGloss": "MUITO",
+              "clues": [
+                "摊位还剩大量橙子。你想描述这个数量。",
+                "The stall still has a large quantity of oranges, and you want to describe how many there are.",
+                "Ainda há uma grande quantidade de laranjas na banca, e você quer descrever essa quantidade."
+              ]
+            },
+            {
+              "id": "cheio",
+              "pt": "Cheio",
+              "zh": "满的",
+              "en": "Full",
+              "vlibrasGloss": "CHEIO",
+              "clues": [
+                "水果已经装到箱沿，箱子里没空位了。",
+                "Fruit reaches the rim, and there is no room left in the crate.",
+                "As frutas chegaram à borda, e já não cabe mais nada no caixote."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "libras-street",
+      "image": "street.webp",
+      "bg": "#e7eddf",
+      "labels": {
+        "zh-CN": [
+          "雨后街巷",
+          "环境与电力",
+          "在街巷里寻找树、电线杆、雷电和用电物件。"
+        ],
+        "en": [
+          "Street after the rain",
+          "Environment and electricity",
+          "Find a tree, a utility pole, a lightning bolt and a light."
+        ],
+        "pt-BR": [
+          "Rua depois da chuva",
+          "Meio ambiente e eletricidade",
+          "Encontre a árvore, o poste, o raio e a luz."
+        ]
+      },
+      "hotspots": [
+        {
+          "word": 105,
+          "vlibrasGloss": "ÁRVORE",
+          "names": [
+            "街边的树",
+            "Street tree",
+            "Árvore da rua"
+          ],
+          "clues": [
+            "有主干和枝叶，在街边投下阴凉。",
+            "A plant with a trunk and branches that gives shade.",
+            "Planta com tronco e galhos que faz sombra."
+          ],
+          "bbox": [
+            0.055,
+            0.174,
+            0.323,
+            0.353
+          ],
+          "anchor": [
+            0.221,
+            0.303
+          ],
+          "en": "Tree",
+          "titles": [
+            "在树下等人",
+            "Meeting under the tree",
+            "Encontrar alguém debaixo da árvore"
+          ],
+          "scenarios": [
+            "和朋友约在街边那棵树下见。看看叶子，也留意树挡住阳光的地方。",
+            "Meet a friend at the street tree. Look at its leaves and the shade beneath it.",
+            "Combine de encontrar alguém junto à árvore da rua. Veja as folhas e o lugar onde ela faz sombra."
+          ],
+          "observations": [
+            "先从正面看完整动作，再转到斜侧比较手的位置。",
+            "Watch each whole sign from the front, then rotate to compare hand positions from an angle.",
+            "Veja cada sinal inteiro de frente e depois gire para comparar as posições das mãos de lado."
+          ],
+          "vocabulary": [
+            {
+              "id": "folha",
+              "pt": "Folha",
+              "zh": "叶子",
+              "en": "Leaf",
+              "vlibrasGloss": "FOLHA",
+              "clues": [
+                "它长在枝条上，秋天有的会落在路面上。",
+                "It grows on a branch, and some fall onto the street.",
+                "Nasce no galho, e algumas caem na rua."
+              ]
+            },
+            {
+              "id": "sombra",
+              "pt": "Sombra",
+              "zh": "阴影；阴凉处",
+              "en": "Shade",
+              "vlibrasGloss": "SOMBRA",
+              "clues": [
+                "晴天时，树下被树冠挡住阳光的阴凉处。",
+                "On a sunny day, it’s the cool area beneath the tree where sunlight is blocked.",
+                "Num dia de sol, é o lugar fresco onde a copa da árvore bloqueia a luz."
+              ]
+            }
+          ]
+        },
+        {
+          "word": 106,
+          "vlibrasGloss": "POSTE",
+          "names": [
+            "电线杆",
+            "Utility pole",
+            "Poste de energia"
+          ],
+          "clues": [
+            "支撑街边架空电线的立柱。",
+            "It holds up the wires along the street.",
+            "Estrutura vertical que sustenta os cabos na rua."
+          ],
+          "bbox": [
+            0.634,
+            0.166,
+            0.156,
+            0.209
+          ],
+          "anchor": [
+            0.701,
+            0.226
+          ],
+          "en": "Utility pole",
+          "titles": [
+            "看懂街边设施",
+            "Recognizing street features",
+            "Reconhecer elementos da rua"
+          ],
+          "scenarios": [
+            "想告诉别人你在哪儿，可以描述街道、杆子和架在杆上的线。",
+            "Describe the street, the pole and the wire to help someone find where you are.",
+            "Para dizer onde você está, descreva a rua, o poste e o fio que passa por ele."
+          ],
+          "observations": [
+            "注意手在身体前方的高度和移动方向，必要时切到斜侧。",
+            "Check the hands’ height in front of the body and their direction. Use an oblique view if helpful.",
+            "Observe a altura das mãos e a direção do movimento. Se for útil, gire para uma vista diagonal."
+          ],
+          "vocabulary": [
+            {
+              "id": "fio",
+              "pt": "Fio",
+              "zh": "线；电线",
+              "en": "Wire",
+              "vlibrasGloss": "FIO",
+              "clues": [
+                "细长的一段，架在两根电线杆之间。",
+                "A long, thin strand strung between two utility poles.",
+                "Um elemento fino e comprido, estendido entre dois postes."
+              ]
+            },
+            {
+              "id": "rua",
+              "pt": "Rua",
+              "zh": "街道",
+              "en": "Street",
+              "vlibrasGloss": "RUA",
+              "clues": [
+                "居民楼之间，行人和车辆沿着它通行。",
+                "People and vehicles use it to pass between the buildings.",
+                "É por onde passam pedestres e veículos entre as casas."
+              ]
+            }
+          ]
+        },
+        {
+          "word": 107,
+          "vlibrasGloss": "RAIO",
+          "names": [
+            "雷雨中的闪电",
+            "Lightning in a storm",
+            "Raio na tempestade"
+          ],
+          "clues": [
+            "雷雨中天空的一道电光。",
+            "A bright electrical flash in a storm.",
+            "Uma descarga elétrica visível durante a tempestade."
+          ],
+          "bbox": [
+            0.404,
+            0.075,
+            0.217,
+            0.141
+          ],
+          "anchor": [
+            0.521,
+            0.16
+          ],
+          "en": "Lightning",
+          "titles": [
+            "描述一场雷雨",
+            "Describing a thunderstorm",
+            "Descrever uma tempestade"
+          ],
+          "scenarios": [
+            "雨点落下来，天空闪了一下，之后听到雷声。用三个词分别描述。",
+            "Rain starts falling. You see a flash, then hear a boom. Learn a sign for each.",
+            "A água cai do céu, aparece um clarão e depois vem o estrondo. Aprenda um sinal para cada um."
+          ],
+          "observations": [
+            "留意三个动作从哪里开始、朝哪边移动。",
+            "Notice where each sign starts and which way it moves.",
+            "Observe onde cada sinal começa e em que direção se move."
+          ],
+          "vocabulary": [
+            {
+              "id": "chuva",
+              "pt": "Chuva",
+              "zh": "下雨；雨",
+              "en": "Rain",
+              "vlibrasGloss": "CHUVA",
+              "clues": [
+                "天空落下许多水滴，你撑开了伞。",
+                "A lot of drops are falling from the sky, so you open an umbrella.",
+                "Muitas gotas caem do céu, e você abre o guarda-chuva."
+              ]
+            },
+            {
+              "id": "trovao",
+              "pt": "Trovão",
+              "zh": "雷声",
+              "en": "Thunder",
+              "vlibrasGloss": "TROVÃO",
+              "clues": [
+                "闪电出现后，你听到的低沉响声。",
+                "The loud rumble you hear after seeing a flash.",
+                "O estrondo que você ouve depois de ver um clarão."
+              ]
+            }
+          ]
+        },
+        {
+          "word": 92,
+          "vlibrasGloss": "ENERGIA",
+          "names": [
+            "亮着的门灯",
+            "Lit porch lamp",
+            "Luz acesa da entrada"
+          ],
+          "clues": [
+            "让门灯亮起来的电力。",
+            "The power that lights the lamp.",
+            "O que faz a lâmpada acender."
+          ],
+          "bbox": [
+            0.769,
+            0.386,
+            0.174,
+            0.165
+          ],
+          "anchor": [
+            0.852,
+            0.459
+          ],
+          "en": "Power",
+          "titles": [
+            "门灯为什么亮",
+            "What makes the lamp glow?",
+            "Por que a luz acende?"
+          ],
+          "scenarios": [
+            "抬头看门灯。区分供给它的电、发出来的灯光和灯泡。",
+            "Look at the porch lamp. Tell apart its power, the light it gives and the bulb itself.",
+            "Olhe a luminária da entrada. Diferencie a energia que chega, a luz emitida e a lâmpada."
+          ],
+          "observations": [
+            "用手部放大对比三个动作，再回到原画面看起手和收手位置。",
+            "Zoom in to compare the three signs, then return to the full view to see where they begin and end.",
+            "Amplie as mãos para comparar os três sinais e volte à vista inteira para ver o início e o fim."
+          ],
+          "vocabulary": [
+            {
+              "id": "luz",
+              "pt": "Luz",
+              "zh": "光；灯光",
+              "en": "Light",
+              "vlibrasGloss": "LUZ",
+              "clues": [
+                "门前变亮了，你想描述从灯里照出来的东西。",
+                "The doorway is brighter, and you want to describe what comes from the lamp.",
+                "A entrada ficou clara, e você quer descrever o que sai da luminária."
+              ]
+            },
+            {
+              "id": "lampada",
+              "pt": "Lâmpada",
+              "zh": "灯泡",
+              "en": "Light bulb",
+              "vlibrasGloss": "LÂMPADA",
+              "clues": [
+                "门灯里可以换下来的发光部件。",
+                "The replaceable part inside the lamp that emits light.",
+                "A peça que se encaixa na luminária e pode ser trocada quando queima."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "libras-service",
+      "image": "service.webp",
+      "bg": "#f2e0cd",
+      "labels": {
+        "zh-CN": [
+          "社区服务站",
+          "服务与报修",
+          "从倒下的花盆到恢复供电，探索报修场景。"
+        ],
+        "en": [
+          "Community service desk",
+          "Services and repairs",
+          "Explore reporting a problem and restoring power."
+        ],
+        "pt-BR": [
+          "Balcão de atendimento",
+          "Serviços e reparos",
+          "Explore como solicitar ajuda e religar a energia."
+        ]
+      },
+      "hotspots": [
+        {
+          "word": 100,
+          "vlibrasGloss": "CAIR",
+          "names": [
+            "倒下的花盆",
+            "Tipped-over plant pot",
+            "Vaso que caiu"
+          ],
+          "clues": [
+            "从原来的位置掉到地上。",
+            "To drop to the ground.",
+            "Ir parar no chão após perder o apoio."
+          ],
+          "bbox": [
+            0.16,
+            0.674,
+            0.235,
+            0.135
+          ],
+          "anchor": [
+            0.234,
+            0.723
+          ],
+          "en": "To fall",
+          "titles": [
+            "说明花盆发生了什么",
+            "Explaining what happened to the pot",
+            "Contar o que aconteceu com o vaso"
+          ],
+          "scenarios": [
+            "花盆从架上掉下来了。向别人说明是什么掉了，后来是否碎了。",
+            "A pot fell from a shelf. Explain what fell and whether it broke.",
+            "Um vaso caiu de uma prateleira. Conte o que caiu e se chegou a quebrar."
+          ],
+          "observations": [
+            "放慢速度，对比表示掉落和破碎的动作。",
+            "Slow the clips down and compare the signs for falling and breaking.",
+            "Reproduza mais devagar e compare os sinais de cair e quebrar."
+          ],
+          "vocabulary": [
+            {
+              "id": "vaso",
+              "pt": "Vaso",
+              "zh": "花盆；花瓶",
+              "en": "Plant pot or vase",
+              "vlibrasGloss": "VASO",
+              "clues": [
+                "这里指盛泥土、用来种植物的容器。",
+                "In this scene, it’s a container that holds soil for a plant.",
+                "Neste cenário, é o recipiente com terra usado para cultivar uma planta."
+              ]
+            },
+            {
+              "id": "quebrar",
+              "pt": "Quebrar",
+              "zh": "打破；破碎",
+              "en": "To break",
+              "vlibrasGloss": "QUEBRAR",
+              "clues": [
+                "陶制容器已经裂成了几块。",
+                "The ceramic container has split into pieces.",
+                "O recipiente de cerâmica se partiu em vários pedaços."
+              ]
+            }
+          ]
+        },
+        {
+          "word": 93,
+          "vlibrasGloss": "SOLICITAR",
+          "names": [
+            "服务台申请表",
+            "Forms at the service desk",
+            "Formulários no balcão"
+          ],
+          "clues": [
+            "向服务台提出办理请求。",
+            "To make a formal request at a counter.",
+            "Pedir formalmente algo no balcão de atendimento."
+          ],
+          "bbox": [
+            0.219,
+            0.435,
+            0.265,
+            0.143
+          ],
+          "anchor": [
+            0.319,
+            0.514
+          ],
+          "en": "To request",
+          "titles": [
+            "到服务台求助",
+            "Asking for help at the desk",
+            "Pedir ajuda no balcão"
+          ],
+          "scenarios": [
+            "到服务台说明你需要什么，再提出申请或请对方帮忙。",
+            "At the counter, explain what you need, make a request or ask for help.",
+            "No balcão, explique do que precisa e faça uma solicitação ou peça ajuda."
+          ],
+          "observations": [
+            "用斜侧视角对比动作相对于身体的位置。",
+            "Rotate to an oblique view and compare the movements relative to the body.",
+            "Gire para uma vista diagonal e compare os movimentos em relação ao corpo."
+          ],
+          "vocabulary": [
+            {
+              "id": "ajuda",
+              "pt": "Ajuda",
+              "zh": "帮助",
+              "en": "Help",
+              "vlibrasGloss": "AJUDA",
+              "clues": [
+                "你一个人办不了这件事，想获得别人的协助。",
+                "You can’t do this alone and want someone to assist you.",
+                "Você não consegue fazer isso sem o apoio de outra pessoa."
+              ]
+            },
+            {
+              "id": "precisar",
+              "pt": "Precisar",
+              "zh": "需要",
+              "en": "To need",
+              "vlibrasGloss": "PRECISAR",
+              "clues": [
+                "你想表示有一样东西是必需的。",
+                "You want to say that something is necessary.",
+                "Você quer dizer que alguma coisa é necessária."
+              ]
+            }
+          ]
+        },
+        {
+          "word": 94,
+          "vlibrasGloss": "SERVIÇO",
+          "names": [
+            "维修台",
+            "Repair bench",
+            "Bancada de reparos"
+          ],
+          "clues": [
+            "维修人员提供的工作或帮助。",
+            "The work or help a technician provides.",
+            "O trabalho ou atendimento prestado pelo técnico."
+          ],
+          "bbox": [
+            0.604,
+            0.292,
+            0.287,
+            0.22
+          ],
+          "anchor": [
+            0.785,
+            0.369
+          ],
+          "en": "Service",
+          "titles": [
+            "了解维修工作",
+            "Talking about a repair",
+            "Falar sobre um conserto"
+          ],
+          "scenarios": [
+            "维修人员来到工作台。练习区分提供的服务、修理这件事和用的工具。",
+            "A technician arrives at the workbench. Distinguish the service, the repair and the tools.",
+            "O técnico chega à bancada. Diferencie o serviço prestado, o conserto e as ferramentas usadas."
+          ],
+          "observations": [
+            "观察动作是否有重复，再降到 0.5× 比较手形。",
+            "Watch for repeated movements, then slow playback to 0.5× to compare handshapes.",
+            "Veja se algum movimento se repete e depois use 0,5× para comparar as configurações de mão."
+          ],
+          "vocabulary": [
+            {
+              "id": "conserto",
+              "pt": "Conserto",
+              "zh": "修理；维修",
+              "en": "Repair",
+              "vlibrasGloss": "CONSERTO",
+              "clues": [
+                "把损坏的东西修好、恢复使用的那件事。",
+                "Fixing a broken item so it can be used again.",
+                "O trabalho de reparar algo quebrado para que volte a funcionar."
+              ]
+            },
+            {
+              "id": "ferramenta",
+              "pt": "Ferramenta",
+              "zh": "工具",
+              "en": "Tool",
+              "vlibrasGloss": "FERRAMENTA",
+              "clues": [
+                "扳手和螺丝刀都属于这一类。",
+                "Wrenches and screwdrivers are examples of this.",
+                "Chaves de boca e chaves de fenda são exemplos disso."
+              ]
+            }
+          ]
+        },
+        {
+          "word": 113,
+          "vlibrasGloss": "RELIGAÇÃO",
+          "vlibrasRelated": true,
+          "names": [
+            "开关和亮灯",
+            "Switch and lit lamp",
+            "Interruptor e luz acesa"
+          ],
+          "clues": [
+            "断电后再次接通电源。",
+            "To restore the supply after a power cut.",
+            "Restaurar a eletricidade depois de uma interrupção."
+          ],
+          "bbox": [
+            0.615,
+            0.519,
+            0.227,
+            0.166
+          ],
+          "anchor": [
+            0.689,
+            0.58
+          ],
+          "en": "To reconnect",
+          "titles": [
+            "说明电源状态",
+            "Describing a power change",
+            "Descrever o estado da energia"
+          ],
+          "scenarios": [
+            "向服务台说明设备关掉了、哪里有开关，或供电是否已经恢复。",
+            "Tell the service desk that the device is off, where the switch is, or whether power has been restored.",
+            "Informe ao balcão se o aparelho foi desligado, onde fica o interruptor ou se a energia foi restabelecida."
+          ],
+          "observations": [
+            "先看清开关这一物件的手语，再对比关掉和重新接通相关动作。",
+            "Watch the sign for the switch, then compare the motions for turning off and reconnecting.",
+            "Veja o sinal do objeto e depois compare os movimentos de desligar e religar."
+          ],
+          "vocabulary": [
+            {
+              "id": "interruptor",
+              "pt": "Interruptor",
+              "zh": "开关",
+              "en": "Switch",
+              "vlibrasGloss": "INTERRUPTOR",
+              "clues": [
+                "墙上用来控制灯亮或灭的装置。",
+                "The device on the wall that turns the light on or off.",
+                "O dispositivo na parede usado para acender ou apagar a luz."
+              ]
+            },
+            {
+              "id": "desligar",
+              "pt": "Desligar",
+              "zh": "关掉；切断",
+              "en": "To switch off",
+              "vlibrasGloss": "DESLIGAR",
+              "clues": [
+                "你离开房间前想把灯关上。",
+                "You want to turn the light off before leaving the room.",
+                "Você quer apagar a luz antes de sair do cômodo."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

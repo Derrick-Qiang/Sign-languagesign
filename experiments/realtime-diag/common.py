@@ -19,8 +19,8 @@ CODE_FILES = (
     'slbridge/slrt/preprocess.py',
     'slbridge/slrt/pose.py',
     'slbridge/slrt/diagnostics.py',
-    'slbridge/realtime_segment.py',
-    'slbridge/realtime_engine.py',
+    'slbridge/realtime/segment.py',
+    'slbridge/realtime/engine.py',
 )
 
 

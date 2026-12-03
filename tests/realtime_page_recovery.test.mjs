@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import {resolveObjectURL} from 'node:buffer';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
-import {RealtimeClient as ActualClient} from '../slbridge/animation/web/communication/realtime-client.mjs';
-import {LiveFrameCapture as ActualCapture} from '../slbridge/animation/web/communication/realtime-capture.mjs';
-import {fullRegion,videoRect,effectiveRegionRect} from '../slbridge/animation/web/communication/selection.mjs';
-import {demoItems} from '../slbridge/animation/web/communication/realtime-demo.mjs';
-import {t as uiText,getLanguage,initLanguage} from '../slbridge/animation/web/communication/i18n.mjs';
+import {RealtimeClient as ActualClient} from '../slbridge/web/communication/realtime-client.mjs';
+import {LiveFrameCapture as ActualCapture} from '../slbridge/web/communication/realtime-capture.mjs';
+import {fullRegion,videoRect,effectiveRegionRect} from '../slbridge/web/communication/selection.mjs';
+import {demoItems} from '../slbridge/web/communication/realtime-demo.mjs';
+import {t as uiText,getLanguage,initLanguage} from '../slbridge/web/communication/i18n.mjs';
 
 async function page({captureError,realCapture=false,boundaryAcks=true,serverTrace=false,sentenceTranslation,
   glossDrafts=false,idleGating=false}={}){
-  const source=await readFile(new URL('../slbridge/animation/web/communication/realtime-app.mjs',import.meta.url),'utf8');
+  const source=await readFile(new URL('../slbridge/web/communication/realtime-app.mjs',import.meta.url),'utf8');
   const nodes=new Map(),sockets=[],timers=new Map(),transfers=[],downloads=[];let client,capture,handoff,blobCallback,clock=0,timerId=0;
   const node=()=>({dataset:{},style:{},classList:{toggle(){}},children:[],textContent:'',videoWidth:512,videoHeight:512,readyState:4,
     clientWidth:640,clientHeight:480,currentTime:0,checked:false,events:{},
@@ -285,6 +285,7 @@ test('a legacy review response is not displayed as a polished sentence',async()=
     const row=h.get('history').children[0];
     assert.equal(row.children[1].textContent,'护照 · 给 · 警察 · 要');
     assert.match(row.children.at(-1).textContent,/暂不可用/);
+    assert.match(row.children.at(-1).textContent,/待核对 · 请核对句尾缺少的动作。/);
     assert.equal(h.get('word-result').dataset.state,'original');
     assert.equal(h.get('recognition-state').textContent,'识别原词');
     assert.equal(h.get('polished-output').hidden,true);

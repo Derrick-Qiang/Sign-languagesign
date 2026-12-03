@@ -1,5 +1,4 @@
 """Optional same-origin routes; only registry-owned logical assets are served."""
-from pathlib import Path
 import sqlite3
 from typing import Annotated
 
@@ -7,9 +6,10 @@ from fastapi import HTTPException, Path as ApiPath, Query
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
+from ..web import ANIMATION_WEB
 from .planner import plan_motion
 
-_WEB = Path(__file__).with_name("web")
+_WEB = ANIMATION_WEB
 _STATIC = {"index.html", "workspace.js", "stage.js", "player-core.mjs", "workspace.css",
            "rig.js", "retarget.js", "body-clearance.js", "stabilization.js", "motion-geometry.mjs", "expression.mjs", "nonmanual.mjs"}
 _VENDOR = {"model.glb": "model.glb", "three.module.js": "three.module.js",

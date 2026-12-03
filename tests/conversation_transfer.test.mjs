@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createRealtimeTransfer,validateRealtimeTransfer,RealtimeHandoffSender,RealtimeHandoffReceiver,TRANSFER_PROTOCOL} from '../slbridge/animation/web/communication/conversation-transfer.mjs';
-import {Conversation,readableTranscript} from '../slbridge/animation/web/communication/conversation.mjs';
+import {createRealtimeTransfer,validateRealtimeTransfer,RealtimeHandoffSender,RealtimeHandoffReceiver,TRANSFER_PROTOCOL} from '../slbridge/web/communication/conversation-transfer.mjs';
+import {Conversation,readableTranscript} from '../slbridge/web/communication/conversation.mjs';
 
 const caption=()=>({id:'session:0',status:'committed',revision:1,confirmed:true,text:'核对后的文字。',original_text:'机器原译文。',
   word_evidence:['原词'],review_hint:{reason:'single_word_expansion'},source:{kind:'training_replay',label:'训练示范回放 · CSL-Daily train',id:'school-reading'}});

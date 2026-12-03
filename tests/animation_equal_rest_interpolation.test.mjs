@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
-import {createHumanoidRig} from '../slbridge/animation/web/rig.js';
+import {createHumanoidRig} from '../slbridge/web/animation/rig.js';
 const THREE=process.env.ANIMATION_THREE_MODULE?await import(pathToFileURL(process.env.ANIMATION_THREE_MODULE)):null;
 const options={skip:!THREE&&'set ANIMATION_THREE_MODULE to the deployed Three.js module'};
 // Frozen v13 Spine_2_198 local quaternion, loaded using Three r170 GLTFLoader.

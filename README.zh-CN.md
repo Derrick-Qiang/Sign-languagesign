@@ -264,27 +264,26 @@ flowchart LR
 ## 目录结构
 
 ```text
-slbridge/                 核心包
-  api*.py                 FastAPI、模型生命周期、v1/v2/v3 契约
-  realtime_*.py           WebSocket 实时会话、引擎、协议、句段、worker、trace、核对
-  communication*.py       产品页面、网关、示范目录、实时桥
-  config_routes.py        服务端 LLM 配置读写（GET/PUT /v1/config/llm）
-  gloss_draft.py          已定词段的异步 LLM 草稿任务
-  run_manifest.py         运行版本 manifest 采集与 CLI
-  review_routes.py        核对页后端
-  uni_sign*.py            Uni-Sign 适配、姿态预处理、RGB/pose 前端
-  slrt/                   SLRT 双流 S3D 模型与 CLI
-  animation/              动作注册、SOKE 语料、词组合、SignSparK、呈现包、Web 源码
-  desktop*.py             PySide6 桌面（可选，非当前主入口）
-configs/                  模型/实时/动画配置与 example
-tests/                    pytest 与 Node 前端测试（186 个文件，46 个 .test.mjs）
-scripts/                  评测、探针、自检、动画与实时工具
-experiments/p1/           P-1 实验基础设施、run 记录、评测器
-docs/                     设计、接入、坑点记忆、报告与实验索引
-assets/                   动作归档、Godette 人物与预览
-app/                      旧桌面启动包装与历史采集/训练脚本
-.github/workflows/ci.yml  CPU 质量门禁
+slbridge/
+  transport/http/          HTTP API、契约与异步识别任务
+  recognition/             模型适配、推理与模型生命周期
+  realtime/                实时会话、分段与 LLM 草稿
+  product/                 产品入口、网关、核对与设置
+  capture/                 媒体、关键点、字幕与采集会话
+  datasets/                数据准备、特征与训练
+  clients/desktop/         PySide6 桌面与关键点工作台
+  animation/               动作注册、生成与数字人
+  slrt/                    SLRT 双流 S3D 模型与 CLI
+  web/{animation,communication}/  随 Python 包发布的生产前端
+prototypes/learning/       双语学习应用与发布构建
+configs/                   配置模板
+tests/                     Python 和 Node 回归测试
+scripts/                   评测、诊断和运行管理工具
+experiments/p1/            冻结的实验基础设施和记录
+docs/                      设计、接入说明和验收报告
 ```
+
+入口与模块详情见[项目目录导航](PROJECT_STRUCTURE.md)。旧 Python 导入仍可通过兼容模块使用。
 
 ## 测试
 
@@ -300,7 +299,7 @@ node --test tests/*.test.mjs
 - `pytest` 配置 `testpaths=["tests"]`、`pythonpath=["."]`。
 - 真实模型/视频测试多为 opt-in：`SLBRIDGE_RGB_POSE_GPU=1` 才跑 GPU 复现；缺少 `torch`/`cv2`/`rtmlib` 或真实视频时 `importorskip`/`skip`。
 - 非回环启动识别服务需要 `SLBRIDGE_API_TOKEN`；`SLBRIDGE_ENV` 控制模型默认解析。
-- 前端测试通过 `slbridge/animation/web/package.json` 声明 ESM，Node 直接导入 `.js`。
+- 前端测试通过 `slbridge/web/package.json` 声明 ESM，Node 直接导入 `.js`。
 - CI（`.github/workflows/ci.yml`）安装 numpy/pillow/fastapi/httpx/pytest/opencv-headless，跑实时 pytest 与 Node 客户端测试，不下载任何模型权重。
 
 2026-11-28/29 实时改动使用的回归命令：

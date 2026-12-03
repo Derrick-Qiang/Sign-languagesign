@@ -10,6 +10,7 @@ dist/
 .venv-gpu/
 artifacts/
 data/
+!/scripts/data/
 Libras-EQT-UECE (RGB)/
 .superpowers/
 .worktrees/
@@ -20,6 +21,7 @@ docs/reports/**/sample_contact_sheet.jpg
 .conda-env/
 .cache/
 models/
+!/integrations/partner-backend/recognition_backend/third_party/OpenHands/openhands/models/
 .tmp-unisign/
 .slrt-env/
 .tmp-slrt/
@@ -59,3 +61,14 @@ external/
 question/**/probabilities.npz
 question/07-fixed-input-gloss/input/*.mp4*
 
+
+# Private local learning resources and desktop metadata
+.DS_Store
+/libras-course/build_data.local.json
+/libras-course/*.zip
+/prototypes/learning/sources/csl-complete-takes/
+/integrations/partner-backend/
+/sing_backend-main
+/sing_backend-main.zip
+/prototypes/archive/imports/frond.zip
+/docs/product-prototype/frond.zip

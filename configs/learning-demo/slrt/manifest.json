@@ -1,0 +1,16 @@
+{
+  "backend": "slrt_online_csl",
+  "resource_dir": "../../../models/emnlp24-online/CSL-Daily",
+  "rtmpose_cache_dir": "../../../models/uni-sign/rtmlib-cache",
+  "device": "cpu",
+  "pose_device": "cpu",
+  "pose_backend": "rtmpose-experimental",
+  "precision": "float32",
+  "cpu_threads": 8,
+  "pose_detect_stride": 5,
+  "window_size": 16,
+  "stride": 4,
+  "vote_size": 3,
+  "queue_size": 32,
+  "soft_blank_threshold": 0.25
+}

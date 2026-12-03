@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import {pathToFileURL} from 'node:url';
-import {createHumanoidRig} from '../slbridge/animation/web/rig.js';
-import {applyExpression} from '../slbridge/animation/web/expression.mjs';
+import {createHumanoidRig} from '../slbridge/web/animation/rig.js';
+import {applyExpression} from '../slbridge/web/animation/expression.mjs';
 const V11_SHA='e4a5766d98ab53871415da3ef4609c4848386c8b4de2958d5e420a8d7524d476';
 
 test('frozen v11 GLB opens its real lower mouth, fixes the upper mouth and restores every bone',

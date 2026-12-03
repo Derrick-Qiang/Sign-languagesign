@@ -1,0 +1,64 @@
+{
+  "classes": [
+    {
+      "id": "item:2",
+      "portuguese": "Sim",
+      "chinese": "是／对"
+    },
+    {
+      "id": "item:7",
+      "portuguese": "Quero",
+      "chinese": "我想要"
+    },
+    {
+      "id": "item:92",
+      "portuguese": "Energia",
+      "chinese": "能源／电力"
+    },
+    {
+      "id": "item:93",
+      "portuguese": "Solicitar",
+      "chinese": "请求／申请"
+    },
+    {
+      "id": "item:94",
+      "portuguese": "Serviço",
+      "chinese": "服务"
+    },
+    {
+      "id": "item:100",
+      "portuguese": "Cair",
+      "chinese": "掉落／倒下"
+    },
+    {
+      "id": "item:105",
+      "portuguese": "Árvore",
+      "chinese": "树"
+    },
+    {
+      "id": "item:106",
+      "portuguese": "Poste",
+      "chinese": "电线杆"
+    },
+    {
+      "id": "item:107",
+      "portuguese": "Raio",
+      "chinese": "闪电／雷；亦可指射线"
+    },
+    {
+      "id": "item:110",
+      "portuguese": "Menos",
+      "chinese": "较少／减"
+    },
+    {
+      "id": "item:111",
+      "portuguese": "Mais",
+      "chinese": "更多／加"
+    },
+    {
+      "id": "item:113",
+      "portuguese": "Religar",
+      "chinese": "重新连接／恢复供电"
+    }
+  ]
+}

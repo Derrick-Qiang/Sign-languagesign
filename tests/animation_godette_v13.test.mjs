@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {PlaybackClock} from '../slbridge/animation/web/player-core.mjs';
-import {createHumanoidRig, GODETTE_PROFILE} from '../slbridge/animation/web/rig.js';
-import {applyExpression} from '../slbridge/animation/web/expression.mjs';
-import {JAW_AVATAR_SHA256, JAW_TEMPLATE_SHA256, JAW_PROFILE, jawCandidateForClip} from '../slbridge/animation/web/nonmanual.mjs';
+import {PlaybackClock} from '../slbridge/web/animation/player-core.mjs';
+import {createHumanoidRig, GODETTE_PROFILE} from '../slbridge/web/animation/rig.js';
+import {applyExpression} from '../slbridge/web/animation/expression.mjs';
+import {JAW_AVATAR_SHA256, JAW_TEMPLATE_SHA256, JAW_PROFILE, jawCandidateForClip} from '../slbridge/web/animation/nonmanual.mjs';
 // Replaced only after the model author freezes and independently hashes the bytes.
 const V13_SHA='2d89e2e33271d2e06c5a834a56675663aa5551814e2c98ef86fc084ca0c151a8';
 const V11_SHA='e4a5766d98ab53871415da3ef4609c4848386c8b4de2958d5e420a8d7524d476';
@@ -74,7 +74,7 @@ test('v13 cannot relabel the legacy automatic candidate',()=>{
 
 
 test('stage playback keeps frozen v13 automatic jaw unavailable and reports only manual opening',options,async()=>{
-  const source=fs.readFileSync(new URL('../slbridge/animation/web/stage.js',import.meta.url),'utf8')
+  const source=fs.readFileSync(new URL('../slbridge/web/animation/stage.js',import.meta.url),'utf8')
     .replace(/^import .*;\r?\n/gm,'').replace('export class MotionStage','class MotionStage')+'\nMotionStage;';
   const Stage=vm.runInNewContext(source,{performance:{now:()=>1000},PlaybackClock,applyExpression,jawCandidateForClip,MAX_JAW_ANGLE:.16});
   const {root,rig,jaw,lower}=fixture(),base=snapshot(root),stage=Object.create(Stage.prototype);

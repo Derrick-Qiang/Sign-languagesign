@@ -1,0 +1,1665 @@
+{
+  "schema_version": "1.0",
+  "project": "SignBridge",
+  "coordinate_convention": {
+    "bbox_format": "xywh",
+    "origin": "top-left",
+    "normalized_range": [
+      0,
+      1
+    ],
+    "image_scaling": "contain; map relative to rendered image content, not outer container"
+  },
+  "chapter_count": 8,
+  "hotspot_count": 48,
+  "chapters": [
+    {
+      "schema_version": "1.0",
+      "chapter": 1,
+      "chapter_title": "你好，日常",
+      "image": {
+        "path": "chapter_01_hello_daily/scene.png",
+        "width_px": 1254,
+        "height_px": 1254,
+        "sha256": "c5f7a69230051c022090224de6381792361f73300526458041d6173af4bfc834"
+      },
+      "coordinate_system": {
+        "origin": "top-left",
+        "bbox_format": "xywh",
+        "pixel_units": "original image pixels",
+        "normalized_units": "fractions of original image dimensions",
+        "normalized_range": [
+          0,
+          1
+        ]
+      },
+      "hotspots": [
+        {
+          "level": 1,
+          "hotspot_id": "ch01_lv01",
+          "sentence_id": "S007172",
+          "sentence_zh": "你好！",
+          "gloss": "你 好",
+          "label": "门口挥手的人",
+          "region_type": "人物",
+          "region_description": "右下入口处挥手的访客；选人物及其挥手动作。",
+          "bbox_px": {
+            "x": 947,
+            "y": 527,
+            "width": 232,
+            "height": 533
+          },
+          "bbox_normalized": {
+            "x": 0.75518341,
+            "y": 0.42025518,
+            "width": 0.18500797,
+            "height": 0.42503987
+          },
+          "anchor_px": {
+            "x": 1140,
+            "y": 623
+          },
+          "anchor_normalized": {
+            "x": 0.90909091,
+            "y": 0.49681021
+          }
+        },
+        {
+          "level": 2,
+          "hotspot_id": "ch01_lv02",
+          "sentence_id": "S000003",
+          "sentence_zh": "谢谢！",
+          "gloss": "谢谢",
+          "label": "桌上礼物",
+          "region_type": "物品",
+          "region_description": "中央圆桌上的绿色丝带礼盒；代表收礼后表达感谢。图中未直接呈现感谢动作。",
+          "bbox_px": {
+            "x": 577,
+            "y": 702,
+            "width": 175,
+            "height": 144
+          },
+          "bbox_normalized": {
+            "x": 0.46012759,
+            "y": 0.55980861,
+            "width": 0.13955343,
+            "height": 0.11483254
+          },
+          "anchor_px": {
+            "x": 722,
+            "y": 728
+          },
+          "anchor_normalized": {
+            "x": 0.57575758,
+            "y": 0.58054226
+          }
+        },
+        {
+          "level": 3,
+          "hotspot_id": "ch01_lv03",
+          "sentence_id": "S000001",
+          "sentence_zh": "对不起！",
+          "gloss": "对不起",
+          "label": "打翻的杯子",
+          "region_type": "情景",
+          "region_description": "左下地面打翻的绿色杯子与洒出的饮料；作为道歉情境的触发线索。",
+          "bbox_px": {
+            "x": 238,
+            "y": 940,
+            "width": 251,
+            "height": 164
+          },
+          "bbox_normalized": {
+            "x": 0.18979266,
+            "y": 0.74960128,
+            "width": 0.20015949,
+            "height": 0.1307815
+          },
+          "anchor_px": {
+            "x": 446,
+            "y": 970
+          },
+          "anchor_normalized": {
+            "x": 0.35566188,
+            "y": 0.77352472
+          }
+        },
+        {
+          "level": 4,
+          "hotspot_id": "ch01_lv04",
+          "sentence_id": "S000002",
+          "sentence_zh": "没关系！",
+          "gloss": "没关系",
+          "label": "安慰与谅解",
+          "region_type": "情景",
+          "region_description": "左侧扶手椅上微笑、张开手的女士及旁边纸巾；作为回应道歉的谅解情境。",
+          "bbox_px": {
+            "x": 144,
+            "y": 545,
+            "width": 333,
+            "height": 377
+          },
+          "bbox_normalized": {
+            "x": 0.11483254,
+            "y": 0.43460925,
+            "width": 0.26555024,
+            "height": 0.30063796
+          },
+          "anchor_px": {
+            "x": 420,
+            "y": 613
+          },
+          "anchor_normalized": {
+            "x": 0.33492823,
+            "y": 0.48883573
+          }
+        },
+        {
+          "level": 5,
+          "hotspot_id": "ch01_lv05",
+          "sentence_id": "S000005",
+          "sentence_zh": "你叫什么名字？",
+          "gloss": "你 名字 什么",
+          "label": "姓名卡",
+          "region_type": "物品",
+          "region_description": "右上接待台上独立的大号姓名牌；用于询问姓名。",
+          "bbox_px": {
+            "x": 752,
+            "y": 408,
+            "width": 186,
+            "height": 175
+          },
+          "bbox_normalized": {
+            "x": 0.59968102,
+            "y": 0.32535885,
+            "width": 0.14832536,
+            "height": 0.13955343
+          },
+          "anchor_px": {
+            "x": 906,
+            "y": 440
+          },
+          "anchor_normalized": {
+            "x": 0.72248804,
+            "y": 0.35087719
+          }
+        },
+        {
+          "level": 6,
+          "hotspot_id": "ch01_lv06",
+          "sentence_id": "S000025",
+          "sentence_zh": "你会打手语吗？",
+          "gloss": "你 手语 会",
+          "label": "手语交流角",
+          "region_type": "情景",
+          "region_description": "左上两人相对交流、手部动作及上方手形画牌；框选上半身和画牌区域。仅作情景线索，不是标准手语示范。",
+          "bbox_px": {
+            "x": 320,
+            "y": 138,
+            "width": 389,
+            "height": 395
+          },
+          "bbox_normalized": {
+            "x": 0.25518341,
+            "y": 0.11004785,
+            "width": 0.31020734,
+            "height": 0.31499203
+          },
+          "anchor_px": {
+            "x": 643,
+            "y": 209
+          },
+          "anchor_normalized": {
+            "x": 0.51275917,
+            "y": 0.16666667
+          }
+        }
+      ],
+      "preview_path": "chapter_01_hello_daily/preview.html",
+      "mapping_path": "chapter_01_hello_daily/hotspots.json",
+      "readme_path": "chapter_01_hello_daily/README.md"
+    },
+    {
+      "schema_version": "1.0",
+      "chapter": 2,
+      "chapter_title": "我的家",
+      "image": {
+        "path": "chapter_02_my_home/scene.png",
+        "width_px": 1254,
+        "height_px": 1254,
+        "sha256": "82fe196cb748cbc27221f74dbbc1e6968ccd8acbdce2bd6383aca967ef517c0e"
+      },
+      "coordinate_system": {
+        "origin": "top-left",
+        "bbox_format": "xywh",
+        "pixel_units": "original image pixels",
+        "normalized_units": "fractions of original image dimensions",
+        "normalized_range": [
+          0,
+          1
+        ]
+      },
+      "hotspots": [
+        {
+          "level": 1,
+          "hotspot_id": "ch02_lv01",
+          "sentence_id": "S000078",
+          "sentence_zh": "妈妈在家里。",
+          "gloss": "妈妈 房子 在",
+          "label": "沙发上的妈妈",
+          "region_type": "人物",
+          "region_description": "左下橙色沙发上读书的妈妈；选择人物主体。",
+          "bbox_px": {
+            "x": 163,
+            "y": 571,
+            "width": 232,
+            "height": 332
+          },
+          "bbox_normalized": {
+            "x": 0.12998405,
+            "y": 0.4553429,
+            "width": 0.18500797,
+            "height": 0.26475279
+          },
+          "anchor_px": {
+            "x": 356,
+            "y": 631
+          },
+          "anchor_normalized": {
+            "x": 0.28389155,
+            "y": 0.50318979
+          }
+        },
+        {
+          "level": 2,
+          "hotspot_id": "ch02_lv02",
+          "sentence_id": "S000069",
+          "sentence_zh": "你爸爸在家吗？",
+          "gloss": "爸爸 房子 在",
+          "label": "门口的爸爸",
+          "region_type": "人物",
+          "region_description": "右侧门口戴眼镜、挥手的爸爸；作为询问是否在家的入口。",
+          "bbox_px": {
+            "x": 953,
+            "y": 508,
+            "width": 194,
+            "height": 395
+          },
+          "bbox_normalized": {
+            "x": 0.7599681,
+            "y": 0.40510367,
+            "width": 0.15470494,
+            "height": 0.31499203
+          },
+          "anchor_px": {
+            "x": 1114,
+            "y": 579
+          },
+          "anchor_normalized": {
+            "x": 0.88835726,
+            "y": 0.46172249
+          }
+        },
+        {
+          "level": 3,
+          "hotspot_id": "ch02_lv03",
+          "sentence_id": "S000221",
+          "sentence_zh": "这是谁的房间？",
+          "gloss": "这 房子 谁",
+          "label": "卧室",
+          "region_type": "区域",
+          "region_description": "右上拱形卧室内的床、床头灯；用于询问房间归属。",
+          "bbox_px": {
+            "x": 665,
+            "y": 238,
+            "width": 338,
+            "height": 261
+          },
+          "bbox_normalized": {
+            "x": 0.53030303,
+            "y": 0.18979266,
+            "width": 0.26953748,
+            "height": 0.20813397
+          },
+          "anchor_px": {
+            "x": 946,
+            "y": 285
+          },
+          "anchor_normalized": {
+            "x": 0.75438596,
+            "y": 0.22727273
+          }
+        },
+        {
+          "level": 4,
+          "hotspot_id": "ch02_lv04",
+          "sentence_id": "S000017",
+          "sentence_zh": "你家有几个人？",
+          "gloss": "你 房子 人 多少",
+          "label": "墙面家庭相框",
+          "region_type": "物品",
+          "region_description": "左上墙上较大的家庭相框，绑定询问家庭人数。",
+          "bbox_px": {
+            "x": 330,
+            "y": 129,
+            "width": 272,
+            "height": 225
+          },
+          "bbox_normalized": {
+            "x": 0.26315789,
+            "y": 0.10287081,
+            "width": 0.2169059,
+            "height": 0.17942584
+          },
+          "anchor_px": {
+            "x": 556,
+            "y": 170
+          },
+          "anchor_normalized": {
+            "x": 0.44338118,
+            "y": 0.13556619
+          }
+        },
+        {
+          "level": 5,
+          "hotspot_id": "ch02_lv05",
+          "sentence_id": "S000018",
+          "sentence_zh": "我家有三个人。",
+          "gloss": "我 房子 人 3",
+          "label": "柜面三口之家合照",
+          "region_type": "物品",
+          "region_description": "中左矮柜上的较小三人合照，绑定回答家庭人数；与上方相框分开。",
+          "bbox_px": {
+            "x": 377,
+            "y": 414,
+            "width": 187,
+            "height": 150
+          },
+          "bbox_normalized": {
+            "x": 0.30063796,
+            "y": 0.33014354,
+            "width": 0.14912281,
+            "height": 0.11961722
+          },
+          "anchor_px": {
+            "x": 532,
+            "y": 441
+          },
+          "anchor_normalized": {
+            "x": 0.42424242,
+            "y": 0.35167464
+          }
+        },
+        {
+          "level": 6,
+          "hotspot_id": "ch02_lv06",
+          "sentence_id": "S000232",
+          "sentence_zh": "这是送给你的生日礼物。",
+          "gloss": "这 礼物 你 生日",
+          "label": "生日礼物和蛋糕",
+          "region_type": "情景",
+          "region_description": "前方圆桌上的礼物盒、蛋糕；气球作为辅助背景。",
+          "bbox_px": {
+            "x": 508,
+            "y": 725,
+            "width": 313,
+            "height": 203
+          },
+          "bbox_normalized": {
+            "x": 0.40510367,
+            "y": 0.57814992,
+            "width": 0.24960128,
+            "height": 0.16188198
+          },
+          "anchor_px": {
+            "x": 768,
+            "y": 762
+          },
+          "anchor_normalized": {
+            "x": 0.61244019,
+            "y": 0.6076555
+          }
+        }
+      ],
+      "preview_path": "chapter_02_my_home/preview.html",
+      "mapping_path": "chapter_02_my_home/hotspots.json",
+      "readme_path": "chapter_02_my_home/README.md"
+    },
+    {
+      "schema_version": "1.0",
+      "chapter": 3,
+      "chapter_title": "吃吃喝喝",
+      "image": {
+        "path": "chapter_03_food_drinks/scene.png",
+        "width_px": 1254,
+        "height_px": 1254,
+        "sha256": "387cfdfad0b00523a185dd190fd28d84351253cce7160544d1572d751b23b8c5"
+      },
+      "coordinate_system": {
+        "origin": "top-left",
+        "bbox_format": "xywh",
+        "pixel_units": "original image pixels",
+        "normalized_units": "fractions of original image dimensions",
+        "normalized_range": [
+          0,
+          1
+        ]
+      },
+      "hotspots": [
+        {
+          "level": 1,
+          "hotspot_id": "ch03_lv01",
+          "sentence_id": "S000050",
+          "sentence_zh": "你想喝什么？",
+          "gloss": "你 想 喝 什么",
+          "label": "饮品菜单",
+          "region_type": "物品",
+          "region_description": "后墙左侧饮品图板，包含饮料、咖啡等图案。",
+          "bbox_px": {
+            "x": 382,
+            "y": 184,
+            "width": 237,
+            "height": 270
+          },
+          "bbox_normalized": {
+            "x": 0.3046252,
+            "y": 0.14673046,
+            "width": 0.18899522,
+            "height": 0.215311
+          },
+          "anchor_px": {
+            "x": 579,
+            "y": 233
+          },
+          "anchor_normalized": {
+            "x": 0.46172249,
+            "y": 0.18580542
+          }
+        },
+        {
+          "level": 2,
+          "hotspot_id": "ch03_lv02",
+          "sentence_id": "S000052",
+          "sentence_zh": "你想吃什么？",
+          "gloss": "你 想 吃 什么",
+          "label": "食物菜单",
+          "region_type": "物品",
+          "region_description": "后墙右侧食物图板，与饮品图板独立。",
+          "bbox_px": {
+            "x": 628,
+            "y": 202,
+            "width": 247,
+            "height": 271
+          },
+          "bbox_normalized": {
+            "x": 0.50079745,
+            "y": 0.16108453,
+            "width": 0.1969697,
+            "height": 0.21610845
+          },
+          "anchor_px": {
+            "x": 833,
+            "y": 251
+          },
+          "anchor_normalized": {
+            "x": 0.66427432,
+            "y": 0.20015949
+          }
+        },
+        {
+          "level": 3,
+          "hotspot_id": "ch03_lv03",
+          "sentence_id": "S000660",
+          "sentence_zh": "我想喝牛奶。",
+          "gloss": "我 想 喝 牛奶",
+          "label": "牛奶瓶和杯子",
+          "region_type": "物品",
+          "region_description": "右上柜台上的牛奶瓶与玻璃杯；整组作为一个目标。",
+          "bbox_px": {
+            "x": 922,
+            "y": 364,
+            "width": 233,
+            "height": 219
+          },
+          "bbox_normalized": {
+            "x": 0.73524721,
+            "y": 0.29027113,
+            "width": 0.18580542,
+            "height": 0.17464115
+          },
+          "anchor_px": {
+            "x": 1115,
+            "y": 403
+          },
+          "anchor_normalized": {
+            "x": 0.8891547,
+            "y": 0.32137161
+          }
+        },
+        {
+          "level": 4,
+          "hotspot_id": "ch03_lv04",
+          "sentence_id": "S000716",
+          "sentence_zh": "早饭吃了吗？",
+          "gloss": "早 吃 吃 好了",
+          "label": "早餐托盘",
+          "region_type": "物品",
+          "region_description": "餐桌左侧托盘，包含粥、包子和饮品；不要选到中间米饭。",
+          "bbox_px": {
+            "x": 362,
+            "y": 730,
+            "width": 240,
+            "height": 173
+          },
+          "bbox_normalized": {
+            "x": 0.28867624,
+            "y": 0.58213716,
+            "width": 0.19138756,
+            "height": 0.13795853
+          },
+          "anchor_px": {
+            "x": 561,
+            "y": 761
+          },
+          "anchor_normalized": {
+            "x": 0.44736842,
+            "y": 0.60685805
+          }
+        },
+        {
+          "level": 5,
+          "hotspot_id": "ch03_lv05",
+          "sentence_id": "S000183",
+          "sentence_zh": "你要吃米饭吗？",
+          "gloss": "饭 你 要 吃",
+          "label": "米饭",
+          "region_type": "物品",
+          "region_description": "餐桌后部居中的红色米饭碗；与面条分开。",
+          "bbox_px": {
+            "x": 607,
+            "y": 640,
+            "width": 148,
+            "height": 135
+          },
+          "bbox_normalized": {
+            "x": 0.48405104,
+            "y": 0.51036683,
+            "width": 0.11802233,
+            "height": 0.1076555
+          },
+          "anchor_px": {
+            "x": 730,
+            "y": 664
+          },
+          "anchor_normalized": {
+            "x": 0.58213716,
+            "y": 0.52950558
+          }
+        },
+        {
+          "level": 6,
+          "hotspot_id": "ch03_lv06",
+          "sentence_id": "S000287",
+          "sentence_zh": "我想吃一点面条。",
+          "gloss": "我 想 面 小",
+          "label": "面条",
+          "region_type": "物品",
+          "region_description": "餐桌右侧红色面碗，包含面条与配菜；蒸汽不要求完整框入。",
+          "bbox_px": {
+            "x": 735,
+            "y": 779,
+            "width": 182,
+            "height": 126
+          },
+          "bbox_normalized": {
+            "x": 0.5861244,
+            "y": 0.62121212,
+            "width": 0.14513557,
+            "height": 0.10047847
+          },
+          "anchor_px": {
+            "x": 886,
+            "y": 802
+          },
+          "anchor_normalized": {
+            "x": 0.70653907,
+            "y": 0.63955343
+          }
+        }
+      ],
+      "preview_path": "chapter_03_food_drinks/preview.html",
+      "mapping_path": "chapter_03_food_drinks/hotspots.json",
+      "readme_path": "chapter_03_food_drinks/README.md"
+    },
+    {
+      "schema_version": "1.0",
+      "chapter": 4,
+      "chapter_title": "出发吧",
+      "image": {
+        "path": "chapter_04_lets_go/scene.png",
+        "width_px": 1254,
+        "height_px": 1254,
+        "sha256": "dc940de2af54fc6473b93ba0ffe87a5455a84f7882a856c78c03e3a735c05320"
+      },
+      "coordinate_system": {
+        "origin": "top-left",
+        "bbox_format": "xywh",
+        "pixel_units": "original image pixels",
+        "normalized_units": "fractions of original image dimensions",
+        "normalized_range": [
+          0,
+          1
+        ]
+      },
+      "hotspots": [
+        {
+          "level": 1,
+          "hotspot_id": "ch04_lv01",
+          "sentence_id": "S000111",
+          "sentence_zh": "今天会下雨吗？",
+          "gloss": "今天 下雨 会",
+          "label": "雨景与雨伞",
+          "region_type": "情景",
+          "region_description": "左上带雨滴的窗户与黄色雨伞；用于天气询问。",
+          "bbox_px": {
+            "x": 65,
+            "y": 97,
+            "width": 370,
+            "height": 376
+          },
+          "bbox_normalized": {
+            "x": 0.05183413,
+            "y": 0.07735247,
+            "width": 0.29505582,
+            "height": 0.29984051
+          },
+          "anchor_px": {
+            "x": 372,
+            "y": 165
+          },
+          "anchor_normalized": {
+            "x": 0.29665072,
+            "y": 0.13157895
+          }
+        },
+        {
+          "level": 2,
+          "hotspot_id": "ch04_lv02",
+          "sentence_id": "S000150",
+          "sentence_zh": "我去电影院了。",
+          "gloss": "我 电影 房子 去",
+          "label": "电影院与电影票",
+          "region_type": "物品",
+          "region_description": "上方电影院入口前的独立电影票展台；将电影票作为实际点击目标。",
+          "bbox_px": {
+            "x": 608,
+            "y": 351,
+            "width": 180,
+            "height": 176
+          },
+          "bbox_normalized": {
+            "x": 0.48484848,
+            "y": 0.27990431,
+            "width": 0.14354067,
+            "height": 0.14035088
+          },
+          "anchor_px": {
+            "x": 757,
+            "y": 383
+          },
+          "anchor_normalized": {
+            "x": 0.60366826,
+            "y": 0.30542265
+          }
+        },
+        {
+          "level": 3,
+          "hotspot_id": "ch04_lv03",
+          "sentence_id": "S000321",
+          "sentence_zh": "你想看什么电影？",
+          "gloss": "电影 你 想 看 什么",
+          "label": "电影海报",
+          "region_type": "物品",
+          "region_description": "右上电影放映机图案的海报；与电影票区分。",
+          "bbox_px": {
+            "x": 840,
+            "y": 228,
+            "width": 307,
+            "height": 261
+          },
+          "bbox_normalized": {
+            "x": 0.66985646,
+            "y": 0.18181818,
+            "width": 0.24481659,
+            "height": 0.20813397
+          },
+          "anchor_px": {
+            "x": 1095,
+            "y": 275
+          },
+          "anchor_normalized": {
+            "x": 0.87320574,
+            "y": 0.21929825
+          }
+        },
+        {
+          "level": 4,
+          "hotspot_id": "ch04_lv04",
+          "sentence_id": "S000411",
+          "sentence_zh": "我想去北京旅游。",
+          "gloss": "北京 旅游 我 想 去",
+          "label": "北京旅行展板",
+          "region_type": "物品",
+          "region_description": "左侧中部天坛、长城图案展板；不框入旁边游客。",
+          "bbox_px": {
+            "x": 257,
+            "y": 483,
+            "width": 345,
+            "height": 257
+          },
+          "bbox_normalized": {
+            "x": 0.20494418,
+            "y": 0.38516746,
+            "width": 0.27511962,
+            "height": 0.20494418
+          },
+          "anchor_px": {
+            "x": 543,
+            "y": 529
+          },
+          "anchor_normalized": {
+            "x": 0.43301435,
+            "y": 0.42185008
+          }
+        },
+        {
+          "level": 5,
+          "hotspot_id": "ch04_lv05",
+          "sentence_id": "S000191",
+          "sentence_zh": "你最想去哪里旅游？",
+          "gloss": "旅游 你 想 去 什么",
+          "label": "地图与地球仪",
+          "region_type": "物品",
+          "region_description": "前方圆桌上的折叠地图与地球仪；两者合为一个旅行目的地热点。",
+          "bbox_px": {
+            "x": 376,
+            "y": 746,
+            "width": 412,
+            "height": 205
+          },
+          "bbox_normalized": {
+            "x": 0.29984051,
+            "y": 0.59489633,
+            "width": 0.32854864,
+            "height": 0.16347687
+          },
+          "anchor_px": {
+            "x": 718,
+            "y": 783
+          },
+          "anchor_normalized": {
+            "x": 0.57256778,
+            "y": 0.62440191
+          }
+        },
+        {
+          "level": 6,
+          "hotspot_id": "ch04_lv06",
+          "sentence_id": "S000749",
+          "sentence_zh": "地铁里不能吃东西。",
+          "gloss": "地铁 这 东西 吃 不行",
+          "label": "地铁禁食标识",
+          "region_type": "区域",
+          "region_description": "右下地铁出入口及禁止饮食标志；作为一组独立情景。",
+          "bbox_px": {
+            "x": 809,
+            "y": 564,
+            "width": 395,
+            "height": 409
+          },
+          "bbox_normalized": {
+            "x": 0.64513557,
+            "y": 0.44976077,
+            "width": 0.31499203,
+            "height": 0.3261563
+          },
+          "anchor_px": {
+            "x": 1137,
+            "y": 638
+          },
+          "anchor_normalized": {
+            "x": 0.90669856,
+            "y": 0.50877193
+          }
+        }
+      ],
+      "preview_path": "chapter_04_lets_go/preview.html",
+      "mapping_path": "chapter_04_lets_go/hotspots.json",
+      "readme_path": "chapter_04_lets_go/README.md"
+    },
+    {
+      "schema_version": "1.0",
+      "chapter": 5,
+      "chapter_title": "购物与手机",
+      "image": {
+        "path": "chapter_05_shopping_phone/scene.png",
+        "width_px": 1254,
+        "height_px": 1254,
+        "sha256": "d7b2d45e630018b54d2250d6124887873b3ab8155417e06f42478f4239cd1fc8"
+      },
+      "coordinate_system": {
+        "origin": "top-left",
+        "bbox_format": "xywh",
+        "pixel_units": "original image pixels",
+        "normalized_units": "fractions of original image dimensions",
+        "normalized_range": [
+          0,
+          1
+        ]
+      },
+      "hotspots": [
+        {
+          "level": 1,
+          "hotspot_id": "ch05_lv01",
+          "sentence_id": "S000636",
+          "sentence_zh": "一共多少钱？",
+          "gloss": "钱 多少 一起",
+          "label": "收银机",
+          "region_type": "物品",
+          "region_description": "右上柜台上的收银设备，不含柜台左侧遗落手机。",
+          "bbox_px": {
+            "x": 865,
+            "y": 420,
+            "width": 216,
+            "height": 213
+          },
+          "bbox_normalized": {
+            "x": 0.68979266,
+            "y": 0.33492823,
+            "width": 0.1722488,
+            "height": 0.16985646
+          },
+          "anchor_px": {
+            "x": 1044,
+            "y": 458
+          },
+          "anchor_normalized": {
+            "x": 0.83253589,
+            "y": 0.36523126
+          }
+        },
+        {
+          "level": 2,
+          "hotspot_id": "ch05_lv02",
+          "sentence_id": "S000058",
+          "sentence_zh": "你想买什么？",
+          "gloss": "你 想 买 什么",
+          "label": "购物清单和篮子",
+          "region_type": "物品",
+          "region_description": "右下圆桌上的空购物篮和清单；作为一个选购热点。",
+          "bbox_px": {
+            "x": 608,
+            "y": 709,
+            "width": 383,
+            "height": 213
+          },
+          "bbox_normalized": {
+            "x": 0.48484848,
+            "y": 0.56539075,
+            "width": 0.30542265,
+            "height": 0.16985646
+          },
+          "anchor_px": {
+            "x": 926,
+            "y": 747
+          },
+          "anchor_normalized": {
+            "x": 0.738437,
+            "y": 0.59569378
+          }
+        },
+        {
+          "level": 3,
+          "hotspot_id": "ch05_lv03",
+          "sentence_id": "S000133",
+          "sentence_zh": "我现在给他发微信。",
+          "gloss": "我 微信 今天 发送",
+          "label": "正在聊天的手机",
+          "region_type": "情景",
+          "region_description": "左侧顾客手持的、显示绿色聊天气泡的手机及手部；与遗落手机分开。",
+          "bbox_px": {
+            "x": 188,
+            "y": 547,
+            "width": 221,
+            "height": 165
+          },
+          "bbox_normalized": {
+            "x": 0.14992026,
+            "y": 0.43620415,
+            "width": 0.17623604,
+            "height": 0.13157895
+          },
+          "anchor_px": {
+            "x": 371,
+            "y": 577
+          },
+          "anchor_normalized": {
+            "x": 0.29585327,
+            "y": 0.46012759
+          }
+        },
+        {
+          "level": 4,
+          "hotspot_id": "ch05_lv04",
+          "sentence_id": "S000145",
+          "sentence_zh": "你去超市买什么了？",
+          "gloss": "超市 你 买 什么",
+          "label": "装满商品的购物车",
+          "region_type": "物品",
+          "region_description": "左下装有面包、水果等商品的购物车；单独框选。",
+          "bbox_px": {
+            "x": 251,
+            "y": 721,
+            "width": 301,
+            "height": 383
+          },
+          "bbox_normalized": {
+            "x": 0.20015949,
+            "y": 0.57496013,
+            "width": 0.2400319,
+            "height": 0.30542265
+          },
+          "anchor_px": {
+            "x": 501,
+            "y": 790
+          },
+          "anchor_normalized": {
+            "x": 0.39952153,
+            "y": 0.62998405
+          }
+        },
+        {
+          "level": 5,
+          "hotspot_id": "ch05_lv05",
+          "sentence_id": "S000366",
+          "sentence_zh": "今天的水果很便宜。",
+          "gloss": "今天 水果 多 便宜",
+          "label": "促销水果摊",
+          "region_type": "区域",
+          "region_description": "左上水果展架和百分号促销标志；选择展架上部。",
+          "bbox_px": {
+            "x": 298,
+            "y": 163,
+            "width": 383,
+            "height": 319
+          },
+          "bbox_normalized": {
+            "x": 0.23763955,
+            "y": 0.12998405,
+            "width": 0.30542265,
+            "height": 0.25438596
+          },
+          "anchor_px": {
+            "x": 616,
+            "y": 220
+          },
+          "anchor_normalized": {
+            "x": 0.49122807,
+            "y": 0.1754386
+          }
+        },
+        {
+          "level": 6,
+          "hotspot_id": "ch05_lv06",
+          "sentence_id": "S000355",
+          "sentence_zh": "你看见我的手机了吗？",
+          "gloss": "我 手机 你 看",
+          "label": "遗落在柜台上的手机",
+          "region_type": "物品",
+          "region_description": "柜台左侧平放的紫边黑屏手机；与顾客正在使用的手机明确区分。",
+          "bbox_px": {
+            "x": 628,
+            "y": 487,
+            "width": 171,
+            "height": 153
+          },
+          "bbox_normalized": {
+            "x": 0.50079745,
+            "y": 0.38835726,
+            "width": 0.13636364,
+            "height": 0.12200957
+          },
+          "anchor_px": {
+            "x": 770,
+            "y": 515
+          },
+          "anchor_normalized": {
+            "x": 0.61403509,
+            "y": 0.41068581
+          }
+        }
+      ],
+      "preview_path": "chapter_05_shopping_phone/preview.html",
+      "mapping_path": "chapter_05_shopping_phone/hotspots.json",
+      "readme_path": "chapter_05_shopping_phone/README.md"
+    },
+    {
+      "schema_version": "1.0",
+      "chapter": 6,
+      "chapter_title": "健康与运动",
+      "image": {
+        "path": "chapter_06_health_sports/scene.png",
+        "width_px": 1254,
+        "height_px": 1254,
+        "sha256": "8a62a3253b90d4defd7dac02975cd002e5b33c3e92aefe2645d9a008a0c0550a"
+      },
+      "coordinate_system": {
+        "origin": "top-left",
+        "bbox_format": "xywh",
+        "pixel_units": "original image pixels",
+        "normalized_units": "fractions of original image dimensions",
+        "normalized_range": [
+          0,
+          1
+        ]
+      },
+      "hotspots": [
+        {
+          "level": 1,
+          "hotspot_id": "ch06_lv01",
+          "sentence_id": "S000072",
+          "sentence_zh": "他在医院。",
+          "gloss": "他 医院 在",
+          "label": "医院接待处",
+          "region_type": "区域",
+          "region_description": "右上绿色医疗十字标志与接待护士上半身，代表医院场景。",
+          "bbox_px": {
+            "x": 721,
+            "y": 201,
+            "width": 314,
+            "height": 297
+          },
+          "bbox_normalized": {
+            "x": 0.57496013,
+            "y": 0.16028708,
+            "width": 0.25039872,
+            "height": 0.23684211
+          },
+          "anchor_px": {
+            "x": 982,
+            "y": 254
+          },
+          "anchor_normalized": {
+            "x": 0.7830941,
+            "y": 0.20255183
+          }
+        },
+        {
+          "level": 2,
+          "hotspot_id": "ch06_lv02",
+          "sentence_id": "S000268",
+          "sentence_zh": "今天去跑步吗？",
+          "gloss": "今天 跑步 去",
+          "label": "跑步的人",
+          "region_type": "情景",
+          "region_description": "右下跑道上的运动人物；框选人物和附近跑道。",
+          "bbox_px": {
+            "x": 884,
+            "y": 596,
+            "width": 230,
+            "height": 413
+          },
+          "bbox_normalized": {
+            "x": 0.70494418,
+            "y": 0.47527911,
+            "width": 0.18341308,
+            "height": 0.32934609
+          },
+          "anchor_px": {
+            "x": 1075,
+            "y": 670
+          },
+          "anchor_normalized": {
+            "x": 0.85725678,
+            "y": 0.53429027
+          }
+        },
+        {
+          "level": 3,
+          "hotspot_id": "ch06_lv03",
+          "sentence_id": "S000170",
+          "sentence_zh": "你喜欢什么运动？",
+          "gloss": "你 喜欢 运动 什么",
+          "label": "运动器材架",
+          "region_type": "物品",
+          "region_description": "左下篮球、足球、球拍和哑铃所在的器材架。",
+          "bbox_px": {
+            "x": 76,
+            "y": 821,
+            "width": 342,
+            "height": 278
+          },
+          "bbox_normalized": {
+            "x": 0.06060606,
+            "y": 0.65470494,
+            "width": 0.27272727,
+            "height": 0.22169059
+          },
+          "anchor_px": {
+            "x": 360,
+            "y": 871
+          },
+          "anchor_normalized": {
+            "x": 0.28708134,
+            "y": 0.69457735
+          }
+        },
+        {
+          "level": 4,
+          "hotspot_id": "ch06_lv04",
+          "sentence_id": "S000649",
+          "sentence_zh": "我身体不舒服，想去医院。",
+          "gloss": "身体 舒服 不 想 去 医院",
+          "label": "医生问诊",
+          "region_type": "情景",
+          "region_description": "左上问诊桌旁的医生和患者；与右侧医院接待区分开。",
+          "bbox_px": {
+            "x": 367,
+            "y": 251,
+            "width": 301,
+            "height": 320
+          },
+          "bbox_normalized": {
+            "x": 0.29266348,
+            "y": 0.20015949,
+            "width": 0.2400319,
+            "height": 0.25518341
+          },
+          "anchor_px": {
+            "x": 617,
+            "y": 309
+          },
+          "anchor_normalized": {
+            "x": 0.49202552,
+            "y": 0.24641148
+          }
+        },
+        {
+          "level": 5,
+          "hotspot_id": "ch06_lv05",
+          "sentence_id": "S000650",
+          "sentence_zh": "他感冒了，今天没去学校。",
+          "gloss": "他 感冒 今天 去 学校 没有",
+          "label": "感冒休息的人",
+          "region_type": "情景",
+          "region_description": "左中裹着毯子、用纸巾擦鼻子的人；附近体温计为辅助线索。未直接呈现缺席学校的行为。",
+          "bbox_px": {
+            "x": 103,
+            "y": 490,
+            "width": 258,
+            "height": 308
+          },
+          "bbox_normalized": {
+            "x": 0.08213716,
+            "y": 0.3907496,
+            "width": 0.20574163,
+            "height": 0.24561404
+          },
+          "anchor_px": {
+            "x": 317,
+            "y": 545
+          },
+          "anchor_normalized": {
+            "x": 0.25279107,
+            "y": 0.43460925
+          }
+        },
+        {
+          "level": 6,
+          "hotspot_id": "ch06_lv06",
+          "sentence_id": "S001366",
+          "sentence_zh": "我没生病，我不想吃药。",
+          "gloss": "我 病 没有 我 药 想 不",
+          "label": "药瓶与药片",
+          "region_type": "物品",
+          "region_description": "前方圆桌上的药瓶和药片；代表用药话题，图中未呈现拒绝动作。",
+          "bbox_px": {
+            "x": 527,
+            "y": 710,
+            "width": 194,
+            "height": 173
+          },
+          "bbox_normalized": {
+            "x": 0.42025518,
+            "y": 0.5661882,
+            "width": 0.15470494,
+            "height": 0.13795853
+          },
+          "anchor_px": {
+            "x": 688,
+            "y": 741
+          },
+          "anchor_normalized": {
+            "x": 0.54864434,
+            "y": 0.59090909
+          }
+        }
+      ],
+      "preview_path": "chapter_06_health_sports/preview.html",
+      "mapping_path": "chapter_06_health_sports/hotspots.json",
+      "readme_path": "chapter_06_health_sports/README.md"
+    },
+    {
+      "schema_version": "1.0",
+      "chapter": 7,
+      "chapter_title": "校园与职场",
+      "image": {
+        "path": "chapter_07_school_work/scene.png",
+        "width_px": 1254,
+        "height_px": 1254,
+        "sha256": "bae5d7097d9ce130744b17b909d16baa117e7f1ffb9774bd43dd57f0f74ec887"
+      },
+      "coordinate_system": {
+        "origin": "top-left",
+        "bbox_format": "xywh",
+        "pixel_units": "original image pixels",
+        "normalized_units": "fractions of original image dimensions",
+        "normalized_range": [
+          0,
+          1
+        ]
+      },
+      "hotspots": [
+        {
+          "level": 1,
+          "hotspot_id": "ch07_lv01",
+          "sentence_id": "S000009",
+          "sentence_zh": "你是老师吗？",
+          "gloss": "你 老师 是",
+          "label": "讲台上的老师",
+          "region_type": "人物",
+          "region_description": "左上黑板前持书、指示教学的老师；选择老师上半身。",
+          "bbox_px": {
+            "x": 420,
+            "y": 213,
+            "width": 216,
+            "height": 225
+          },
+          "bbox_normalized": {
+            "x": 0.33492823,
+            "y": 0.16985646,
+            "width": 0.1722488,
+            "height": 0.17942584
+          },
+          "anchor_px": {
+            "x": 599,
+            "y": 254
+          },
+          "anchor_normalized": {
+            "x": 0.47767145,
+            "y": 0.20255183
+          }
+        },
+        {
+          "level": 2,
+          "hotspot_id": "ch07_lv02",
+          "sentence_id": "S000014",
+          "sentence_zh": "他是我的同学。",
+          "gloss": "他 我 同学",
+          "label": "课桌旁的同学",
+          "region_type": "人物",
+          "region_description": "左中坐在课桌旁的男学生；不要与老师或书架重叠。",
+          "bbox_px": {
+            "x": 232,
+            "y": 398,
+            "width": 182,
+            "height": 322
+          },
+          "bbox_normalized": {
+            "x": 0.18500797,
+            "y": 0.31738437,
+            "width": 0.14513557,
+            "height": 0.25677831
+          },
+          "anchor_px": {
+            "x": 383,
+            "y": 456
+          },
+          "anchor_normalized": {
+            "x": 0.30542265,
+            "y": 0.36363636
+          }
+        },
+        {
+          "level": 3,
+          "hotspot_id": "ch07_lv03",
+          "sentence_id": "S000074",
+          "sentence_zh": "我在学校工作。",
+          "gloss": "我 学校 工作",
+          "label": "办公桌和电脑",
+          "region_type": "区域",
+          "region_description": "右上办公桌上笔记本电脑及文件区域，避开右侧日历。",
+          "bbox_px": {
+            "x": 627,
+            "y": 448,
+            "width": 232,
+            "height": 210
+          },
+          "bbox_normalized": {
+            "x": 0.5,
+            "y": 0.35725678,
+            "width": 0.18500797,
+            "height": 0.16746411
+          },
+          "anchor_px": {
+            "x": 820,
+            "y": 486
+          },
+          "anchor_normalized": {
+            "x": 0.6539075,
+            "y": 0.38755981
+          }
+        },
+        {
+          "level": 4,
+          "hotspot_id": "ch07_lv04",
+          "sentence_id": "S000430",
+          "sentence_zh": "我的作业都写完了。",
+          "gloss": "我 写 好了",
+          "label": "已完成的作业本",
+          "region_type": "物品",
+          "region_description": "前方圆桌上带勾选记号的打开作业本与笔。",
+          "bbox_px": {
+            "x": 579,
+            "y": 814,
+            "width": 305,
+            "height": 169
+          },
+          "bbox_normalized": {
+            "x": 0.46172249,
+            "y": 0.64912281,
+            "width": 0.24322169,
+            "height": 0.13476874
+          },
+          "anchor_px": {
+            "x": 832,
+            "y": 844
+          },
+          "anchor_normalized": {
+            "x": 0.66347687,
+            "y": 0.67304625
+          }
+        },
+        {
+          "level": 5,
+          "hotspot_id": "ch07_lv05",
+          "sentence_id": "S000049",
+          "sentence_zh": "我去学校看书。",
+          "gloss": "我 学校 看 书 1",
+          "label": "书架与阅读角",
+          "region_type": "区域",
+          "region_description": "左下蓝色书架作为点击目标；旁边阅读座椅仅为背景。",
+          "bbox_px": {
+            "x": 21,
+            "y": 577,
+            "width": 205,
+            "height": 440
+          },
+          "bbox_normalized": {
+            "x": 0.01674641,
+            "y": 0.46012759,
+            "width": 0.16347687,
+            "height": 0.35087719
+          },
+          "anchor_px": {
+            "x": 191,
+            "y": 656
+          },
+          "anchor_normalized": {
+            "x": 0.1523126,
+            "y": 0.523126
+          }
+        },
+        {
+          "level": 6,
+          "hotspot_id": "ch07_lv06",
+          "sentence_id": "S000244",
+          "sentence_zh": "你在这里工作多久了？",
+          "gloss": "你 这 工作 时间 多",
+          "label": "办公桌日历",
+          "region_type": "物品",
+          "region_description": "办公桌右侧的翻页日历，独立于电脑区域；用于询问工作时长。",
+          "bbox_px": {
+            "x": 865,
+            "y": 469,
+            "width": 138,
+            "height": 140
+          },
+          "bbox_normalized": {
+            "x": 0.68979266,
+            "y": 0.37400319,
+            "width": 0.11004785,
+            "height": 0.11164274
+          },
+          "anchor_px": {
+            "x": 980,
+            "y": 494
+          },
+          "anchor_normalized": {
+            "x": 0.7814992,
+            "y": 0.39393939
+          }
+        }
+      ],
+      "preview_path": "chapter_07_school_work/preview.html",
+      "mapping_path": "chapter_07_school_work/hotspots.json",
+      "readme_path": "chapter_07_school_work/README.md"
+    },
+    {
+      "schema_version": "1.0",
+      "chapter": 8,
+      "chapter_title": "朋友与心情",
+      "image": {
+        "path": "chapter_08_friends_feelings/scene.png",
+        "width_px": 1254,
+        "height_px": 1254,
+        "sha256": "b9845c4f3d0dd9a5ba03db1d730cdf6bd863d304147f6ebc85e4a3f692dbade5"
+      },
+      "coordinate_system": {
+        "origin": "top-left",
+        "bbox_format": "xywh",
+        "pixel_units": "original image pixels",
+        "normalized_units": "fractions of original image dimensions",
+        "normalized_range": [
+          0,
+          1
+        ]
+      },
+      "hotspots": [
+        {
+          "level": 1,
+          "hotspot_id": "ch08_lv01",
+          "sentence_id": "S000360",
+          "sentence_zh": "他是我的朋友。",
+          "gloss": "他 我 朋友",
+          "label": "朋友合照",
+          "region_type": "物品",
+          "region_description": "左上桌面相框中的两位朋友合照。",
+          "bbox_px": {
+            "x": 166,
+            "y": 345,
+            "width": 242,
+            "height": 217
+          },
+          "bbox_normalized": {
+            "x": 0.1323764,
+            "y": 0.27511962,
+            "width": 0.19298246,
+            "height": 0.17304625
+          },
+          "anchor_px": {
+            "x": 367,
+            "y": 384
+          },
+          "anchor_normalized": {
+            "x": 0.29266348,
+            "y": 0.3062201
+          }
+        },
+        {
+          "level": 2,
+          "hotspot_id": "ch08_lv02",
+          "sentence_id": "S000159",
+          "sentence_zh": "很高兴认识你。",
+          "gloss": "认识 你 高兴",
+          "label": "见面握手",
+          "region_type": "情景",
+          "region_description": "上方中间两位初次见面、微笑握手的人物组合。",
+          "bbox_px": {
+            "x": 439,
+            "y": 293,
+            "width": 326,
+            "height": 337
+          },
+          "bbox_normalized": {
+            "x": 0.35007974,
+            "y": 0.23365231,
+            "width": 0.2599681,
+            "height": 0.26874003
+          },
+          "anchor_px": {
+            "x": 710,
+            "y": 354
+          },
+          "anchor_normalized": {
+            "x": 0.5661882,
+            "y": 0.28229665
+          }
+        },
+        {
+          "level": 3,
+          "hotspot_id": "ch08_lv03",
+          "sentence_id": "S000541",
+          "sentence_zh": "我有点害怕。",
+          "gloss": "我 小 害怕",
+          "label": "害怕的人",
+          "region_type": "情景",
+          "region_description": "右上紫色座椅上抱膝害怕的男孩与后方阴影；不要与下方病床区域混淆。",
+          "bbox_px": {
+            "x": 903,
+            "y": 228,
+            "width": 282,
+            "height": 371
+          },
+          "bbox_normalized": {
+            "x": 0.72009569,
+            "y": 0.18181818,
+            "width": 0.22488038,
+            "height": 0.29585327
+          },
+          "anchor_px": {
+            "x": 1137,
+            "y": 295
+          },
+          "anchor_normalized": {
+            "x": 0.90669856,
+            "y": 0.23524721
+          }
+        },
+        {
+          "level": 4,
+          "hotspot_id": "ch08_lv04",
+          "sentence_id": "S006427",
+          "sentence_zh": "我喜欢他。",
+          "gloss": "他 我 喜欢",
+          "label": "喜欢与爱心",
+          "region_type": "情景",
+          "region_description": "左下粉色椅上的女孩及上方带人物和爱心的思考气泡。",
+          "bbox_px": {
+            "x": 63,
+            "y": 609,
+            "width": 309,
+            "height": 451
+          },
+          "bbox_normalized": {
+            "x": 0.05023923,
+            "y": 0.48564593,
+            "width": 0.24641148,
+            "height": 0.35964912
+          },
+          "anchor_px": {
+            "x": 319,
+            "y": 690
+          },
+          "anchor_normalized": {
+            "x": 0.25438596,
+            "y": 0.55023923
+          }
+        },
+        {
+          "level": 5,
+          "hotspot_id": "ch08_lv05",
+          "sentence_id": "S000499",
+          "sentence_zh": "你怎么有点不高兴？",
+          "gloss": "你 怎么 小 不 高兴",
+          "label": "不开心的人",
+          "region_type": "情景",
+          "region_description": "中下紫色沙发上抱臂、皱眉的男孩及上方情绪符号。",
+          "bbox_px": {
+            "x": 385,
+            "y": 640,
+            "width": 377,
+            "height": 322
+          },
+          "bbox_normalized": {
+            "x": 0.30701754,
+            "y": 0.51036683,
+            "width": 0.30063796,
+            "height": 0.25677831
+          },
+          "anchor_px": {
+            "x": 698,
+            "y": 698
+          },
+          "anchor_normalized": {
+            "x": 0.55661882,
+            "y": 0.55661882
+          }
+        },
+        {
+          "level": 6,
+          "hotspot_id": "ch08_lv06",
+          "sentence_id": "S001544",
+          "sentence_zh": "我的儿子生病了，我很担心他。",
+          "gloss": "我 儿子 病 我 担心 他",
+          "label": "担心生病孩子的家长",
+          "region_type": "情景",
+          "region_description": "右下床边担心孩子的家长与躺在床上的生病孩子，整组作为一个热点。",
+          "bbox_px": {
+            "x": 790,
+            "y": 627,
+            "width": 414,
+            "height": 426
+          },
+          "bbox_normalized": {
+            "x": 0.62998405,
+            "y": 0.5,
+            "width": 0.33014354,
+            "height": 0.33971292
+          },
+          "anchor_px": {
+            "x": 1134,
+            "y": 704
+          },
+          "anchor_normalized": {
+            "x": 0.90430622,
+            "y": 0.56140351
+          }
+        }
+      ],
+      "preview_path": "chapter_08_friends_feelings/preview.html",
+      "mapping_path": "chapter_08_friends_feelings/hotspots.json",
+      "readme_path": "chapter_08_friends_feelings/README.md"
+    }
+  ]
+}

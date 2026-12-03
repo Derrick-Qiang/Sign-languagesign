@@ -6,7 +6,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 const input = JSON.parse(await fs.readFile(process.argv[2], 'utf8'));
 const out = path.resolve(input.output), runtime = path.join(out, 'runtime');
 await fs.mkdir(runtime, {recursive:true});
-const web = fileURLToPath(new URL('../../slbridge/animation/web/', import.meta.url));
+const web = fileURLToPath(new URL('../../slbridge/web/animation/', import.meta.url));
 await fs.copyFile(input.three, path.join(runtime,'three.mjs'));
 for (const name of ['rig.js','retarget.js','stabilization.js','expression.mjs','motion-geometry.mjs','nonmanual.mjs']) {
   let source = await fs.readFile(path.join(web,name),'utf8');

@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "chapter": 1,
+  "chapter_title": "你好，日常",
+  "image": {
+    "path": "scene.png",
+    "width_px": 1254,
+    "height_px": 1254,
+    "sha256": "c5f7a69230051c022090224de6381792361f73300526458041d6173af4bfc834"
+  },
+  "coordinate_system": {
+    "origin": "top-left",
+    "bbox_format": "xywh",
+    "pixel_units": "original image pixels",
+    "normalized_units": "fractions of original image dimensions",
+    "normalized_range": [
+      0,
+      1
+    ]
+  },
+  "hotspots": [
+    {
+      "level": 1,
+      "hotspot_id": "ch01_lv01",
+      "sentence_id": "S007172",
+      "sentence_zh": "你好！",
+      "gloss": "你 好",
+      "label": "门口挥手的人",
+      "region_type": "人物",
+      "region_description": "右下入口处挥手的访客；选人物及其挥手动作。",
+      "bbox_px": {
+        "x": 947,
+        "y": 527,
+        "width": 232,
+        "height": 533
+      },
+      "bbox_normalized": {
+        "x": 0.75518341,
+        "y": 0.42025518,
+        "width": 0.18500797,
+        "height": 0.42503987
+      },
+      "anchor_px": {
+        "x": 1140,
+        "y": 623
+      },
+      "anchor_normalized": {
+        "x": 0.90909091,
+        "y": 0.49681021
+      }
+    },
+    {
+      "level": 2,
+      "hotspot_id": "ch01_lv02",
+      "sentence_id": "S000003",
+      "sentence_zh": "谢谢！",
+      "gloss": "谢谢",
+      "label": "桌上礼物",
+      "region_type": "物品",
+      "region_description": "中央圆桌上的绿色丝带礼盒；代表收礼后表达感谢。图中未直接呈现感谢动作。",
+      "bbox_px": {
+        "x": 577,
+        "y": 702,
+        "width": 175,
+        "height": 144
+      },
+      "bbox_normalized": {
+        "x": 0.46012759,
+        "y": 0.55980861,
+        "width": 0.13955343,
+        "height": 0.11483254
+      },
+      "anchor_px": {
+        "x": 722,
+        "y": 728
+      },
+      "anchor_normalized": {
+        "x": 0.57575758,
+        "y": 0.58054226
+      }
+    },
+    {
+      "level": 3,
+      "hotspot_id": "ch01_lv03",
+      "sentence_id": "S000001",
+      "sentence_zh": "对不起！",
+      "gloss": "对不起",
+      "label": "打翻的杯子",
+      "region_type": "情景",
+      "region_description": "左下地面打翻的绿色杯子与洒出的饮料；作为道歉情境的触发线索。",
+      "bbox_px": {
+        "x": 238,
+        "y": 940,
+        "width": 251,
+        "height": 164
+      },
+      "bbox_normalized": {
+        "x": 0.18979266,
+        "y": 0.74960128,
+        "width": 0.20015949,
+        "height": 0.1307815
+      },
+      "anchor_px": {
+        "x": 446,
+        "y": 970
+      },
+      "anchor_normalized": {
+        "x": 0.35566188,
+        "y": 0.77352472
+      }
+    },
+    {
+      "level": 4,
+      "hotspot_id": "ch01_lv04",
+      "sentence_id": "S000002",
+      "sentence_zh": "没关系！",
+      "gloss": "没关系",
+      "label": "安慰与谅解",
+      "region_type": "情景",
+      "region_description": "左侧扶手椅上微笑、张开手的女士及旁边纸巾；作为回应道歉的谅解情境。",
+      "bbox_px": {
+        "x": 144,
+        "y": 545,
+        "width": 333,
+        "height": 377
+      },
+      "bbox_normalized": {
+        "x": 0.11483254,
+        "y": 0.43460925,
+        "width": 0.26555024,
+        "height": 0.30063796
+      },
+      "anchor_px": {
+        "x": 420,
+        "y": 613
+      },
+      "anchor_normalized": {
+        "x": 0.33492823,
+        "y": 0.48883573
+      }
+    },
+    {
+      "level": 5,
+      "hotspot_id": "ch01_lv05",
+      "sentence_id": "S000005",
+      "sentence_zh": "你叫什么名字？",
+      "gloss": "你 名字 什么",
+      "label": "姓名卡",
+      "region_type": "物品",
+      "region_description": "右上接待台上独立的大号姓名牌；用于询问姓名。",
+      "bbox_px": {
+        "x": 752,
+        "y": 408,
+        "width": 186,
+        "height": 175
+      },
+      "bbox_normalized": {
+        "x": 0.59968102,
+        "y": 0.32535885,
+        "width": 0.14832536,
+        "height": 0.13955343
+      },
+      "anchor_px": {
+        "x": 906,
+        "y": 440
+      },
+      "anchor_normalized": {
+        "x": 0.72248804,
+        "y": 0.35087719
+      }
+    },
+    {
+      "level": 6,
+      "hotspot_id": "ch01_lv06",
+      "sentence_id": "S000025",
+      "sentence_zh": "你会打手语吗？",
+      "gloss": "你 手语 会",
+      "label": "手语交流角",
+      "region_type": "情景",
+      "region_description": "左上两人相对交流、手部动作及上方手形画牌；框选上半身和画牌区域。仅作情景线索，不是标准手语示范。",
+      "bbox_px": {
+        "x": 320,
+        "y": 138,
+        "width": 389,
+        "height": 395
+      },
+      "bbox_normalized": {
+        "x": 0.25518341,
+        "y": 0.11004785,
+        "width": 0.31020734,
+        "height": 0.31499203
+      },
+      "anchor_px": {
+        "x": 643,
+        "y": 209
+      },
+      "anchor_normalized": {
+        "x": 0.51275917,
+        "y": 0.16666667
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>手语桥 · LLM 设置</title><link rel="stylesheet" href="/communicate/realtime.css?v=live-words-1"><link rel="stylesheet" href="/communicate/llm-settings.css"><script type="module" src="/communicate/llm-settings.mjs"></script></head>
+<body>
+<header><a class="brand" href="/communicate/">手语桥 <small>SignLanguage Bridge</small></a><nav aria-label="产品功能" data-i18n-aria-label="c.nav.label"><a href="/communicate/#/meeting" data-i18n="c.nav.meeting" hidden>会议字幕</a><a href="/communicate/realtime.html" data-i18n="c.nav.realtime">实时识别</a><a href="/communicate/assist.html" data-i18n="c.nav.assist">文字转手语</a><a href="/communicate/#/review" data-i18n="c.nav.review">识别核对</a><a href="/communicate/llm-settings.html" aria-current="page" data-i18n="c.nav.llm">LLM 设置</a></nav><span id="connection" role="status" data-i18n="l.connection">本机服务配置</span><div class="lang-menu"><button id="language-toggle" class="quiet" type="button" aria-haspopup="menu" aria-expanded="false">中文</button><ul class="lang-options" role="menu" aria-label="语言 Language Idioma"><li role="none"><button type="button" id="language-option-zh" role="menuitemradio" aria-checked="true">中文</button></li><li role="none"><button type="button" id="language-option-en" role="menuitemradio" aria-checked="false">English</button></li><li role="none"><button type="button" id="language-option-pt" role="menuitemradio" aria-checked="false">Português</button></li></ul></div></header>
+<main>
+  <div class="intro"><h1 data-i18n="l.title">LLM 设置</h1><p data-i18n="l.intro">配置实时识别的段末润色和辅助核对模型。密钥只保存在本机凭据文件，保存后重启识别服务生效。</p></div>
+  <section class="panel llm-panel">
+    <form id="llm-form">
+      <label class="llm-row"><span><strong data-i18n="l.enabled">启用 LLM 辅助</strong><small data-i18n="l.enabledNote">启用后，在实时识别页勾选对应选项即可使用。</small></span><input id="llm-enabled" type="checkbox"></label>
+      <label class="llm-row"><span><strong data-i18n="l.baseUrl">服务地址</strong><small data-i18n="l.baseUrlNote">填写 OpenAI 兼容接口根地址，无需包含 /chat/completions。</small></span><input id="llm-base-url" type="url" value="https://api.deepseek.com" spellcheck="false" autocomplete="off"></label>
+      <label class="llm-row"><span><strong data-i18n="l.model">模型</strong><small data-i18n="l.modelNote">可选择常用模型或输入自定义模型名。</small></span><input id="llm-model" list="llm-models" value="deepseek-flash" spellcheck="false" autocomplete="off"><datalist id="llm-models"><option value="deepseek-flash"></option><option value="deepseek-v4-pro"></option></datalist></label>
+      <label class="llm-row"><span><strong data-i18n="l.thinking">思考模式</strong><small data-i18n="l.thinkingNote">实时识别建议关闭，以加快响应速度。</small></span><select id="llm-thinking"><option value="disabled" selected data-i18n="l.thinking.disabled">关闭（低延迟，推荐）</option><option value="default" data-i18n="l.thinking.default">服务端默认</option><option value="enabled" data-i18n="l.thinking.enabled">开启（更慢，更耗 token）</option></select></label>
+      <label class="llm-row"><span><strong data-i18n="l.apiKey">API Key</strong><small data-i18n="l.apiKeyNote">留空将保留当前密钥。</small></span><input id="llm-api-key" type="password" autocomplete="new-password" spellcheck="false" placeholder=""></label>
+      <p id="llm-key-state" class="note" role="status"></p>
+      <details><summary data-i18n="l.advanced">高级设置</summary>
+        <div class="llm-grid">
+          <label><span data-i18n="l.apiKeyEnv">密钥环境变量名</span><input id="llm-api-key-env" value="WB_PROXY_API_KEY" spellcheck="false" autocomplete="off"></label>
+          <label><span data-i18n="l.credentialsRef">凭据引用名</span><input id="llm-credentials-ref" value="WB_PROXY_API_KEY" spellcheck="false" autocomplete="off"></label>
+          <label><span data-i18n="l.timeout">超时（秒，1–15）</span><input id="llm-timeout" type="number" min="1" max="15" step="0.5" value="8"></label>
+          <label><span data-i18n="l.maxTokens">最大输出 token（128–2048）</span><input id="llm-max-tokens" type="number" min="128" max="2048" step="1" value="1024"></label>
+        </div>
+      </details>
+      <div class="toolbar llm-actions"><button id="llm-save" class="primary" type="submit" data-i18n="l.save">保存配置</button><button id="llm-reload" type="button" data-i18n="l.reload">重新载入</button><span id="llm-state" class="note" role="status"></span></div>
+    </form>
+    <p id="llm-unconfigured" class="note" hidden data-i18n="l.unconfigured">当前服务未启用实时配置，暂无法保存 LLM 设置。</p>
+  </section>
+</main>
+</body></html>

@@ -1,9 +1,10 @@
-"""Run this checkout's desktop code with an externally selected Python runtime."""
-import sys
-from pathlib import Path
+"""Compatibility command and import for :mod:`scripts.runtime.launch_desktop`."""
+import sys as _sys
+from pathlib import Path as _Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from slbridge.desktop_cli import main
+if not __package__:
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 
-if __name__ == '__main__':
-    raise SystemExit(main())
+from scripts._entry import forward_legacy as _forward_legacy
+
+_forward_legacy(globals(), "scripts.runtime.launch_desktop")

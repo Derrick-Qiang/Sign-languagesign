@@ -112,8 +112,8 @@ def main():
         "live_config_file_sha256": sha_file(ROOT / "artifacts/linux-runtime/realtime.json"),
         "code_sha256": {name: sha_file(ROOT / name) for name in (
             "slbridge/slrt/runtime.py", "slbridge/slrt/stream.py", "slbridge/slrt/decoder.py",
-            "slbridge/slrt/pose.py", "slbridge/slrt/preprocess.py", "slbridge/realtime_engine.py",
-            "slbridge/realtime_segment.py")},
+            "slbridge/slrt/pose.py", "slbridge/slrt/preprocess.py", "slbridge/realtime/engine.py",
+            "slbridge/realtime/segment.py")},
         "script_sha256": sha_file(__file__), "physical_gpu": args.physical_gpu,
         "python": sys.executable, "runtime": runtime.info, "frontend": frontend.info,
         "torch_cudnn_deterministic": torch.backends.cudnn.deterministic,

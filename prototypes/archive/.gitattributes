@@ -1,0 +1,4 @@
+# Preserve the original bytes of the historical artifacts across checkouts.
+/*.html -text
+signbridge-cafe-assets/** -text
+/imports/*.zip -text
